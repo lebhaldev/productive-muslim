@@ -226,7 +226,6 @@ Prayer time notifications	إشعارات أوقات الصلاة
 Prayer times	مواقيت الصلاة
 Prayer today	صلاة اليوم
 Prayers logged	الصلوات المسجّلة
-Preview	معاينة
 Previous day	اليوم السابق
 Previous month	الشهر السابق
 Privacy	الخصوصية
@@ -242,7 +241,6 @@ Read Qur'an	قراءة القرآن
 Reflect	تأمّل
 Reminder for {0}	تذكير لـ {0}
 Reminders	التذكيرات
-Remove	إزالة
 Remove animations	إيقاف الحركة
 Remove from Saved	إزالة من المحفوظات
 Replace	استبدال
@@ -295,7 +293,6 @@ Take a slow walk	تمشَّ بهدوء
 Tap a prayer that has started to log it. Logs stay on this phone.	اضغط على صلاة دخل وقتها لتسجيلها. يبقى السجل على هذا الهاتف.
 Tap for source	اضغط لرؤية المصدر
 Tap for tafsir	اضغط لرؤية التفسير
-Tap the bookmark on an ayah or hadith card to keep it here.	اضغط على علامة الحفظ في بطاقة آية أو حديث لتبقى هنا.
 Tap to log	اضغط للتسجيل
 Tap to unmark	اضغط لإلغاء التسجيل
 Tehran	طهران
@@ -317,7 +314,6 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.	تُحسب المواعيد على هذا الهاتف من موقع الطقس.
 Title (optional)	العنوان (اختياري)
 Today	اليوم
-Today's times and Qibla	مواقيت اليوم والقبلة
 Translation	الترجمة
 Turn off the journal lock	أوقف قفل اليوميات
 Twilight angle	زاوية الشفق
@@ -350,7 +346,6 @@ Write the duas you are making. Only you see them.	اكتب الأدعية الت
 Write today's journal	اكتب يوميات اليوم
 Written today · locked	كُتبت اليوم · مقفلة
 Yesterday	أمس
-You can change them any time in Settings.	يمكنك تغييرها في أي وقت من الإعدادات.
 Your data stays on this phone	بياناتك تبقى على هذا الهاتف
 Your data stays on this phone.	بياناتك تبقى على هذا الهاتف.
 Your day in Nurday	يومك في نورداي
@@ -390,9 +385,6 @@ prayers logged this month	صلوات سُجّلت هذا الشهر
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · محسوب (أم القرى{1})؛ قد تختلف رؤية الهلال المحلية بيوم
 {0}: {1} of 30 days	{0}: {1} من 30 يومًا
 {0}° from true North	{0}° من الشمال الحقيقي
-• journal	• يوميات
-▪ prayers logged	▪ صلوات مسجّلة
-● mood	● مزاج
 rough	صعب
 low	منخفض
 okay	عادي
@@ -483,3 +475,53 @@ The list of reciters needs a connection once. Mishary Alafasy is used until then
 The list of surahs could not load.	تعذّر تحميل قائمة السور.
 The recitation could not be played.	تعذّر تشغيل التلاوة.
 {0} could not be reached	تعذّر الوصول إلى {0}
+A gentle notification when each prayer starts. You can change this anytime in Settings.	إشعار لطيف عند دخول وقت كل صلاة. يمكنك تغييره في أي وقت من الإعدادات.
+Add {0} habits	أضف {0} عادات
+Backup found in Google Drive	تم العثور على نسخة احتياطية في Google Drive
+Choose a look you like. Tap one and watch Nurday change.	اختر مظهرًا يعجبك. اضغط على أحدها وشاهد Nurday يتغير.
+Daily practice	العبادة اليومية
+Finish date passed ({0}). Choose a new date.	مرّ تاريخ الإنهاء ({0}). اختر تاريخًا جديدًا.
+Google Drive is not connected. Your backup in Drive was not changed.	Google Drive غير متصل. لم تتغير نسختك الاحتياطية في Drive.
+Mark {0} as prayed	سجّل صلاة {0}
+More options	خيارات أخرى
+My duas	أدعيتي
+Never miss the time	لا يفوتك الوقت
+No duas yet	لا توجد أدعية بعد
+Nothing saved yet	لا شيء محفوظ بعد
+Notify me at prayer times	نبّهني في أوقات الصلاة
+Prayer settings	إعدادات الصلاة
+Remove reminder	إزالة التذكير
+Replace it with this phone's data	استبدلها ببيانات هذا الهاتف
+Restore it	استعدها
+This phone has no screen lock now, so Nurday cannot check it's you. Set up a screen lock in Android settings, or turn the journal lock off. Your entries stay on this phone.	لم يعد لهذا الهاتف قفل شاشة، لذلك لا يستطيع Nurday التحقق من أنك أنت. اضبط قفل شاشة في إعدادات أندرويد، أو أوقف قفل اليوميات. تبقى مدخلاتك على هذا الهاتف.
+This phone has no screen lock now, so the journal lock is off. Set up a screen lock to use it again.	لم يعد لهذا الهاتف قفل شاشة، لذلك أُوقف قفل اليوميات. اضبط قفل شاشة لاستخدامه مجددًا.
+Turn off journal lock	إيقاف قفل اليوميات
+Your Google Drive already has a Nurday backup from {0}. Restore it to bring that data to this phone. Replacing it deletes that backup for good and saves this phone's data instead.	يحتوي Google Drive لديك على نسخة احتياطية من Nurday بتاريخ {0}. استعدها لنقل تلك البيانات إلى هذا الهاتف. الاستبدال يحذف تلك النسخة نهائيًا ويحفظ بيانات هذا الهاتف بدلًا منها.
+Your days at a glance	أيامك في لمحة
+Your first week will appear here	سيظهر أسبوعك الأول هنا
+Your location took too long to find. Try again outdoors, or search for a city instead.	استغرق تحديد موقعك وقتًا طويلًا. حاول مجددًا في مكان مفتوح، أو ابحث عن مدينة بدلًا من ذلك.
+Your records	سجلاتك
+prayers logged	صلوات مسجلة
+{0} of 5 prayers logged today	{0} من 5 صلوات مسجلة اليوم
+{0} prayed · {1} of 5 today	صُلّيت {0} · {1} من 5 اليوم
+{0} prayed. Tap to unmark	صُلّيت {0}. اضغط للإلغاء
+Choose Save in the menu of an ayah or hadith card on Today to keep it here.	اختر حفظ من قائمة بطاقة آية أو حديث في صفحة اليوم لتحتفظ بها هنا.
+Log a mood, a prayer or a habit, and your days start to take shape.	سجّل مزاجًا أو صلاة أو عادة، وستبدأ أيامك بالتشكّل.
+Off	إيقاف
+Always on	تشغيل دائمًا
+Follow phone	حسب الهاتف
+Animations	الحركات
+Featured	مميزة
+More themes	مظاهر أخرى
+Muharram	محرم
+Safar	صفر
+Rabi' al-Awwal	ربيع الأول
+Rabi' al-Thani	ربيع الآخر
+Jumada al-Awwal	جمادى الأولى
+Jumada al-Thani	جمادى الآخرة
+Rajab	رجب
+Sha'ban	شعبان
+Ramadan	رمضان
+Shawwal	شوال
+Dhu al-Qi'dah	ذو القعدة
+Dhu al-Hijjah	ذو الحجة

@@ -213,7 +213,6 @@ Prayer time notifications	Notifications des heures de prière
 Prayer times	Horaires de prière
 Prayer today	Prières du jour
 Prayers logged	Prières notées
-Preview	Aperçu
 Previous day	Jour précédent
 Previous month	Mois précédent
 Privacy	Confidentialité
@@ -227,7 +226,6 @@ Read Qur'an	Lire le Coran
 Reflect	Bilan
 Reminder for {0}	Rappel pour {0}
 Reminders	Rappels
-Remove	Retirer
 Remove animations	Supprimer les animations
 Remove from Saved	Retirer des enregistrés
 Replace	Remplacer
@@ -277,7 +275,6 @@ Take a slow walk	Faites une marche tranquille
 Tap a prayer that has started to log it. Logs stay on this phone.	Touchez une prière dont l'heure a commencé pour la noter. Les notes restent sur ce téléphone.
 Tap for source	Toucher pour la source
 Tap for tafsir	Toucher pour le tafsir
-Tap the bookmark on an ayah or hadith card to keep it here.	Touchez le signet d'un verset ou d'un hadith pour le garder ici.
 Tap to log	Toucher pour noter
 Tap to unmark	Toucher pour annuler
 Tehran	Téhéran
@@ -299,7 +296,6 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.	Les horaires sont calculés sur ce téléphone à partir du lieu de la météo.
 Title (optional)	Titre (facultatif)
 Today	Aujourd'hui
-Today's times and Qibla	Horaires du jour et qibla
 Translation	Traduction
 Turn off the journal lock	Désactiver le verrouillage du journal
 Twilight angle	Angle du crépuscule
@@ -332,7 +328,6 @@ Write the duas you are making. Only you see them.	Écrivez les invocations que v
 Write today's journal	Écrire le journal du jour
 Written today · locked	Écrit aujourd'hui · verrouillé
 Yesterday	Hier
-You can change them any time in Settings.	Vous pouvez les modifier à tout moment dans Réglages.
 Your data stays on this phone	Vos données restent sur ce téléphone
 Your data stays on this phone.	Vos données restent sur ce téléphone.
 Your day in Nurday	Votre journée dans Nurday
@@ -371,8 +366,6 @@ prayers logged this month	prières notées ce mois-ci
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · calculée (Umm al-Qura{1}) ; l'observation locale du croissant peut différer d'un jour
 {0}: {1} of 30 days	{0} : {1} sur 30 jours
 {0}° from true North	{0}° du nord géographique
-▪ prayers logged	▪ prières notées
-● mood	● humeur
 rough	difficile
 low	bas
 okay	correct
@@ -455,3 +448,53 @@ The list of reciters needs a connection once. Mishary Alafasy is used until then
 The list of surahs could not load.	La liste des sourates n'a pas pu se charger.
 The recitation could not be played.	La récitation n'a pas pu être lue.
 {0} could not be reached	{0} est injoignable
+A gentle notification when each prayer starts. You can change this anytime in Settings.	Une notification discrète au début de chaque prière. Vous pouvez la modifier à tout moment dans les Réglages.
+Add {0} habits	Ajouter {0} habitudes
+Backup found in Google Drive	Sauvegarde trouvée dans Google Drive
+Choose a look you like. Tap one and watch Nurday change.	Choisissez un style qui vous plaît. Touchez-en un et voyez Nurday changer.
+Daily practice	Pratique quotidienne
+Finish date passed ({0}). Choose a new date.	La date de fin est passée ({0}). Choisissez une nouvelle date.
+Google Drive is not connected. Your backup in Drive was not changed.	Google Drive n'est pas connecté. Votre sauvegarde dans Drive n'a pas été modifiée.
+Mark {0} as prayed	Marquer {0} comme accomplie
+More options	Plus d'options
+My duas	Mes douas
+Never miss the time	Ne manquez plus l'heure
+No duas yet	Pas encore de douas
+Nothing saved yet	Rien d'enregistré pour l'instant
+Notify me at prayer times	Me prévenir aux heures de prière
+Prayer settings	Réglages des prières
+Remove reminder	Supprimer le rappel
+Replace it with this phone's data	La remplacer par les données de ce téléphone
+Restore it	La restaurer
+This phone has no screen lock now, so Nurday cannot check it's you. Set up a screen lock in Android settings, or turn the journal lock off. Your entries stay on this phone.	Ce téléphone n'a plus de verrouillage d'écran, Nurday ne peut donc pas vérifier que c'est vous. Configurez un verrouillage d'écran dans les paramètres Android, ou désactivez le verrouillage du journal. Vos entrées restent sur ce téléphone.
+This phone has no screen lock now, so the journal lock is off. Set up a screen lock to use it again.	Ce téléphone n'a plus de verrouillage d'écran, le verrouillage du journal est donc désactivé. Configurez un verrouillage d'écran pour l'utiliser à nouveau.
+Turn off journal lock	Désactiver le verrouillage du journal
+Your Google Drive already has a Nurday backup from {0}. Restore it to bring that data to this phone. Replacing it deletes that backup for good and saves this phone's data instead.	Votre Google Drive contient déjà une sauvegarde Nurday du {0}. Restaurez-la pour retrouver ces données sur ce téléphone. La remplacer supprime définitivement cette sauvegarde et enregistre à la place les données de ce téléphone.
+Your days at a glance	Vos journées en un coup d'œil
+Your first week will appear here	Votre première semaine apparaîtra ici
+Your location took too long to find. Try again outdoors, or search for a city instead.	Votre position a mis trop de temps à être trouvée. Réessayez à l'extérieur, ou cherchez plutôt une ville.
+Your records	Vos relevés
+prayers logged	prières notées
+{0} of 5 prayers logged today	{0} prières sur 5 notées aujourd'hui
+{0} prayed · {1} of 5 today	{0} accomplie · {1} sur 5 aujourd'hui
+{0} prayed. Tap to unmark	{0} accomplie. Touchez pour annuler
+Choose Save in the menu of an ayah or hadith card on Today to keep it here.	Choisissez Enregistrer dans le menu d'une carte de verset ou de hadith sur Aujourd'hui pour la garder ici.
+Log a mood, a prayer or a habit, and your days start to take shape.	Notez une humeur, une prière ou une habitude, et vos journées prennent forme.
+Off	Désactivé
+Always on	Toujours
+Follow phone	Comme le téléphone
+Animations	Animations
+Featured	À la une
+More themes	Plus de thèmes
+Muharram	Mouharram
+Safar	Safar
+Rabi' al-Awwal	Rabia al-Awal
+Rabi' al-Thani	Rabia ath-Thani
+Jumada al-Awwal	Joumada al-Oula
+Jumada al-Thani	Joumada ath-Thania
+Rajab	Rajab
+Sha'ban	Chaabane
+Ramadan	Ramadan
+Shawwal	Chawwal
+Dhu al-Qi'dah	Dhou al-Qi'da
+Dhu al-Hijjah	Dhou al-Hijja

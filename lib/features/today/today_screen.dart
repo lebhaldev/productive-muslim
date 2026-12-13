@@ -96,9 +96,16 @@ class _Header extends ConsumerWidget {
                   Semantics(
                     container: true,
                     header: true,
-                    child: Text(
-                      greetingFor(hour, AppLocalizations.of(context)),
-                      style: heading(28),
+                    // One line: scales down rather than breaking the
+                    // greeting over two lines next to the weather.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        greetingFor(hour, AppLocalizations.of(context)),
+                        maxLines: 1,
+                        style: heading(28),
+                      ),
                     ),
                   ),
                 ],
@@ -326,9 +333,8 @@ class _HabitsSection extends ConsumerWidget {
                 key: const Key('excused-today'),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.neutral700,
-                  textStyle: const TextStyle(
-                    decoration: TextDecoration.underline,
-                  ),
+                  textStyle: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(decoration: TextDecoration.underline),
                 ),
                 onPressed: () =>
                     db.setExcused(today, true, ref.read(clockProvider).now()),
@@ -341,22 +347,14 @@ class _HabitsSection extends ConsumerWidget {
   }
 }
 
-/// One segment per habit, then one per prayer when faith cards are on
-/// (FR-17): habits first, prayers after, done segments filled.
+/// One segment per active habit, done segments filled. Prayers have their
+/// own count on the prayer card ("2 of 5 today"), so they are not mixed in.
 List<bool> todaySegments(WidgetRef ref, String today) {
   final habits = (ref.watch(habitsProvider).value ?? const []).where(
     (h) => !h.archived,
   );
   final done = ref.watch(completionsProvider).value ?? const {};
-  final showFaith = settingsOf(ref).showFaith;
-  final logged = showFaith
-      ? (ref.watch(prayerLogsProvider).value?[today] ?? const <String>{})
-      : const <String>{};
-  return [
-    for (final h in habits) done[h.id]?.contains(today) ?? false,
-    if (showFaith)
-      for (final p in fivePrayers) logged.contains(p.name),
-  ];
+  return [for (final h in habits) done[h.id]?.contains(today) ?? false];
 }
 
 class TodayBar extends StatelessWidget {

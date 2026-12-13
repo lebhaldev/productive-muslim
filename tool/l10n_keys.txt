@@ -4,25 +4,31 @@
 1 day later
 2 days earlier
 2 days later
+2 of 5 today
 30 days ago
 A calm rhythm for every day.
+A gentle notification when each prayer starts. You can change this anytime in Settings.
 A tracker only. Read in your own mushaf or Quran app.
 Activities
 Activity
 Add
 Add 1 habit
 Add a reminder
+Add {0} habits
 Adjust times to match your mosque
 Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)
 AlQuran Cloud
 AlQuran Cloud (Uthmani text, Saheeh International)
 Alarms & reminders
 Allow on-time alerts
+Always on
+Amethyst
 Amiri Quran
 Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible and Playfair Display (SIL Open Font License)
 An ordinary day is fine.
 Andalus
 Android may delay alerts by a few minutes. Allow "Alarms & reminders" for alerts on the exact minute.
+Animations
 Answered · {0}
 Appearance
 Arabic + English
@@ -49,7 +55,9 @@ Back up once a day to a hidden Nurday folder in your own Google Drive. Nurday ca
 Backed up to Google Drive.
 Backs up once a day.
 Backup
+Backup found in Google Drive
 Backup saved.
+Berry
 Blossom
 Cairo
 Calculated on this phone · {0} · {1}
@@ -64,6 +72,7 @@ Celsius
 Change date
 Check your habits and write a few lines.
 Choose a Nurday backup
+Choose a look you like. Tap one and watch Nurday change.
 Choose a reciter and a surah
 Citrus
 City search and weather use Open-Meteo. "Use my location" asks your phone's built-in geocoder for the place name. Prayer times and Qibla are calculated on this phone.
@@ -84,6 +93,7 @@ Counts stay on this phone, one total per phrase per day.
 Current place: {0}
 Daily content
 Daily content could not load: {0}
+Daily practice
 Daily reminder
 Daily reminder time
 Dark
@@ -92,6 +102,8 @@ Delete this dua?
 Delete {0}
 Delete “{0}”?
 Desert
+Dhu al-Hijjah
+Dhu al-Qi'dah
 Dhuhr
 Disconnect
 Diyanet, Turkey
@@ -109,6 +121,7 @@ Edit dua
 Edition: {0} · fetched {1} · {2}
 Egyptian General Authority
 Elegant
+Ember
 Emerald
 Encouragement, not scripture
 Entry written · journal is locked
@@ -124,10 +137,13 @@ Fasting
 Fasting today
 Fasts and make-up counts
 Fasts to make up
+Featured
 File
 Finding your location…
 Finish by {0}: about {1} pages a day
+Finish date passed ({0}). Choose a new date.
 Fog
+Follow phone
 Font
 Fonts
 For prayer times and weather. Stays on this phone.
@@ -141,6 +157,7 @@ Google Drive
 Google Drive access was refused. Connect again in Settings.
 Google Drive disconnected. Your backup stays in Drive.
 Google Drive is not available right now.
+Google Drive is not connected. Your backup in Drive was not changed.
 Google sign-in is not available. Try again later.
 Grateful for
 Gratitude
@@ -157,6 +174,7 @@ Habits, moods, journal, duas and prayer logs are kept only on this phone.
 Hadith
 Hadith of the day
 Hanafi
+Harbor
 High latitude rule (far north or south)
 Hijri date
 Hold the phone flat, away from metal and magnets. If the needle seems off, move the phone in a figure 8 to calibrate. Sensor readings stay on this phone.
@@ -172,6 +190,8 @@ Its history is removed too. Archive keeps the history.
 Journal
 Journal lock, where your data lives
 Journal, mood, habits and activities are never uploaded. No account needed.
+Jumada al-Awwal
+Jumada al-Thani
 Khatm
 Khatm complete. Start a new one when you are ready.
 Kuwait
@@ -199,12 +219,15 @@ Lovely. Hold on to it.
 Maghrib
 Make-up counts
 Make-up fast
+Mark Asr as prayed
 Mark answered
+Mark {0} as prayed
 Merge
 Merge adds the backup to what is on this phone. Replace deletes everything on this phone first.
 Middle of the night
 Midnight
 Mint
+Mocha
 Modern
 Mono
 Mood
@@ -214,11 +237,17 @@ Mood · last 30 days
 Moonsighting Committee
 More
 More for {0}
+More options
+More themes
 Morning adhkar
 Move back to Asking
 Move up
+Muharram
 Muslim World League
+My duas
 My location
+Neon
+Never miss the time
 New habit
 Next ayah
 Next day
@@ -229,6 +258,7 @@ Night is always dark, for OLED screens.
 No account, no ads.
 No active habits.
 No backup found in your Google Drive.
+No duas yet
 No entry for this day.
 No habits yet. Add one above, like “Read Quran 10 min”.
 No mood
@@ -245,12 +275,16 @@ Note what made today good
 Nothing logged yet
 Nothing logged yet.
 Nothing new in this backup.
+Nothing saved yet
 Notifications are off for Nurday. Allow them in Android settings to get reminders.
 Notifications work. Prayer alerts will look like this.
+Notify me at prayer times
 Noto Naskh Arabic
 Nurday
 Nurday has no server and no account. A daily backup goes only to your own Google Drive.
+Oasis
 Ocean
+Off
 Olive
 On small deeds
 On time
@@ -274,15 +308,16 @@ Peach
 Per-habit reminders are set on each habit.
 Pick a few habits
 Pick your colours
+Pine
 Play
 Plum
 Prayer
+Prayer settings
 Prayer time notifications
 Prayer times
 Prayer today
 Prayers logged
 Prayers to make up
-Preview
 Previous ayah
 Previous day
 Previous month
@@ -300,7 +335,11 @@ Qur'an {0}
 Quran
 Quran reading
 Quran.com
+Rabi' al-Awwal
+Rabi' al-Thani
 Rain
+Rajab
+Ramadan
 Ramadan · day {0}
 Read Qur'an
 Recitation streams from AlQuran Cloud (cdn.islamic.network) while you listen. Only the surah number and the reciter are sent. Playback stops when Nurday is closed.
@@ -310,15 +349,18 @@ Reflect
 Related hadith
 Reminder for {0}
 Reminders
-Remove
 Remove animations
 Remove from Saved
+Remove reminder
 Replace
+Replace it with this phone's data
 Reset today
 Restore
+Restore it
 Restored
 Rose
 Rounded
+Safar
 Saheeh International
 Sahih al-Bukhari and Sahih Muslim, Arabic and English from the fawazahmed0/hadith-api dataset (public domain); English by Muhammad Muhsin Khan and Abdul Hamid Siddiqui; Bukhari references to sunnah.com
 Same lock as your journal.
@@ -341,8 +383,10 @@ Set your city in Settings to see suhoor and iftar times.
 Set your city in Settings to see the Qibla.
 Settings
 Seventh of the night
+Sha'ban
 Share
 Share as image
+Shawwal
 Show another
 Show another {0}
 Show counts
@@ -381,7 +425,6 @@ Take a slow walk
 Tap a prayer that has started to log it. Logs stay on this phone.
 Tap for source
 Tap for tafsir
-Tap the bookmark on an ayah or hadith card to keep it here.
 Tap to log
 Tap to unmark
 Tasbih
@@ -402,6 +445,8 @@ This backup is damaged and was not imported.
 This backup was made by a newer version of Nurday. Update the app, then try again.
 This file is not a Nurday backup.
 This phone has no compass sensor. Use the fixed bearing on the Prayer screen.
+This phone has no screen lock now, so Nurday cannot check it's you. Set up a screen lock in Android settings, or turn the journal lock off. Your entries stay on this phone.
+This phone has no screen lock now, so the journal lock is off. Set up a screen lock to use it again.
 This week
 Thunderstorm
 Time for: {0}
@@ -409,11 +454,12 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.
 Title (optional)
 Today
-Today's times and Qibla
 Today: {0}
 Translation
+Turn off journal lock
 Turn off the journal lock
 Turn {0}° {1}
+Twilight
 Twilight angle
 Umm al-Qura calendar (hijri library)
 Umm al-Qura, Makkah
@@ -441,17 +487,20 @@ Write a few lines
 Write a note to next week
 Write one thing you're grateful for
 Write something to save this day’s entry.
-Write the duas you are making. Only you see them.
 Write today's journal
 Written today · locked
 Yesterday
-You can change them any time in Settings.
+Your Google Drive already has a Nurday backup from {0}. Restore it to bring that data to this phone. Replacing it deletes that backup for good and saves this phone's data instead.
 Your data stays on this phone
 Your data stays on this phone.
 Your day in Nurday
+Your days at a glance
+Your first week will appear here
 Your journal is locked
 Your last 30 days
+Your location took too long to find. Try again outdoors, or search for a city instead.
 Your own duas, private to this phone
+Your records
 Your week
 adhan library (MIT), calculated on this phone
 d MMM HH:mm
@@ -476,6 +525,7 @@ no recording for this ayah
 not logged
 now
 prayer alerts
+prayers logged
 prayers logged this month
 quran-uthmani + en.sahih
 quran-uthmani + quran.com translation 131
@@ -491,17 +541,18 @@ unexpected response
 {0} could not be reached
 {0} logged
 {0} made up this Hijri year
+{0} of 5 prayers logged today
 {0} of {1} days
 {0} of {1} done today
 {0} of {1} pages · about juz {2}
 {0} one minute earlier
 {0} one minute later
+{0} prayed · {1} of 5 today
+{0} prayed. Tap to unmark
 {0} rounds
 {0} unmarked
+{0} {1} {2}
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day
 {0}: {1} of 30 days
 {0}: {1} pages
 {0}° from true North
-• journal
-▪ prayers logged
-● mood

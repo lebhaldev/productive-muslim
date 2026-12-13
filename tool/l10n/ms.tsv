@@ -213,7 +213,6 @@ Prayer time notifications	Pemberitahuan waktu solat
 Prayer times	Waktu solat
 Prayer today	Solat hari ini
 Prayers logged	Solat tercatat
-Preview	Pratonton
 Previous day	Hari sebelumnya
 Previous month	Bulan sebelumnya
 Privacy	Privasi
@@ -228,7 +227,6 @@ Read Qur'an	Membaca Al-Quran
 Reflect	Refleksi
 Reminder for {0}	Pengingat untuk {0}
 Reminders	Pengingat
-Remove	Padam
 Remove animations	Hilangkan animasi
 Remove from Saved	Padam dari Disimpan
 Replace	Ganti
@@ -278,7 +276,6 @@ Take a slow walk	Jalan santai sebentar
 Tap a prayer that has started to log it. Logs stay on this phone.	Ketik solat yang waktunya sudah masuk untuk mencatatnya. Catatan tetap di telefon ini.
 Tap for source	Ketik untuk sumber
 Tap for tafsir	Ketik untuk tafsir
-Tap the bookmark on an ayah or hadith card to keep it here.	Ketik penanda pada kartu ayat atau hadis untuk menyimpannya di sini.
 Tap to log	Ketik untuk mencatat
 Tap to unmark	Ketik untuk membatalkan
 Tehran	Teheran
@@ -300,7 +297,6 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.	Waktu dihitung di telefon ini dari lokasi cuaca anda.
 Title (optional)	Judul (opsional)
 Today	Hari ini
-Today's times and Qibla	Waktu hari ini dan kiblat
 Translation	Terjemahan
 Turn off the journal lock	Matikan kunci jurnal
 Twilight angle	Sudut senja
@@ -332,7 +328,6 @@ Write the duas you are making. Only you see them.	Tulis doa-doa yang anda panjat
 Write today's journal	Tulis jurnal hari ini
 Written today · locked	Ditulis hari ini · terkunci
 Yesterday	Semalam
-You can change them any time in Settings.	anda bisa mengubahnya kapan saja di Tetapan.
 Your data stays on this phone	Data anda tetap di telefon ini
 Your data stays on this phone.	Data anda tetap di telefon ini.
 Your day in Nurday	Hari anda di Nurday
@@ -372,8 +367,6 @@ prayers logged this month	solat tercatat bulan ini
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · dihitung (Umm al-Qura{1}); rukyat setempat bisa berbeda sehari
 {0}: {1} of 30 days	{0}: {1} dari 30 hari
 {0}° from true North	{0}° dari utara sejati
-• journal	• jurnal
-▪ prayers logged	▪ solat tercatat
 rough	berat
 low	rendah
 okay	biasa
@@ -462,3 +455,53 @@ The list of reciters needs a connection once. Mishary Alafasy is used until then
 The list of surahs could not load.	Senarai surah gagal dimuatkan.
 The recitation could not be played.	Bacaan tidak dapat dimainkan.
 {0} could not be reached	{0} tidak dapat dicapai
+A gentle notification when each prayer starts. You can change this anytime in Settings.	Pemberitahuan lembut apabila setiap waktu solat masuk. Anda boleh mengubahnya bila-bila masa dalam Tetapan.
+Add {0} habits	Tambah {0} tabiat
+Backup found in Google Drive	Sandaran ditemui dalam Google Drive
+Choose a look you like. Tap one and watch Nurday change.	Pilih rupa yang anda suka. Ketik satu dan lihat Nurday berubah.
+Daily practice	Amalan harian
+Finish date passed ({0}). Choose a new date.	Tarikh tamat sudah berlalu ({0}). Pilih tarikh baharu.
+Google Drive is not connected. Your backup in Drive was not changed.	Google Drive tidak disambungkan. Sandaran anda dalam Drive tidak diubah.
+Mark {0} as prayed	Tandakan {0} sudah ditunaikan
+More options	Lagi pilihan
+My duas	Doa saya
+Never miss the time	Jangan terlepas waktunya
+No duas yet	Belum ada doa
+Nothing saved yet	Belum ada yang disimpan
+Notify me at prayer times	Beritahu saya pada waktu solat
+Prayer settings	Tetapan solat
+Remove reminder	Buang peringatan
+Replace it with this phone's data	Gantikan dengan data telefon ini
+Restore it	Pulihkan
+This phone has no screen lock now, so Nurday cannot check it's you. Set up a screen lock in Android settings, or turn the journal lock off. Your entries stay on this phone.	Telefon ini kini tiada kunci skrin, jadi Nurday tidak dapat memastikan ini anda. Tetapkan kunci skrin dalam tetapan Android, atau matikan kunci jurnal. Catatan anda kekal dalam telefon ini.
+This phone has no screen lock now, so the journal lock is off. Set up a screen lock to use it again.	Telefon ini kini tiada kunci skrin, jadi kunci jurnal dimatikan. Tetapkan kunci skrin untuk menggunakannya semula.
+Turn off journal lock	Matikan kunci jurnal
+Your Google Drive already has a Nurday backup from {0}. Restore it to bring that data to this phone. Replacing it deletes that backup for good and saves this phone's data instead.	Google Drive anda sudah ada sandaran Nurday dari {0}. Pulihkannya untuk membawa data itu ke telefon ini. Menggantikannya memadam sandaran itu buat selamanya dan menyimpan data telefon ini sebagai ganti.
+Your days at a glance	Hari-hari anda sepintas lalu
+Your first week will appear here	Minggu pertama anda akan muncul di sini
+Your location took too long to find. Try again outdoors, or search for a city instead.	Lokasi anda terlalu lama untuk ditemui. Cuba lagi di luar, atau cari bandar sahaja.
+Your records	Rekod anda
+prayers logged	solat dicatat
+{0} of 5 prayers logged today	{0} daripada 5 solat dicatat hari ini
+{0} prayed · {1} of 5 today	{0} ditunaikan · {1} daripada 5 hari ini
+{0} prayed. Tap to unmark	{0} ditunaikan. Ketik untuk membatalkan
+Choose Save in the menu of an ayah or hadith card on Today to keep it here.	Pilih Simpan dalam menu kad ayat atau hadis di Hari ini untuk menyimpannya di sini.
+Log a mood, a prayer or a habit, and your days start to take shape.	Catat mood, solat atau tabiat, dan hari-hari anda mula terbentuk.
+Off	Mati
+Always on	Sentiasa hidup
+Follow phone	Ikut telefon
+Animations	Animasi
+Featured	Pilihan
+More themes	Lagi tema
+Muharram	Muharam
+Safar	Safar
+Rabi' al-Awwal	Rabiulawal
+Rabi' al-Thani	Rabiulakhir
+Jumada al-Awwal	Jamadilawal
+Jumada al-Thani	Jamadilakhir
+Rajab	Rejab
+Sha'ban	Syaaban
+Ramadan	Ramadan
+Shawwal	Syawal
+Dhu al-Qi'dah	Zulkaedah
+Dhu al-Hijjah	Zulhijah

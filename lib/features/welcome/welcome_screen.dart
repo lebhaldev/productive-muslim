@@ -10,6 +10,8 @@ import '../../widgets/motion.dart';
 import '../settings/appearance_section.dart';
 import '../settings/theme_gallery.dart';
 import '../settings/location_section.dart';
+import '../settings/settings_widgets.dart';
+import '../../data/prayer/prayer.dart';
 
 /// Starter habits offered on first run, in this order.
 const starterHabits = [
@@ -21,10 +23,12 @@ const starterHabits = [
   'Walk',
 ];
 
-enum _Step { location, habits, colours, privacy }
+enum _Step { location, prayer, habits, privacy, colours }
 
-/// First run: location, starter habits, colours, privacy promise. Every step
-/// can be skipped; finishing or skipping the last one never shows them again.
+/// First run: location, prayer reminders, starter habits, privacy promise.
+/// Every step can be skipped; finishing or skipping the last one never shows
+/// them again. Colours live in Settings (the colour step is only shown to
+/// phones set up before it existed).
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key, this.themeOnly = false});
 
@@ -38,21 +42,30 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   int _index = 0;
   final _picked = <String>{};
+  bool _busy = false;
 
-  List<_Step> get _steps =>
-      widget.themeOnly ? const [_Step.colours] : _Step.values;
+  List<_Step> get _steps => widget.themeOnly
+      ? const [_Step.colours]
+      : const [_Step.location, _Step.prayer, _Step.habits, _Step.privacy];
   _Step get _step => _steps[_index];
   bool get _isLast => _index == _steps.length - 1;
 
   Future<void> _next() async {
-    if (_step == _Step.habits && _picked.isNotEmpty) {
-      final db = ref.read(databaseProvider);
-      for (final h in starterHabits.where(_picked.contains)) {
-        await db.addHabit(h);
+    if (_busy) return;
+    _busy = true;
+    try {
+      if (_step == _Step.habits && _picked.isNotEmpty) {
+        final db = ref.read(databaseProvider);
+        // Saved in the interface language, as the user read them.
+        for (final h in starterHabits.where(_picked.contains)) {
+          await db.addHabit(tr(h));
+        }
+        _picked.clear();
       }
-      _picked.clear();
+      await _advance();
+    } finally {
+      _busy = false;
     }
-    await _advance();
   }
 
   Future<void> _advance() async {
@@ -77,13 +90,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         'Where are you?',
         'For prayer times and weather. Stays on this phone.',
       ),
+      _Step.prayer => (
+        'Never miss the time',
+        'A gentle notification when each prayer starts. You can change this anytime in Settings.',
+      ),
       _Step.habits => (
         'Pick a few habits',
         'Start small. You can change these anytime.',
       ),
       _Step.colours => (
         'Pick your colours',
-        'Nine new palettes, light or dark. Tap one and watch Nurday change.',
+        'Choose a look you like. Tap one and watch Nurday change.',
       ),
       _Step.privacy => (
         'Your data stays on this phone.',
@@ -91,11 +108,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       ),
     };
     final action = switch (_step) {
-      _ when widget.themeOnly => 'Done',
+      _ when widget.themeOnly => tr('Done'),
       _Step.habits when _picked.isNotEmpty =>
-        _picked.length == 1 ? 'Add 1 habit' : 'Add ${_picked.length} habits',
-      _Step.privacy => 'Start my day',
-      _ => 'Continue',
+        _picked.length == 1
+            ? tr('Add 1 habit')
+            : tr('Add {0} habits', [_picked.length]),
+      _Step.privacy => tr('Start my day'),
+      _ => tr('Continue'),
     };
     return Scaffold(
       body: SafeArea(
@@ -161,14 +180,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     ),
                   Semantics(
                     header: true,
-                    child: Text(title, style: heading(26)),
+                    child: Text(tr(title), style: heading(26)),
                   ),
-                  Text(sub, style: meta(size: 14)),
+                  Text(tr(sub), style: meta(size: 14)),
                   if (_step == _Step.colours) ...[
                     const LiveThemePreview(),
                     const ThemePicker(),
                   ],
                   if (_step == _Step.location) const LocationSection(),
+                  if (_step == _Step.prayer) const _PrayerStep(),
                   if (_step == _Step.habits)
                     Wrap(
                       spacing: 8,
@@ -177,7 +197,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         for (final h in starterHabits)
                           FilterChip(
                             key: Key('starter-$h'),
-                            label: Text(h),
+                            label: Text(tr(h)),
                             selected: _picked.contains(h),
                             onSelected: (on) => setState(
                               () => on ? _picked.add(h) : _picked.remove(h),
@@ -219,6 +239,81 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// First-run prayer step: method, Asr and the prayer-time notifications,
+/// asked here so Android's permission prompt comes with its reason.
+class _PrayerStep extends ConsumerStatefulWidget {
+  const _PrayerStep();
+
+  @override
+  ConsumerState<_PrayerStep> createState() => _PrayerStepState();
+}
+
+class _PrayerStepState extends ConsumerState<_PrayerStep> {
+  String? _note;
+  bool? _exact;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkExact();
+  }
+
+  Future<void> _checkExact() async {
+    final ok = await ref.read(reminderSchedulerProvider).canExact();
+    if (mounted) setState(() => _exact = ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = settingsOf(ref);
+    final method = ref.watch(prayerMethodProvider);
+    return NCard(
+      gap: 10,
+      children: [
+        SettingSwitch(
+          switchKey: const Key('welcome-prayer-alerts'),
+          title: tr('Notify me at prayer times'),
+          value: s.prayerAlerts,
+          onChanged: (on) async {
+            final note = await ref.setNotifying(
+              'prayerAlerts',
+              on,
+              'prayer alerts',
+            );
+            if (mounted) setState(() => _note = note);
+          },
+        ),
+        if (_note != null) Note(_note!, warn: true),
+        if (s.prayerAlerts && _exact == false)
+          OutlinedButton(
+            key: const Key('welcome-allow-exact'),
+            onPressed: () async {
+              await ref.read(reminderSchedulerProvider).requestExact();
+              await _checkExact();
+            },
+            child: const Tr('Allow on-time alerts'),
+          ),
+        SettingPicker<PrayerMethod>(
+          key: ValueKey(method),
+          label: tr('Calculation method'),
+          value: method,
+          options: {for (final m in PrayerMethod.values) m: m.label},
+          onChanged: (m) => ref.putSetting('prayerMethod', m.name),
+        ),
+        SettingPicker<AsrMadhab>(
+          label: tr('Asr'),
+          value: s.madhab,
+          options: {for (final m in AsrMadhab.values) m: m.label},
+          onChanged: (m) => ref.putSetting(
+            'madhab',
+            m == AsrMadhab.hanafi ? 'hanafi' : 'shafi',
+          ),
+        ),
+      ],
     );
   }
 }

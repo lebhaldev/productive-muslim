@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app/providers.dart';
@@ -61,6 +62,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     return ScreenBody(
       children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: IconButton(
+            key: const Key('calendar-back'),
+            tooltip: tr('Back'),
+            icon: const BackButtonIcon(),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/more'),
+          ),
+        ),
         ScreenTitle(
           DateFormat('MMMM y').format(month),
           trailing: Row(

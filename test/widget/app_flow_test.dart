@@ -90,6 +90,13 @@ void main() {
     await settle(tester);
   }
 
+  /// The calendar lives under More now.
+  Future<void> openCalendar(WidgetTester tester) async {
+    GoRouter.of(tester.element(find.byType(Scaffold).last))
+        .go('/more/calendar');
+    await settle(tester);
+  }
+
   /// Settings open from the gear on Today, then one section.
   Future<void> openSettings(WidgetTester tester, String section) async {
     await tapTab(tester, 'Today');
@@ -105,7 +112,7 @@ void main() {
       final db = memoryDb();
       await tester.runAsync(() => db.putSetting('city', 'London'));
       await pumpApp(tester, db: db);
-      expect(find.text("Mon 5 Oct · 24 Rabi' Al-Thani 1448"), findsOneWidget);
+      expect(find.text("Mon 5 Oct · 24 Rabi' al-Thani 1448"), findsOneWidget);
       expect(find.text('Good morning'), findsOneWidget);
       expect(find.text('14°'), findsOneWidget);
       expect(find.text('Light cloud · London'), findsOneWidget);
@@ -186,11 +193,11 @@ void main() {
       await scrollTo(tester, find.text('Morning walk'));
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));
       await settle(tester);
-      // One segment for the habit and five for the prayers (FR-17).
-      expect(find.text('0 of 6 today'), findsOneWidget);
+      // Habits only; prayers have their own count on the prayer card.
+      expect(find.text('0 of 1 today'), findsOneWidget);
       await tester.tap(find.text('Morning walk'));
       await settle(tester);
-      expect(find.text('1 of 6 today'), findsOneWidget);
+      expect(find.text('All done today'), findsOneWidget);
       expect(find.text('1 of 7 days'), findsOneWidget);
 
       // Mood
@@ -225,7 +232,7 @@ void main() {
       expect(find.textContaining('Saved on this phone'), findsOneWidget);
 
       // Calendar day detail
-      await tapTab(tester, 'Calendar');
+      await openCalendar(tester);
       expect(find.text('October 2026'), findsOneWidget);
       await scrollTo(
         tester,
@@ -263,7 +270,7 @@ void main() {
     );
     await scrollTo(tester, find.text('Read Quran 10 min'));
     expect(find.text('Read Quran 10 min'), findsOneWidget);
-    await tapTab(tester, 'Calendar');
+    await openCalendar(tester);
     await scrollTo(tester, find.text('Offline entry'));
     expect(find.text('Offline entry'), findsOneWidget);
     expect(find.text('bright'), findsOneWidget);
@@ -384,7 +391,7 @@ void main() {
     await scrollTo(tester, find.text('Written today · locked'));
     expect(find.text('Private'), findsNothing);
 
-    await tapTab(tester, 'Calendar');
+    await openCalendar(tester);
     expect(find.textContaining('Secret words'), findsNothing);
 
     await tapTab(tester, 'Journal');
@@ -483,6 +490,27 @@ void main() {
     expect(find.textContaining('Muslim World League'), findsOneWidget);
     await scrollTo(tester, find.text('QIBLA'));
     expect(find.textContaining('° from true North'), findsOneWidget);
+    await closeApp(tester, db);
+  });
+
+  testWidgets('Today marks the prayer in its time, and Prayer is a tab', (
+    tester,
+  ) async {
+    final db = memoryDb();
+    await tester.runAsync(() => db.putSetting('city', 'London'));
+    await pumpApp(tester, db: db, at: DateTime(2026, 10, 5, 13, 30));
+    expect(find.text('Mark Dhuhr as prayed'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('mark-prayed')));
+    await settle(tester);
+    expect(find.text('Dhuhr prayed · 1 of 5 today'), findsOneWidget);
+    final logs = await tester.runAsync(() => db.watchPrayerLogs().first);
+    expect(
+      logs!.where((l) => l.dayKey == '2026-10-05').map((l) => l.prayer),
+      contains('dhuhr'),
+    );
+    await tapTab(tester, 'Prayer');
+    expect(find.text('1 of 5 prayers logged today'), findsOneWidget);
+    expect(find.byKey(const Key('prayer-row-asr')), findsOneWidget);
     await closeApp(tester, db);
   });
 
@@ -872,7 +900,7 @@ void main() {
     final j = await tester.runAsync(() => db.watchJournals().first);
     expect(gratitudeLines(j!.single), ['Sunshine', '', 'Tea']);
 
-    await tapTab(tester, 'Calendar');
+    await openCalendar(tester);
     await scrollTo(tester, find.byKey(const Key('calendar-gratitude-0')));
     expect(find.text('Grateful for'), findsOneWidget);
     expect(
@@ -960,21 +988,20 @@ void main() {
     expect(find.text('Step 1 of 4'), findsOneWidget);
     await tester.tap(find.byKey(const Key('welcome-skip')));
     await settle(tester);
+    expect(find.text('Never miss the time'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('welcome-prayer-alerts')));
+    await settle(tester);
+    expect(
+      (await tester.runAsync(() => db.watchSettings().first))!['prayerAlerts'],
+      'true',
+    );
+    await tester.tap(find.byKey(const Key('welcome-next')));
+    await settle(tester);
     expect(find.text('Pick a few habits'), findsOneWidget);
     await tester.tap(find.byKey(const Key('starter-Walk')));
     await tester.tap(find.byKey(const Key("starter-Read Qur'an")));
     await settle(tester);
     expect(find.text('Add 2 habits'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('welcome-next')));
-    await settle(tester);
-    expect(find.text('Pick your colours'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('color-theme-berry')));
-    await settle(tester);
-    expect(
-      (await tester.runAsync(() => db.watchSettings().first))!['colorTheme'],
-      'berry',
-    );
-    expect(AppColors.current, Palette.berryLight, reason: 'live preview');
     await tester.tap(find.byKey(const Key('welcome-next')));
     await settle(tester);
     expect(find.text('Your data stays on this phone.'), findsOneWidget);
@@ -987,7 +1014,6 @@ void main() {
     expect(settings!['onboarded'], 'true');
     expect(settings['themePicked2'], 'true');
     expect(find.text('Where are you?'), findsNothing);
-    AppColors.current = Palette.light;
     await scrollTo(tester, find.text('Walk'));
     expect(find.text('Walk'), findsOneWidget);
     await closeApp(tester, db);

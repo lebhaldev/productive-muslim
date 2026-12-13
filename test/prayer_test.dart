@@ -58,7 +58,7 @@ void main() {
   });
 
   test('Hijri date (Umm al-Qura)', () {
-    expect(hijriLabel(DateTime(2026, 10, 5)), "24 Rabi' Al-Thani 1448");
+    expect(hijriLabel(DateTime(2026, 10, 5)), "24 Rabi' al-Thani 1448");
   });
 
   test('country picks the usual method, others fall back to MWL', () {

@@ -181,5 +181,21 @@ String hijriLabel(DateTime date, {int offset = 0}) {
   final h = HijriCalendar.fromDate(
     DateTime(date.year, date.month, date.day + offset),
   );
-  return '${h.hDay} ${h.getLongMonthName()} ${h.hYear}';
+  return tr('{0} {1} {2}', [h.hDay, tr(hijriMonths[h.hMonth - 1]), h.hYear]);
 }
+
+/// English Hijri month names; each is translated in the l10n assets.
+const hijriMonths = [
+  'Muharram',
+  'Safar',
+  "Rabi' al-Awwal",
+  "Rabi' al-Thani",
+  'Jumada al-Awwal',
+  'Jumada al-Thani',
+  'Rajab',
+  "Sha'ban",
+  'Ramadan',
+  'Shawwal',
+  "Dhu al-Qi'dah",
+  'Dhu al-Hijjah',
+];

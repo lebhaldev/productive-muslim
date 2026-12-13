@@ -224,7 +224,6 @@ Prayer time notifications	Namaz vakti bildirimleri
 Prayer times	Namaz vakitleri
 Prayer today	Bugünün namazları
 Prayers logged	Kaydedilen namazlar
-Preview	Önizleme
 Previous day	Önceki gün
 Previous month	Önceki ay
 Privacy	Gizlilik
@@ -240,7 +239,6 @@ Read Qur'an	Kur'an oku
 Reflect	Tefekkür
 Reminder for {0}	{0} için hatırlatıcı
 Reminders	Hatırlatıcılar
-Remove	Kaldır
 Remove animations	Animasyonları kaldır
 Remove from Saved	Kaydedilenlerden kaldır
 Replace	Değiştir
@@ -292,7 +290,6 @@ Take a slow walk	Yavaş bir yürüyüş yapın
 Tap a prayer that has started to log it. Logs stay on this phone.	Vakti girmiş bir namaza dokunarak kaydedin. Kayıtlar bu telefonda kalır.
 Tap for source	Kaynak için dokunun
 Tap for tafsir	Tefsir için dokunun
-Tap the bookmark on an ayah or hadith card to keep it here.	Burada tutmak için ayet veya hadis kartındaki yer imine dokunun.
 Tap to log	Kaydetmek için dokunun
 Tap to unmark	İşareti kaldırmak için dokunun
 Tehran	Tahran
@@ -314,7 +311,6 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.	Vakitler bu telefonda hava durumu konumunuza göre hesaplanır.
 Title (optional)	Başlık (isteğe bağlı)
 Today	Bugün
-Today's times and Qibla	Bugünün vakitleri ve kıble
 Translation	Çeviri
 Turn off the journal lock	Günlük kilidini kapat
 Twilight angle	Alacakaranlık açısı
@@ -347,7 +343,6 @@ Write the duas you are making. Only you see them.	Ettiğiniz duaları yazın. On
 Write today's journal	Bugünün günlüğünü yaz
 Written today · locked	Bugün yazıldı · kilitli
 Yesterday	Dün
-You can change them any time in Settings.	Bunları istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.
 Your data stays on this phone	Verileriniz bu telefonda kalır
 Your data stays on this phone.	Verileriniz bu telefonda kalır.
 Your day in Nurday	Nurday'de gününüz
@@ -387,9 +382,6 @@ prayers logged this month	bu ay kaydedilen namazlar
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · hesaplandı (Ümmü'l-Kura{1}); yerel hilal gözlemi bir gün farklı olabilir
 {0}: {1} of 30 days	{0}: 30 günün {1} günü
 {0}° from true North	gerçek kuzeyden {0}°
-• journal	• günlük
-▪ prayers logged	▪ kaydedilen namazlar
-● mood	● ruh hali
 rough	zor
 low	düşük
 okay	idare eder
@@ -480,3 +472,53 @@ The list of reciters needs a connection once. Mishary Alafasy is used until then
 The list of surahs could not load.	Sure listesi yüklenemedi.
 The recitation could not be played.	Tilavet oynatılamadı.
 {0} could not be reached	{0} adresine ulaşılamadı
+A gentle notification when each prayer starts. You can change this anytime in Settings.	Her namaz vakti girdiğinde nazik bir bildirim. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.
+Add {0} habits	{0} alışkanlık ekle
+Backup found in Google Drive	Google Drive'da yedek bulundu
+Choose a look you like. Tap one and watch Nurday change.	Beğendiğiniz bir görünüm seçin. Birine dokunun ve Nurday'in değiştiğini görün.
+Daily practice	Günlük ibadet
+Finish date passed ({0}). Choose a new date.	Bitiş tarihi geçti ({0}). Yeni bir tarih seçin.
+Google Drive is not connected. Your backup in Drive was not changed.	Google Drive bağlı değil. Drive'daki yedeğiniz değiştirilmedi.
+Mark {0} as prayed	{0} kılındı olarak işaretle
+More options	Diğer seçenekler
+My duas	Dualarım
+Never miss the time	Vakti kaçırmayın
+No duas yet	Henüz dua yok
+Nothing saved yet	Henüz kaydedilen bir şey yok
+Notify me at prayer times	Namaz vakitlerinde bana bildir
+Prayer settings	Namaz ayarları
+Remove reminder	Hatırlatıcıyı kaldır
+Replace it with this phone's data	Bu telefonun verileriyle değiştir
+Restore it	Geri yükle
+This phone has no screen lock now, so Nurday cannot check it's you. Set up a screen lock in Android settings, or turn the journal lock off. Your entries stay on this phone.	Bu telefonda artık ekran kilidi yok, bu yüzden Nurday sizin olduğunuzu doğrulayamıyor. Android ayarlarından bir ekran kilidi kurun veya günlük kilidini kapatın. Kayıtlarınız bu telefonda kalır.
+This phone has no screen lock now, so the journal lock is off. Set up a screen lock to use it again.	Bu telefonda artık ekran kilidi yok, bu yüzden günlük kilidi kapatıldı. Yeniden kullanmak için bir ekran kilidi kurun.
+Turn off journal lock	Günlük kilidini kapat
+Your Google Drive already has a Nurday backup from {0}. Restore it to bring that data to this phone. Replacing it deletes that backup for good and saves this phone's data instead.	Google Drive'ınızda zaten {0} tarihli bir Nurday yedeği var. Bu verileri bu telefona getirmek için geri yükleyin. Değiştirmek o yedeği kalıcı olarak siler ve yerine bu telefonun verilerini kaydeder.
+Your days at a glance	Günlerinize bir bakışta
+Your first week will appear here	İlk haftanız burada görünecek
+Your location took too long to find. Try again outdoors, or search for a city instead.	Konumunuz çok uzun sürede bulunamadı. Açık havada tekrar deneyin veya bunun yerine bir şehir arayın.
+Your records	Kayıtlarınız
+prayers logged	kaydedilen namaz
+{0} of 5 prayers logged today	Bugün 5 namazdan {0} kaydedildi
+{0} prayed · {1} of 5 today	{0} kılındı · bugün 5'te {1}
+{0} prayed. Tap to unmark	{0} kılındı. Geri almak için dokunun
+Choose Save in the menu of an ayah or hadith card on Today to keep it here.	Bugün sekmesindeki bir ayet veya hadis kartının menüsünden Kaydet'i seçerek burada saklayın.
+Log a mood, a prayer or a habit, and your days start to take shape.	Bir ruh hali, namaz veya alışkanlık kaydedin, günleriniz şekillenmeye başlasın.
+Off	Kapalı
+Always on	Her zaman açık
+Follow phone	Telefona uy
+Animations	Animasyonlar
+Featured	Öne çıkanlar
+More themes	Daha fazla tema
+Muharram	Muharrem
+Safar	Safer
+Rabi' al-Awwal	Rebiülevvel
+Rabi' al-Thani	Rebiülahir
+Jumada al-Awwal	Cemaziyelevvel
+Jumada al-Thani	Cemaziyelahir
+Rajab	Recep
+Sha'ban	Şaban
+Ramadan	Ramazan
+Shawwal	Şevval
+Dhu al-Qi'dah	Zilkade
+Dhu al-Hijjah	Zilhicce

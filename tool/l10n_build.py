@@ -15,6 +15,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 keys = set((ROOT / 'tool/l10n_keys.txt').read_text(encoding='utf-8').splitlines())
 # Built at runtime, so not found by the key scan.
 keys |= {'rough', 'low', 'okay', 'good', 'bright', 'preview', 'page', 'pages'}
+# EmptyState bodies, passed as `body:` and translated inside the widget.
+keys |= {
+    'Choose Save in the menu of an ayah or hadith card on Today to keep it here.',
+    'Log a mood, a prayer or a habit, and your days start to take shape.',
+    'Write the duas you are making. Only you see them.',
+}
 ok = True
 for src in sorted((ROOT / 'tool/l10n').glob('*.tsv')):
     out = {}

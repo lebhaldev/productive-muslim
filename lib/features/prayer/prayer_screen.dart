@@ -11,7 +11,7 @@ import '../../core/day_key.dart';
 import '../../data/prayer/prayer.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
-import '../more/more_screen.dart';
+import '../../widgets/motion.dart';
 import 'prayer_arc.dart';
 
 String _t(DateTime t) => DateFormat('HH:mm').format(t);
@@ -42,8 +42,11 @@ class PrayerCard extends ConsumerWidget {
     final label = prayerLabels[next.name]!;
     final nextToday = isSameDay(next.at, day[next.name]) ? next.name : null;
     final until = untilLabel(next.at.difference(now));
+    final logged = ref.watch(prayerLogsProvider).value?[today] ?? const {};
+    final current = currentPrayer(day, now);
+    final prayed = prayedCount(logged);
     return NCard(
-      onTap: () => context.go('/more/prayer'),
+      onTap: () => context.go('/prayer'),
       children: [
         Row(
           children: [
@@ -89,12 +92,114 @@ class PrayerCard extends ConsumerWidget {
                 shape: const StadiumBorder(),
                 side: BorderSide(color: AppColors.neutral400),
               ),
-              onPressed: () => context.go('/more/prayer'),
+              onPressed: () => context.push('/prayer/qibla'),
               child: const Tr('Qibla'),
             ),
           ],
         ),
+        if (current != null)
+          _MarkPrayed(
+            prayer: current,
+            done: logged.contains(current.name),
+            prayed: prayed,
+            onTap: () => togglePrayerLog(context, ref, today, current),
+          ),
       ],
+    );
+  }
+}
+
+/// How many of the five prayers are logged in [logged].
+int prayedCount(Set<String> logged) => PrayerName.values
+    .where((p) => p != PrayerName.sunrise && logged.contains(p.name))
+    .length;
+
+/// The prayer whose time has started and not yet ended (sunrise ends Fajr),
+/// or null before Fajr and between sunrise and Dhuhr.
+PrayerName? currentPrayer(PrayerDay day, DateTime now) {
+  PrayerName? current;
+  for (final p in PrayerName.values) {
+    if (!day[p].isAfter(now)) current = p;
+  }
+  return current == PrayerName.sunrise ? null : current;
+}
+
+/// "Mark Asr as prayed": the one-tap check-in for the prayer in its time.
+/// Never says "missed" (FR-16).
+class _MarkPrayed extends StatelessWidget {
+  const _MarkPrayed({
+    required this.prayer,
+    required this.done,
+    required this.prayed,
+    required this.onTap,
+  });
+  final PrayerName prayer;
+  final bool done;
+  final int prayed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = prayerLabels[prayer]!;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: AnimatedSwitcher(
+        duration: motion(context, Motion.medium),
+        child: done
+            ? Semantics(
+                key: const Key('prayed-done'),
+                button: true,
+                label: tr('{0} prayed. Tap to unmark', [name]),
+                excludeSemantics: true,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  onTap: onTap,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(
+                      children: [
+                        TickBurst(
+                          on: done,
+                          color: AppColors.sage600,
+                          child: Icon(
+                            Icons.check_circle,
+                            color: AppColors.sage600,
+                            size: 26,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Tr(
+                            '{0} prayed · {1} of 5 today',
+                            args: [name, prayed],
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            : SizedBox(
+                key: const Key('mark-prayed'),
+                width: double.infinity,
+                height: 48,
+                child: FilledButton.icon(
+                  onPressed: onTap,
+                  style: FilledButton.styleFrom(shape: const StadiumBorder()),
+                  icon: const Icon(Icons.check, size: 20),
+                  label: Text(
+                    tr('Mark {0} as prayed', [name]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+      ),
     );
   }
 }
@@ -102,7 +207,7 @@ class PrayerCard extends ConsumerWidget {
 bool isSameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
-/// More → Prayer times: today's times and the Qibla bearing.
+/// Prayer tab: today's times, the prayer log and the Qibla bearing.
 class PrayerScreen extends ConsumerWidget {
   const PrayerScreen({super.key});
 
@@ -118,7 +223,7 @@ class PrayerScreen extends ConsumerWidget {
     if (loc == null || day == null || tomorrow == null) {
       return ScreenBody(
         children: [
-          const MoreTitle('Prayer times'),
+          const ScreenTitle('Prayer'),
           NCard(
             children: [
               Text(
@@ -143,21 +248,19 @@ class PrayerScreen extends ConsumerWidget {
     final bearing = qiblaBearing(loc.lat, loc.lon);
     return ScreenBody(
       children: [
-        const MoreTitle('Prayer times'),
-        Tr(
-          'Asr {0} · change in Settings',
-          args: [s.madhab == AsrMadhab.hanafi ? 'Hanafi' : 'standard'],
-          style: meta(size: 13),
+        ScreenTitle(
+          'Prayer',
+          trailing: IconButton(
+            key: const Key('prayer-settings'),
+            tooltip: tr('Prayer settings'),
+            onPressed: () => context.push('/settings/prayer'),
+            icon: const Icon(Icons.tune),
+          ),
         ),
         Tr(
-          '{0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day',
-          args: [
-            hijriLabel(parseDayKey(today), offset: s.hijriOffset),
-            s.hijriOffset == 0
-                ? ''
-                : ', ${s.hijriOffset > 0 ? '+' : ''}${s.hijriOffset} days',
-          ],
-          style: meta(size: 13),
+          '{0} of 5 prayers logged today',
+          args: [prayedCount(logged)],
+          style: meta(size: 14, color: AppColors.neutral800),
         ),
         NCard(
           children: [
@@ -218,7 +321,7 @@ class PrayerScreen extends ConsumerWidget {
             Align(
               child: FilledButton.icon(
                 key: const Key('qibla-live-open'),
-                onPressed: () => context.go('/more/qibla'),
+                onPressed: () => context.push('/prayer/qibla'),
                 icon: const Icon(Icons.explore_outlined, size: 18),
                 label: const Tr('Live compass'),
               ),
@@ -228,6 +331,21 @@ class PrayerScreen extends ConsumerWidget {
         Tr(
           'Times are calculated on this phone and shown in its time zone. Check with your local mosque, especially for Fajr and Isha.',
           style: meta(),
+        ),
+        Tr(
+          'Asr {0} · change in Settings',
+          args: [s.madhab == AsrMadhab.hanafi ? 'Hanafi' : 'standard'],
+          style: meta(size: 13),
+        ),
+        Tr(
+          '{0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day',
+          args: [
+            hijriLabel(parseDayKey(today), offset: s.hijriOffset),
+            s.hijriOffset == 0
+                ? ''
+                : ', ${s.hijriOffset > 0 ? '+' : ''}${s.hijriOffset} days',
+          ],
+          style: meta(size: 13),
         ),
       ],
     );

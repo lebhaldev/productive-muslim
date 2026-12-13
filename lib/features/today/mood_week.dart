@@ -68,7 +68,7 @@ class _WeekDot extends ConsumerWidget {
             ? null
             : () {
                 ref.read(selectedDayProvider.notifier).set(day);
-                context.go('/calendar');
+                context.push('/more/calendar');
               },
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),

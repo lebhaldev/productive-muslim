@@ -45,7 +45,7 @@ void main() {
     await settle(tester);
     expect(tester.takeException(), isNull);
 
-    for (final tab in ['Habits', 'Calendar', 'Journal', 'More']) {
+    for (final tab in ['Prayer', 'Habits', 'Journal', 'More']) {
       await tester.tap(find.byKey(Key('tab-$tab')));
       await settle(tester);
       expect(tester.takeException(), isNull, reason: tab);
@@ -142,7 +142,7 @@ void main() {
     );
     await settle(tester);
 
-    for (final label in ['Today', 'Habits', 'Calendar', 'Journal', 'More']) {
+    for (final label in ['Today', 'Prayer', 'Habits', 'Journal', 'More']) {
       expect(find.bySemanticsLabel(label), findsWidgets, reason: label);
     }
     await tester.scrollUntilVisible(
@@ -196,7 +196,7 @@ void main() {
     for (final l in AppLanguage.values.where((l) => l.code != null)) {
       await tester.runAsync(() => db.putSetting('language', l.name));
       await settle(tester);
-      for (final tab in ['Today', 'Habits', 'Calendar', 'Journal', 'More']) {
+      for (final tab in ['Today', 'Prayer', 'Habits', 'Journal', 'More']) {
         await tester.tap(find.byKey(Key('tab-$tab')));
         await settle(tester);
         expect(tester.takeException(), isNull, reason: '${l.name} $tab');

@@ -21,6 +21,7 @@ import '../features/tasbih/tasbih_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/welcome/welcome_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/strings.dart';
 import 'providers.dart';
 import 'theme.dart';
 import '../widgets/motion.dart';
@@ -40,6 +41,7 @@ GoRouter buildRouter() => GoRouter(
         ),
       ],
     ),
+    GoRoute(path: '/calendar', redirect: (_, _) => '/more/calendar'),
     GoRoute(
       path: '/welcome',
       builder: (_, state) => WelcomeScreen(
@@ -54,17 +56,21 @@ GoRouter buildRouter() => GoRouter(
             GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
           ],
         ),
+        // Prayer is the heart of the day, so it has its own tab.
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/habits', builder: (_, _) => const HabitsScreen()),
+            GoRoute(
+              path: '/prayer',
+              builder: (_, _) => const PrayerScreen(),
+              routes: [
+                GoRoute(path: 'qibla', builder: (_, _) => const QiblaScreen()),
+              ],
+            ),
           ],
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: '/calendar',
-              builder: (_, _) => const CalendarScreen(),
-            ),
+            GoRoute(path: '/habits', builder: (_, _) => const HabitsScreen()),
           ],
         ),
         StatefulShellBranch(
@@ -79,16 +85,18 @@ GoRouter buildRouter() => GoRouter(
               builder: (_, _) => const MoreScreen(),
               routes: [
                 GoRoute(
-                  path: 'prayer',
-                  builder: (_, _) => const PrayerScreen(),
+                  path: 'calendar',
+                  builder: (_, _) => const CalendarScreen(),
                 ),
+                // Older links: Prayer and Qibla moved to the Prayer tab.
+                GoRoute(path: 'prayer', redirect: (_, _) => '/prayer'),
                 GoRoute(
                   path: 'activities',
                   builder: (_, _) => const ActivitiesScreen(),
                 ),
                 GoRoute(path: 'duas', builder: (_, _) => const DuasScreen()),
                 GoRoute(path: 'saved', builder: (_, _) => const SavedScreen()),
-                GoRoute(path: 'qibla', builder: (_, _) => const QiblaScreen()),
+                GoRoute(path: 'qibla', redirect: (_, _) => '/prayer/qibla'),
                 GoRoute(
                   path: 'listen',
                   builder: (_, _) => const ListenScreen(),
@@ -135,8 +143,8 @@ class _Tab {
 
 final _tabs = [
   _Tab('Today', Icons.wb_sunny_outlined, (l) => l.tabToday),
+  _Tab('Prayer', Icons.mosque_outlined, (_) => tr('Prayer')),
   _Tab('Habits', Icons.check, (l) => l.tabHabits),
-  _Tab('Calendar', Icons.grid_view, (l) => l.tabCalendar),
   _Tab('Journal', Icons.edit_outlined, (l) => l.tabJournal),
   _Tab('More', Icons.more_horiz, (l) => l.tabMore),
 ];
