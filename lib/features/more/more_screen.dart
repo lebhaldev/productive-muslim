@@ -115,6 +115,12 @@ class MoreScreen extends ConsumerWidget {
       'Work out zakat on what you hold',
       Icons.calculate_outlined,
     ),
+    (
+      'sadaqah',
+      'Sadaqah',
+      'What you give, to whom and when',
+      Icons.volunteer_activism_outlined,
+    ),
   ];
 
   @override

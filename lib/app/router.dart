@@ -18,6 +18,7 @@ import '../features/more/saved_screen.dart';
 import '../features/mushaf/mushaf_screen.dart';
 import '../features/places/mosques_screen.dart';
 import '../features/places/zakat_screen.dart';
+import '../features/sadaqah/sadaqah_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/qibla/qibla_screen.dart';
@@ -149,6 +150,10 @@ GoRouter buildRouter() => GoRouter(
                   builder: (_, _) => const MosquesScreen(),
                 ),
                 GoRoute(path: 'zakat', builder: (_, _) => const ZakatScreen()),
+                GoRoute(
+                  path: 'sadaqah',
+                  builder: (_, _) => const SadaqahScreen(),
+                ),
                 GoRoute(
                   path: 'adhkar',
                   builder: (_, _) => const AdhkarScreen(),

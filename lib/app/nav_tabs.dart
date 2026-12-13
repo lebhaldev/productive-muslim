@@ -187,6 +187,14 @@ const navDests = <NavDest>[
     'Zakat calculator',
     '/more/zakat',
   ),
+  NavDest(
+    'sadaqah',
+    'Sadaqah',
+    Icons.volunteer_activism_outlined,
+    'Sadaqah',
+    'Sadaqah',
+    '/more/sadaqah',
+  ),
 ];
 
 /// Pinned when the user has not chosen: the daily loop plus the Quran.
