@@ -170,6 +170,22 @@ class DriveBackup {
   }
 }
 
+/// What happened when the user connected Google Drive.
+enum DriveConnectStatus {
+  /// The Google dialog was cancelled; nothing changed.
+  cancelled,
+
+  /// Connected, and this phone's data was backed up.
+  connected,
+
+  /// Drive already holds a backup (say, from before a reinstall). Nothing
+  /// was uploaded and automatic backups stay off until the user restores it
+  /// or chooses to replace it.
+  backupFound,
+}
+
+typedef DriveConnectResult = ({DriveConnectStatus status, DateTime? existing});
+
 /// Backs the database up to Drive and restores it from there.
 class DriveSync {
   DriveSync({
@@ -185,9 +201,27 @@ class DriveSync {
 
   static const every = Duration(hours: 20);
 
-  /// Asks for access (with a Google dialog if needed) and makes a first
-  /// backup. Returns false if the user cancelled.
-  Future<bool> connect() async {
+  /// Asks for access (with a Google dialog if needed). With no backup in
+  /// Drive yet, turns backups on and makes the first one. If Drive already
+  /// has one, uploads nothing, so it is never overwritten before the user
+  /// could restore it; see [replaceAndConnect] and [restore].
+  Future<DriveConnectResult> connect() async {
+    final token = await auth.token(prompt: true);
+    if (token == null) {
+      return (status: DriveConnectStatus.cancelled, existing: null);
+    }
+    final existing = await drive.lastBackup(token);
+    if (existing != null) {
+      return (status: DriveConnectStatus.backupFound, existing: existing);
+    }
+    await _upload(token);
+    await db.putSetting('driveBackup', 'true');
+    return (status: DriveConnectStatus.connected, existing: null);
+  }
+
+  /// Overwrites the Drive backup with this phone's data and turns daily
+  /// backups on. Returns false if the user cancelled the Google dialog.
+  Future<bool> replaceAndConnect() async {
     final token = await auth.token(prompt: true);
     if (token == null) return false;
     await _upload(token);
@@ -221,8 +255,12 @@ class DriveSync {
   }
 
   /// Merges or replaces with the Drive copy. Null if there is no copy or the
-  /// user cancelled.
-  Future<ImportSummary?> restore(ImportMode mode) async {
+  /// user cancelled. With [connect], daily backups are turned on afterwards
+  /// (the user chose to restore the backup found when connecting).
+  Future<ImportSummary?> restore(
+    ImportMode mode, {
+    bool connect = false,
+  }) async {
     final token = await auth.token(prompt: true);
     if (token == null) return null;
     final json = await drive.download(token);
@@ -235,6 +273,7 @@ class DriveSync {
     for (final e in keep.toList()) {
       await db.putSetting(e.key, e.value);
     }
+    if (connect) await db.putSetting('driveBackup', 'true');
     return summary;
   }
 

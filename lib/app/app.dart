@@ -28,19 +28,17 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
   @override
   void initState() {
     super.initState();
-    // On resume, reschedule in case the time zone changed while away.
     _lifecycle = AppLifecycleListener(
       // Lock the journal again whenever Nurday leaves the screen.
       onHide: () => ref.read(journalUnlockedProvider.notifier).set(false),
       onResume: () {
         _backUpIfDue();
-        final plan = ref.read(reminderPlanProvider);
-        if (plan != null) {
-          ref
-              .read(reminderSchedulerProvider)
-              .sync(plan)
-              .catchError((Object _) {});
-        }
+        // The phone may have slept through midnight or a prayer: re-check
+        // the day and minute now, and rebuild the reminder plan so passed
+        // prayer times drop out. The plan listener below re-syncs only if
+        // the plan changed.
+        ref.read(appResumedProvider.notifier).resumed();
+        ref.invalidate(reminderPlanProvider);
       },
     );
     // Daily Drive backup, once settings have loaded.
@@ -56,7 +54,10 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
     ref.listenManual<List<Reminder>?>(reminderPlanProvider, (_, plan) {
       if (plan == null || listEquals(plan, _scheduled)) return;
       _scheduled = plan;
-      ref.read(reminderSchedulerProvider).sync(plan).catchError((Object _) {});
+      ref.read(reminderSchedulerProvider).sync(plan).catchError((Object _) {
+        // Try again on the next change or resume.
+        if (identical(_scheduled, plan)) _scheduled = null;
+      });
     }, fireImmediately: true);
   }
 

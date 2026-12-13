@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/providers.dart';
 import '../app/theme.dart';
+import '../data/app_lock.dart';
 import '../l10n/strings.dart';
 
 /// Shown instead of the journal or duas while the journal lock is on.
@@ -27,15 +28,26 @@ class LockedView extends ConsumerStatefulWidget {
 
 class _LockedViewState extends ConsumerState<LockedView> {
   bool _failed = false;
+  bool _noScreenLock = false;
 
   Future<void> _unlock() async {
-    final ok = await ref.read(appLockProvider).unlock(widget.reason);
+    final result = await ref.read(appLockProvider).unlock(widget.reason);
     if (!mounted) return;
-    if (ok) {
-      ref.read(journalUnlockedProvider.notifier).set(true);
-    } else {
-      setState(() => _failed = true);
+    switch (result) {
+      case UnlockResult.unlocked:
+        ref.read(journalUnlockedProvider.notifier).set(true);
+      case UnlockResult.failed:
+        setState(() => _failed = true);
+      case UnlockResult.noScreenLock:
+        setState(() => _noScreenLock = true);
     }
+  }
+
+  /// Without a screen lock the journal can't be checked, so the lock would
+  /// be a dead end: let the owner turn it off instead.
+  Future<void> _turnOff() async {
+    await ref.read(databaseProvider).putSetting('journalLock', 'false');
+    ref.read(journalUnlockedProvider.notifier).set(false);
   }
 
   @override
@@ -74,7 +86,23 @@ class _LockedViewState extends ConsumerState<LockedView> {
               icon: const Icon(Icons.fingerprint),
               label: const Tr('Unlock'),
             ),
-            if (_failed) ...[
+            if (_noScreenLock) ...[
+              const SizedBox(height: 12),
+              Tr(
+                'This phone has no screen lock now, so Nurday cannot check '
+                "it's you. Set up a screen lock in Android settings, or turn "
+                'the journal lock off. Your entries stay on this phone.',
+                key: const Key('no-screen-lock'),
+                textAlign: TextAlign.center,
+                style: meta(size: 13, color: AppColors.accent700),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                key: const Key('journal-lock-off'),
+                onPressed: _turnOff,
+                child: const Tr('Turn off journal lock'),
+              ),
+            ] else if (_failed) ...[
               const SizedBox(height: 8),
               Tr(
                 'Not unlocked. Try again.',

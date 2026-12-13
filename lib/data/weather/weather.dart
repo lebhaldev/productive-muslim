@@ -155,7 +155,11 @@ class WeatherService {
   final AppDatabase db;
   final DateTime Function() now;
 
-  /// Returns fresh weather when online, otherwise the last cached snapshot.
+  /// A snapshot younger than this is shown without asking Open-Meteo again.
+  static const fresh = Duration(minutes: 30);
+
+  /// Returns the cached snapshot when it is recent and for the same place,
+  /// fresh weather when online, otherwise the last snapshot for this place.
   Future<WeatherState> load({
     String? city,
     double? lat,
@@ -163,6 +167,30 @@ class WeatherService {
     String? placeName,
     String? countryCode,
   }) async {
+    bool samePlace(Weather w) {
+      if (lat != null && lon != null) {
+        // Same spot and same name (a place named since is fetched again).
+        return w.place == (placeName ?? 'My location') &&
+            w.lat != null &&
+            w.lon != null &&
+            (w.lat! - lat).abs() < 0.01 &&
+            (w.lon! - lon).abs() < 0.01;
+      }
+      if (city != null && city.trim().isNotEmpty) {
+        // Typed text is geocoded; the snapshot keeps the found name.
+        final typed = city.trim().toLowerCase();
+        final found = w.place.trim().toLowerCase();
+        return typed == found || typed.startsWith('$found,');
+      }
+      return true;
+    }
+
+    final recent = await _cached(samePlace);
+    if (recent != null &&
+        recent.fetchedAt != null &&
+        now().difference(recent.fetchedAt!).abs() < fresh) {
+      return recent;
+    }
     try {
       double la, lo;
       String place;
@@ -189,7 +217,7 @@ class WeatherService {
         place = r['name'] as String;
         country = r['country_code'] as String?;
       } else {
-        return await _cachedOr('Set a city in Settings');
+        return await _cachedOr('Set a city in Settings', samePlace);
       }
       final body = await _get(
         Uri.https('api.open-meteo.com', '/v1/forecast', {
@@ -212,7 +240,7 @@ class WeatherService {
       await db.putWeather(place, jsonEncode(w.toJson()), at);
       return WeatherState(weather: w, fetchedAt: at);
     } catch (_) {
-      return _cachedOr('Open-Meteo could not be reached');
+      return _cachedOr('Open-Meteo could not be reached', samePlace);
     }
   }
 
@@ -232,14 +260,24 @@ class WeatherService {
     ];
   }
 
-  Future<WeatherState> _cachedOr(String error) async {
-    final c = await db.cachedWeather();
-    if (c == null) return WeatherState(error: error);
-    return WeatherState(
-      weather: Weather.fromJson(jsonDecode(c.payload) as Map<String, dynamic>),
-      fetchedAt: c.fetchedAt,
-    );
+  /// The cached snapshot if [matches] its place (a snapshot for the
+  /// previous city must not show under a new one).
+  Future<WeatherState?> _cached(bool Function(Weather) matches) async {
+    try {
+      final c = await db.cachedWeather();
+      if (c == null) return null;
+      final w = Weather.fromJson(jsonDecode(c.payload) as Map<String, dynamic>);
+      if (!matches(w)) return null;
+      return WeatherState(weather: w, fetchedAt: c.fetchedAt);
+    } catch (_) {
+      return null;
+    }
   }
+
+  Future<WeatherState> _cachedOr(
+    String error,
+    bool Function(Weather) matches,
+  ) async => await _cached(matches) ?? WeatherState(error: error);
 
   Future<Map<String, dynamic>> _get(Uri uri) async {
     final res = await _http.get(uri).timeout(const Duration(seconds: 12));

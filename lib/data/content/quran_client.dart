@@ -48,7 +48,7 @@ class QuranClient {
           ),
           alQuranCloud,
         );
-        return parseAlQuranCloud(ref, body);
+        return _parse(alQuranCloud, () => parseAlQuranCloud(ref, body));
       case Translation.khattab:
         final arabic = await _get(
           Uri.parse('https://api.alquran.cloud/v1/ayah/$ref/quran-uthmani'),
@@ -60,7 +60,19 @@ class QuranClient {
           ),
           quranCom,
         );
-        return parseKhattab(ref, arabic, tr);
+        return _parse(quranCom, () => parseKhattab(ref, arabic, tr));
+    }
+  }
+
+  /// A reply in an unexpected shape (an error page, a changed API) is
+  /// reported like an unreachable source, not as a raw exception.
+  T _parse<T>(String source, T Function() parse) {
+    try {
+      return parse();
+    } on ContentSourceException {
+      rethrow;
+    } catch (_) {
+      throw ContentSourceException(source, 'unexpected response');
     }
   }
 
@@ -74,7 +86,10 @@ class QuranClient {
     if (res.statusCode != 200) {
       throw ContentSourceException(source, 'HTTP ${res.statusCode}');
     }
-    return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    return _parse(
+      source,
+      () => jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>,
+    );
   }
 
   /// Parses `/v1/ayah/{ref}/editions/quran-uthmani,en.sahih`.

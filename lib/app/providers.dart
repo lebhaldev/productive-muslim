@@ -74,22 +74,73 @@ final journalLockedProvider = Provider<bool>(
 
 final assetLoaderProvider = Provider<AssetLoader>((ref) => rootBundleLoader);
 
-/// Today's local day key; re-checked every minute so content rolls over at
-/// local midnight (FR-2).
+/// Bumped each time the app comes back to the screen, so the day and the
+/// minute are re-checked at once instead of at the next tick (a phone can
+/// sleep through midnight with the timers paused).
+class AppResumes extends Notifier<int> {
+  @override
+  int build() => 0;
+  void resumed() => state++;
+}
+
+final appResumedProvider = NotifierProvider<AppResumes, int>(AppResumes.new);
+
+/// Calls [tick] just after every minute boundary of [clock], so a countdown
+/// or the day changes when the clock's minute does, not up to a minute late.
+class MinuteTicker {
+  MinuteTicker(this.clock, this.tick) {
+    restart();
+  }
+  final Clock clock;
+  final void Function() tick;
+  Timer? _timer;
+
+  /// Re-aligns to the next boundary (after a resume the old timer may be off).
+  void restart() {
+    _timer?.cancel();
+    final now = clock.now();
+    final next = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      now.hour,
+      now.minute + 1,
+    );
+    var wait = next.difference(now);
+    if (wait <= Duration.zero || wait > const Duration(minutes: 1)) {
+      wait = const Duration(minutes: 1);
+    }
+    _timer = Timer(wait + const Duration(milliseconds: 50), () {
+      tick();
+      restart();
+    });
+  }
+
+  void cancel() => _timer?.cancel();
+}
+
+/// Today's local day key; re-checked at every minute boundary and on resume
+/// so content rolls over at local midnight (FR-2).
 final todayProvider = StreamProvider<String>((ref) {
   final clock = ref.watch(clockProvider);
   final controller = StreamController<String>();
   var last = dayKey(clock.now());
   controller.add(last);
-  final timer = Timer.periodic(const Duration(minutes: 1), (_) {
+  void check() {
     final k = dayKey(clock.now());
     if (k != last) {
       last = k;
       controller.add(k);
     }
+  }
+
+  final ticker = MinuteTicker(clock, check);
+  ref.listen(appResumedProvider, (_, _) {
+    check();
+    ticker.restart();
   });
   ref.onDispose(() {
-    timer.cancel();
+    ticker.cancel();
     controller.close();
   });
   return controller.stream;
@@ -187,13 +238,16 @@ final contentOffsetsProvider =
 
 final dailyContentProvider = FutureProvider<DailyContent>((ref) async {
   final day = todayKey(ref);
-  final settings = await ref.watch(settingsProvider.future);
+  // Only the translation matters here; other settings must not reload it.
+  final translation = await ref.watch(
+    settingsProvider.selectAsync((s) => s.translation),
+  );
   final offsets = ref.watch(contentOffsetsProvider);
   return ref
       .watch(contentServiceProvider)
       .load(
         day,
-        settings.translation,
+        translation,
         offsets: offsets.day == day ? offsets.n : const {},
       );
 });
@@ -416,7 +470,18 @@ final reverseGeocoderProvider = Provider<ReverseGeocoder>(
 
 final weatherProvider = FutureProvider<WeatherState>((ref) async {
   todayKey(ref);
-  final s = await ref.watch(settingsProvider.future);
+  // Only the place matters here; other settings must not refetch weather.
+  final s = await ref.watch(
+    settingsProvider.selectAsync(
+      (s) => (
+        city: s.city,
+        lat: s.lat,
+        lon: s.lon,
+        placeName: s.placeName,
+        countryCode: s.countryCode,
+      ),
+    ),
+  );
   // Saved before place names existed: name "Use my location" once.
   if (s.lat != null && s.lon != null && s.placeName == null) {
     try {
@@ -475,17 +540,18 @@ final reminderSchedulerProvider = Provider<ReminderScheduler>(
   (ref) => LocalReminderScheduler(),
 );
 
-/// Ticks every minute, for countdowns.
+/// Ticks at every minute boundary and on resume, for countdowns.
 final minuteProvider = StreamProvider<DateTime>((ref) {
   final clock = ref.watch(clockProvider);
   final controller = StreamController<DateTime>();
   controller.add(clock.now());
-  final timer = Timer.periodic(
-    const Duration(minutes: 1),
-    (_) => controller.add(clock.now()),
-  );
+  final ticker = MinuteTicker(clock, () => controller.add(clock.now()));
+  ref.listen(appResumedProvider, (_, _) {
+    controller.add(clock.now());
+    ticker.restart();
+  });
   ref.onDispose(() {
-    timer.cancel();
+    ticker.cancel();
     controller.close();
   });
   return controller.stream;
@@ -530,7 +596,12 @@ final prayerDayProvider = Provider.family<PrayerDay?, String>((ref, day) {
   );
 });
 
-/// Reminders implied by the current settings and habits.
+/// How many days of prayer alerts are scheduled ahead, so they keep coming
+/// even if Nurday is not opened for a while.
+const prayerAlertDays = 14;
+
+/// Reminders implied by the current settings and habits. Invalidated on
+/// resume so prayer times that passed while away are dropped.
 final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
   final settings = ref.watch(settingsProvider).value;
   final habits = ref.watch(habitsProvider).value;
@@ -540,8 +611,9 @@ final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
   final loc = ref.watch(prayerLocationProvider);
   final prayers = <({String name, DateTime at, String place})>[];
   if (settings.prayerAlerts && loc != null) {
-    // One-off notifications for the next 7 days, rebuilt every day.
-    for (var d = 0; d < 7; d++) {
+    // One-off notifications for the next 14 days, rebuilt every day and on
+    // resume. Times already past are left out: the plugin rejects them.
+    for (var d = 0; d < prayerAlertDays; d++) {
       final times = ref.watch(prayerDayProvider(shiftDay(today, d)));
       if (times == null) break;
       for (final p in fivePrayers) {

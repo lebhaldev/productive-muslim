@@ -75,7 +75,7 @@ void main() {
 
   test('connect makes a first backup in the app folder', () async {
     await db.addHabit('Walk');
-    expect(await sync().connect(), isTrue);
+    expect((await sync().connect()).status, DriveConnectStatus.connected);
     expect(auth.prompts, [true]);
     expect(jsonDecode(drive.content!)['habits'][0]['name'], 'Walk');
     final s = await db.watchSettings().first;
@@ -85,7 +85,7 @@ void main() {
 
   test('a cancelled Google dialog changes nothing', () async {
     auth.granted = false;
-    expect(await sync().connect(), isFalse);
+    expect((await sync().connect()).status, DriveConnectStatus.cancelled);
     expect((await db.watchSettings().first)['driveBackup'], isNull);
     expect(drive.content, isNull);
   });
@@ -158,6 +158,58 @@ void main() {
       ),
     );
   });
+
+  test(
+    'connecting to a Drive that already has a backup uploads nothing',
+    () async {
+      // A backup from before a reinstall.
+      final old = memoryDb();
+      addTearDown(old.close);
+      await old.addHabit('Old habit');
+      drive.content = await old.exportJson(now);
+      final before = drive.content;
+
+      await db.addHabit('New phone habit');
+      final r = await sync().connect();
+      expect(r.status, DriveConnectStatus.backupFound);
+      expect(r.existing, drive.modified.toLocal());
+      expect(drive.content, before, reason: 'the backup must not be replaced');
+      expect(drive.requests.where((r) => r.method != 'GET'), isEmpty);
+      final s = await db.watchSettings().first;
+      expect(s['driveBackup'], isNot('true'));
+
+      // The daily backup stays off until the user has chosen.
+      auth.prompts.clear();
+      await sync().backUpIfDue(s);
+      expect(auth.prompts, isEmpty);
+      expect(drive.content, before);
+    },
+  );
+
+  test('restoring the found backup turns daily backups on', () async {
+    final old = memoryDb();
+    addTearDown(old.close);
+    await old.addHabit('Old habit');
+    drive.content = await old.exportJson(now);
+
+    await sync().connect();
+    final summary = await sync().restore(ImportMode.merge, connect: true);
+    expect(summary!.habits, 1);
+    expect((await db.watchHabits().first).single.name, 'Old habit');
+    expect((await db.watchSettings().first)['driveBackup'], 'true');
+  });
+
+  test(
+    'replacing the found backup uploads this phone and turns backups on',
+    () async {
+      drive.content = '{"old": true}';
+      await db.addHabit('New phone habit');
+      await sync().connect();
+      expect(await sync().replaceAndConnect(), isTrue);
+      expect(drive.content, contains('New phone habit'));
+      expect((await db.watchSettings().first)['driveBackup'], 'true');
+    },
+  );
 
   test('disconnect turns backups off and signs out', () async {
     await sync().connect();

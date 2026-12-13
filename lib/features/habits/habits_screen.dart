@@ -175,6 +175,7 @@ class _HabitCard extends ConsumerWidget {
               icon: const Icon(Icons.more_horiz, size: 20),
               onSelected: (v) => switch (v) {
                 'reminder' => _pickReminder(context, ref),
+                'remove-reminder' => db.setReminder(habit.id, null),
                 'up' => db.moveUp(habit.id),
                 'archive' => db.setArchived(habit.id, true),
                 _ => _confirmDelete(context, ref),
@@ -188,6 +189,11 @@ class _HabitCard extends ConsumerWidget {
                         : 'Reminder ${habit.reminderTime}',
                   ),
                 ),
+                if (habit.reminderTime != null)
+                  const PopupMenuItem(
+                    value: 'remove-reminder',
+                    child: Tr('Remove reminder'),
+                  ),
                 const PopupMenuItem(value: 'up', child: Tr('Move up')),
                 const PopupMenuItem(value: 'archive', child: Tr('Archive')),
                 const PopupMenuItem(value: 'delete', child: Tr('Delete')),
@@ -222,8 +228,9 @@ class _HabitCard extends ConsumerWidget {
           ? const TimeOfDay(hour: 8, minute: 0)
           : parseHhmm(habit.reminderTime!),
       helpText: tr('Reminder for {0}', [habit.name]),
-      cancelText: habit.reminderTime == null ? 'Cancel' : 'Remove',
     );
+    // Dismissing the picker (null) only cancels; "Remove reminder" in the
+    // habit's menu removes it.
     if (picked != null) {
       final allowed = await ref
           .read(reminderSchedulerProvider)
@@ -241,8 +248,6 @@ class _HabitCard extends ConsumerWidget {
         return;
       }
       await db.setReminder(habit.id, hhmm(picked));
-    } else if (habit.reminderTime != null) {
-      await db.setReminder(habit.id, null);
     }
   }
 

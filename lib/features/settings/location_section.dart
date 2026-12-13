@@ -11,6 +11,9 @@ import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
 import 'settings_widgets.dart';
 
+/// How long "Use my location" waits for a position before giving up.
+const locationTimeLimit = Duration(seconds: 15);
+
 class LocationSection extends ConsumerStatefulWidget {
   const LocationSection({super.key});
 
@@ -39,11 +42,16 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
     String placeName = '',
     String countryCode = '',
   }) async {
-    await ref.putSetting('city', city);
-    await ref.putSetting('lat', lat);
-    await ref.putSetting('lon', lon);
-    await ref.putSetting('placeName', placeName);
-    await ref.putSetting('countryCode', countryCode);
+    // One write, so prayer times, Qibla and weather recompute once rather
+    // than for each half-saved key.
+    await ref.read(databaseProvider).putSettings({
+      'city': city,
+      'lat': lat,
+      'lon': lon,
+      'placeName': placeName,
+      'countryCode': countryCode,
+    });
+    if (!mounted) return;
     ref.invalidate(weatherProvider);
   }
 
@@ -91,6 +99,7 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
       if (p == LocationPermission.denied) {
         p = await Geolocator.requestPermission();
       }
+      if (!mounted) return;
       if (p == LocationPermission.denied ||
           p == LocationPermission.deniedForever) {
         setState(
@@ -99,11 +108,25 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
         );
         return;
       }
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-        ),
-      );
+      final Position pos;
+      try {
+        pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+            timeLimit: locationTimeLimit,
+          ),
+        );
+      } on TimeoutException {
+        if (mounted) {
+          setState(
+            () => _note =
+                'Your location took too long to find. Try again outdoors, '
+                'or search for a city instead.',
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
       ({String? name, String? countryCode}) place = (
         name: null,
         countryCode: null,
@@ -116,6 +139,7 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
       } catch (_) {
         // No geocoder on this phone: weather still works, unnamed.
       }
+      if (!mounted) return;
       _city.text = place.name ?? '';
       await _setPlace(
         city: place.name ?? '',
@@ -124,12 +148,14 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
         placeName: place.name ?? '',
         countryCode: place.countryCode ?? '',
       );
+      if (!mounted) return;
       setState(
         () => _note = place.name == null
             ? 'Using your location. The phone could not name the place.'
             : 'Using your location: ${place.name}.',
       );
     } catch (_) {
+      if (!mounted) return;
       setState(
         () => _note = 'Location is unavailable. Search for a city instead.',
       );

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../data/app_lock.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
 import 'settings_widgets.dart';
@@ -27,12 +28,31 @@ class _PrivacySectionState extends ConsumerState<PrivacySection> {
       return;
     }
     // Confirm it is really the owner, both to turn it on and to turn it off.
-    if (!await lock.unlock(
+    final result = await lock.unlock(
       on ? 'Lock your Nurday journal' : 'Turn off the journal lock',
-    )) {
-      return;
+    );
+    String? note;
+    switch (result) {
+      case UnlockResult.unlocked:
+        break;
+      case UnlockResult.failed:
+        return;
+      case UnlockResult.noScreenLock:
+        if (on) {
+          if (mounted) {
+            setState(
+              () => _note = 'Set up a screen lock in Android settings first, then try again.',
+            );
+          }
+          return;
+        }
+        // Nothing to check against any more: turning the lock off must
+        // still work, or the journal would stay locked for good.
+        note =
+            'This phone has no screen lock now, so the journal lock is off. '
+            'Set up a screen lock to use it again.';
     }
-    if (mounted) setState(() => _note = null);
+    if (mounted) setState(() => _note = note);
     await ref.putSetting('journalLock', '$on');
     ref.read(journalUnlockedProvider.notifier).set(false);
   }

@@ -120,6 +120,76 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
     });
   }
 
+  /// Connects Drive. If Drive already holds a backup (a reinstalled phone),
+  /// nothing is uploaded until the user restores it or replaces it.
+  Future<void> _driveConnect() async {
+    DateTime? found;
+    await _drive((d) async {
+      final r = await d.connect();
+      switch (r.status) {
+        case DriveConnectStatus.cancelled:
+          return null;
+        case DriveConnectStatus.connected:
+          return 'Backed up to Google Drive.';
+        case DriveConnectStatus.backupFound:
+          found = r.existing;
+          return null;
+      }
+    });
+    final existing = found;
+    if (existing == null || !mounted) return;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Tr('Backup found in Google Drive'),
+        content: Tr(
+          'Your Google Drive already has a Nurday backup from {0}. Restore it '
+          'to bring that data to this phone. Replacing it deletes that backup '
+          "for good and saves this phone's data instead.",
+          args: [DateFormat.yMMMd().add_Hm().format(existing)],
+        ),
+        actions: [
+          TextButton(
+            key: const Key('drive-found-cancel'),
+            onPressed: () => Navigator.pop(context),
+            child: const Tr('Cancel'),
+          ),
+          TextButton(
+            key: const Key('drive-found-replace'),
+            onPressed: () => Navigator.pop(context, 'replace'),
+            child: const Tr("Replace it with this phone's data"),
+          ),
+          FilledButton(
+            key: const Key('drive-found-restore'),
+            onPressed: () => Navigator.pop(context, 'restore'),
+            child: const Tr('Restore it'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    switch (choice) {
+      case 'restore':
+        final mode = await _askImportMode();
+        if (mode == null) return;
+        await _drive((d) async {
+          final summary = await d.restore(mode, connect: true);
+          if (summary == null) return 'No backup found in your Google Drive.';
+          ref.invalidate(weatherProvider);
+          return _summaryNote(summary, 'Restored');
+        });
+      case 'replace':
+        await _drive(
+          (d) async =>
+              await d.replaceAndConnect() ? 'Backed up to Google Drive.' : null,
+        );
+      default:
+        setState(
+          () => _driveNote = 'Google Drive is not connected. Your backup in Drive was not changed.',
+        );
+    }
+  }
+
   VoidCallback? _whenIdle(Future<String?> Function(DriveSync d) action) =>
       _driveBusy ? null : () => _drive(action);
 
@@ -206,11 +276,7 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
                   : [
                       OutlinedButton.icon(
                         key: const Key('drive-connect'),
-                        onPressed: _whenIdle(
-                          (d) async => await d.connect()
-                              ? 'Backed up to Google Drive.'
-                              : null,
-                        ),
+                        onPressed: _driveBusy ? null : _driveConnect,
                         icon: const Icon(Icons.cloud_upload_outlined, size: 18),
                         label: const Tr('Connect Google Drive'),
                       ),

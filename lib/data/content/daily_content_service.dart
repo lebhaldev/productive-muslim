@@ -64,14 +64,35 @@ class DailyContentService {
     Translation translation, {
     Map<String, int> offsets = const {},
   }) async {
-    return DailyContent(
-      ayah: await _ayah(day, translation, offsets['ayah'] ?? 0),
-      hadith: await _hadith(day, offsets['hadith'] ?? 0),
-      quote: await _quote(day, offsets['quote'] ?? 0),
-    );
+    // Loaded side by side, so a slow or failing ayah source never holds
+    // back the bundled hadith and quote.
+    final (ayah, hadith, quote) = await (
+      _ayah(day, translation, offsets['ayah'] ?? 0),
+      _hadith(day, offsets['hadith'] ?? 0),
+      _quote(day, offsets['quote'] ?? 0),
+    ).wait;
+    return DailyContent(ayah: ayah, hadith: hadith, quote: quote);
   }
 
   Future<ContentSlot<Ayah>> _ayah(String day, Translation t, int offset) async {
+    try {
+      return await _loadAyah(day, t, offset);
+    } catch (_) {
+      // Anything else (a broken cache entry, a missing asset) only fails
+      // the ayah card.
+      return ContentSlot.failed(_ayahFailed(QuranClient.alQuranCloud));
+    }
+  }
+
+  static String _ayahFailed(String source) =>
+      '$source could not be reached. '
+      'The ayah will appear once it loads; nothing is shown in its place.';
+
+  Future<ContentSlot<Ayah>> _loadAyah(
+    String day,
+    Translation t,
+    int offset,
+  ) async {
     final base = 'ayah:${t.name}';
     final kind = offset == 0 ? base : '$base:+$offset';
     final cached = await db.cachedContent(day, kind);
@@ -99,10 +120,7 @@ class DailyContentService {
           stale: true,
         );
       }
-      return ContentSlot.failed(
-        '${e.source} could not be reached. '
-        'The ayah will appear once it loads; nothing is shown in its place.',
-      );
+      return ContentSlot.failed(_ayahFailed(e.source));
     }
   }
 

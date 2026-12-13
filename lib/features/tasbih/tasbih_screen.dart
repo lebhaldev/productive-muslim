@@ -148,8 +148,12 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
           textAlign: TextAlign.center,
           style: meta(size: 13),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        // Wraps onto two lines on narrow phones or with large text.
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          runSpacing: 6,
           children: [
             OutlinedButton.icon(
               key: const Key('tasbih-undo'),
@@ -157,7 +161,6 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
               icon: const Icon(Icons.remove, size: 18),
               label: const Tr('Undo one'),
             ),
-            const SizedBox(width: 10),
             TextButton(
               key: const Key('tasbih-reset'),
               onPressed: today == 0

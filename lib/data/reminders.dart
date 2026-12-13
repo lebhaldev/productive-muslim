@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -79,6 +81,57 @@ List<Reminder> planReminders({
 String _hhmm(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
+/// The reminders in [plan] that can still be scheduled at [now]: one-off
+/// reminders (prayer alerts) whose time has passed are dropped, because the
+/// notification plugin rejects a date in the past.
+List<Reminder> upcomingReminders(List<Reminder> plan, DateTime now) => [
+  for (final r in plan)
+    if (r.at == null || r.at!.isAfter(now)) r,
+];
+
+/// Runs [apply] for one value at a time. A value added while another is being
+/// applied waits; if more arrive meanwhile only the latest is applied, so an
+/// older plan can never overwrite a newer one. Each returned future completes
+/// once the value it added, or a newer one, has been applied.
+class LatestOnlyQueue<T> {
+  LatestOnlyQueue(this._apply);
+  final Future<void> Function(T value) _apply;
+
+  bool _busy = false;
+  bool _hasNext = false;
+  T? _next;
+  Completer<void>? _waiting;
+
+  Future<void> add(T value) {
+    _next = value;
+    _hasNext = true;
+    final done = _waiting ??= Completer<void>();
+    if (!_busy) _drain();
+    return done.future;
+  }
+
+  Future<void> _drain() async {
+    _busy = true;
+    try {
+      while (_hasNext) {
+        final value = _next as T;
+        _hasNext = false;
+        _next = null;
+        final done = _waiting;
+        _waiting = null;
+        try {
+          await _apply(value);
+          done?.complete();
+        } catch (e, st) {
+          done?.completeError(e, st);
+        }
+      }
+    } finally {
+      _busy = false;
+    }
+  }
+}
+
 abstract class ReminderScheduler {
   /// Asks for the notification permission. Call only from a user action.
   Future<bool> requestPermission();
@@ -101,6 +154,7 @@ abstract class ReminderScheduler {
 class LocalReminderScheduler implements ReminderScheduler {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
+  late final _queue = LatestOnlyQueue<List<Reminder>>(_apply);
 
   Future<void> _init() async {
     // Re-read the zone every time so travel or a zone change is picked up.
@@ -164,72 +218,84 @@ class LocalReminderScheduler implements ReminderScheduler {
     );
   }
 
+  /// Calls overlap when settings change quickly or the app resumes; they are
+  /// queued so a cancel from one never lands between the schedules of another.
   @override
-  Future<void> sync(List<Reminder> plan) async {
+  Future<void> sync(List<Reminder> plan) => _queue.add(plan);
+
+  Future<void> _apply(List<Reminder> plan) async {
     await _init();
     await _plugin.cancelAllPendingNotifications();
     // Prayer alerts are exact when Android allows it, so Fajr is not late;
     // otherwise inexact, which can drift by some minutes in Doze.
     final exact = await canExact();
-    for (final r in plan) {
-      if (r.at != null) {
-        await _plugin.zonedSchedule(
-          id: r.id,
-          scheduledDate: tz.TZDateTime.from(r.at!, tz.local),
-          title: r.title,
-          body: r.body,
-          notificationDetails: NotificationDetails(
-            android: AndroidNotificationDetails(
-              'prayer',
-              tr('Prayer times'),
-              importance: Importance.high,
-            ),
-          ),
-          androidScheduleMode: exact
-              ? AndroidScheduleMode.exactAllowWhileIdle
-              : AndroidScheduleMode.inexactAllowWhileIdle,
-        );
-        continue;
-      }
-      final parts = r.time.split(':').map(int.parse).toList();
-      final now = tz.TZDateTime.now(tz.local);
-      var at = tz.TZDateTime(
-        tz.local,
-        now.year,
-        now.month,
-        now.day,
-        parts[0],
-        parts[1],
-      );
-      if (!at.isAfter(now)) {
-        // Build tomorrow's wall-clock time, so DST changes don't shift it.
-        at = tz.TZDateTime(
-          tz.local,
-          now.year,
-          now.month,
-          now.day + 1,
-          parts[0],
-          parts[1],
-        );
-      }
+    for (final r in upcomingReminders(plan, DateTime.now())) {
+      // One failure (a time that passed meanwhile, a bad value) must not
+      // stop the reminders after it from being scheduled.
+      try {
+        await _schedule(r, exact);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _schedule(Reminder r, bool exact) async {
+    if (r.at != null) {
       await _plugin.zonedSchedule(
         id: r.id,
-        scheduledDate: at,
+        scheduledDate: tz.TZDateTime.from(r.at!, tz.local),
         title: r.title,
         body: r.body,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            r.id == dailyReminderId ? 'daily' : 'habits',
-            r.id == dailyReminderId
-                ? tr('Daily reminder')
-                : tr('Habit reminders'),
-            importance: Importance.defaultImportance,
+            'prayer',
+            tr('Prayer times'),
+            importance: Importance.high,
           ),
         ),
-        // Inexact is enough for a gentle reminder and needs no extra permission.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        matchDateTimeComponents: DateTimeComponents.time,
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+      return;
+    }
+    final parts = r.time.split(':').map(int.parse).toList();
+    final now = tz.TZDateTime.now(tz.local);
+    var at = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      parts[0],
+      parts[1],
+    );
+    if (!at.isAfter(now)) {
+      // Build tomorrow's wall-clock time, so DST changes don't shift it.
+      at = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day + 1,
+        parts[0],
+        parts[1],
       );
     }
+    await _plugin.zonedSchedule(
+      id: r.id,
+      scheduledDate: at,
+      title: r.title,
+      body: r.body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          r.id == dailyReminderId ? 'daily' : 'habits',
+          r.id == dailyReminderId
+              ? tr('Daily reminder')
+              : tr('Habit reminders'),
+          importance: Importance.defaultImportance,
+        ),
+      ),
+      // Inexact is enough for a gentle reminder and needs no extra permission.
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
   }
 }

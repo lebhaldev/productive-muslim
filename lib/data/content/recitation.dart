@@ -136,7 +136,8 @@ abstract interface class RecitationPlayer {
 }
 
 class JustAudioPlayer implements RecitationPlayer {
-  final _player = AudioPlayer();
+  JustAudioPlayer([AudioPlayer? player]) : _player = player ?? AudioPlayer();
+  final AudioPlayer _player;
   final _states = StreamController<PlaybackState>.broadcast();
   PlaybackState _state = idlePlayback;
   bool _listening = false;
@@ -165,7 +166,7 @@ class JustAudioPlayer implements RecitationPlayer {
             p.processingState == ProcessingState.loading ||
             p.processingState == ProcessingState.buffering,
       ));
-    });
+    }, onError: (Object _) => _emit(idlePlayback));
     _player.currentIndexStream.listen((i) {
       if (i == null) return;
       _emit((
@@ -175,7 +176,7 @@ class JustAudioPlayer implements RecitationPlayer {
         playing: _state.playing,
         loading: _state.loading,
       ));
-    });
+    }, onError: (Object _) {});
   }
 
   @override
@@ -188,10 +189,16 @@ class JustAudioPlayer implements RecitationPlayer {
       playing: true,
       loading: true,
     ));
-    await _player.setAudioSources([
-      for (final u in urls) AudioSource.uri(Uri.parse(u)),
-    ], initialIndex: start);
-    unawaited(_player.play());
+    try {
+      await _player.setAudioSources([
+        for (final u in urls) AudioSource.uri(Uri.parse(u)),
+      ], initialIndex: start);
+    } catch (_) {
+      // Offline or a bad source: don't leave the screens spinning.
+      _emit(idlePlayback);
+      rethrow;
+    }
+    unawaited(_player.play().catchError((Object _) => _emit(idlePlayback)));
   }
 
   @override

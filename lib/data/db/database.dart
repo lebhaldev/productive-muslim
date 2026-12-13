@@ -526,6 +526,15 @@ class AppDatabase extends _$AppDatabase {
 
   Future<void> putSetting(String key, String value) => into(settings)
       .insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
+
+  /// Writes several settings in one transaction, so screens watching
+  /// settings update once with all of them.
+  Future<void> putSettings(Map<String, String> values) => batch(
+    (b) => b.insertAllOnConflictUpdate(settings, [
+      for (final e in values.entries)
+        SettingsCompanion.insert(key: e.key, value: e.value),
+    ]),
+  );
 }
 
 String? _blankToNull(String? s) =>

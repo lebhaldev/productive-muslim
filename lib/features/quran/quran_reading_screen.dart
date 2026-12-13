@@ -35,6 +35,18 @@ int pagesPerDayFor(int left, String today, String goal) {
   return (left / days).ceil();
 }
 
+/// Where the finish-date picker opens: the goal, kept within the picker's
+/// range (today to two years ahead), so a passed goal can't crash it.
+DateTime goalPickerStart(String today, String? goal) {
+  final first = parseDayKey(today);
+  final last = first.add(const Duration(days: 730));
+  if (goal == null) return first.add(const Duration(days: 30));
+  final g = parseDayKey(goal);
+  if (g.isBefore(first)) return first;
+  if (g.isAfter(last)) return last;
+  return g;
+}
+
 /// More → Quran reading: pages read per day and progress of the current
 /// khatm. A tracker only; there is no Qur'an reader in the app.
 class QuranReadingScreen extends ConsumerWidget {
@@ -135,7 +147,13 @@ class QuranReadingScreen extends ConsumerWidget {
                   DateFormat('d MMM y').format(parseDayKey(start)),
                 ]),
               ),
-            if (goal != null && p.left > 0)
+            if (goal != null && p.left > 0 && goal.compareTo(today) < 0)
+              Note(
+                tr('Finish date passed ({0}). Choose a new date.', [
+                  DateFormat('d MMM').format(parseDayKey(goal)),
+                ]),
+              )
+            else if (goal != null && p.left > 0)
               Note(
                 tr('Finish by {0}: about {1} pages a day', [
                   DateFormat('d MMM').format(parseDayKey(goal)),
@@ -156,9 +174,7 @@ class QuranReadingScreen extends ConsumerWidget {
                       firstDate: parseDayKey(today),
                       lastDate: parseDayKey(today)
                           .add(const Duration(days: 730)),
-                      initialDate: goal == null
-                          ? parseDayKey(today).add(const Duration(days: 30))
-                          : parseDayKey(goal),
+                      initialDate: goalPickerStart(today, goal),
                     );
                     if (picked != null) {
                       await ref.putSetting('khatmGoal', dayKey(picked));

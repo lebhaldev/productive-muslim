@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../data/db/database.dart';
 import '../../data/prayer/prayer.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
@@ -28,6 +29,33 @@ import '../settings/settings_widgets.dart';
   return (month: month, year: year, makeups: makeups);
 }
 
+/// Logs [day] as a `fast`, a `makeup` fast or nothing (null), keeping the
+/// make-up counter in step: logging a make-up fast takes one off
+/// the count (when there is one to take), and un-logging it puts back only
+/// what it took, so the counter can't drift. Reads the current values from
+/// [db], not from a possibly stale screen.
+Future<void> logFast(
+  AppDatabase db,
+  String day,
+  String? kind,
+  DateTime now,
+) async {
+  final settings = {
+    for (final r in await db.select(db.settings).get()) r.key: r.value,
+  };
+  final before = (await (db.select(
+    db.fasts,
+  )..where((f) => f.dayKey.equals(day))).getSingleOrNull())?.kind;
+  final owed = int.tryParse(settings['qadaFasts'] ?? '') ?? 0;
+  final took = settings['qadaFastTaken'] == day;
+  if (kind == 'makeup' && before != 'makeup' && owed > 0) {
+    await db.putSettings({'qadaFasts': '${owed - 1}', 'qadaFastTaken': day});
+  } else if (before == 'makeup' && kind != 'makeup' && took) {
+    await db.putSettings({'qadaFasts': '${owed + 1}', 'qadaFastTaken': ''});
+  }
+  await db.setFast(day, kind, now);
+}
+
 /// More → Fasting: today's fast, counts, and two private make-up counters.
 /// The app never decides what is owed (a tracking aid, not a ruling).
 class FastingScreen extends ConsumerWidget {
@@ -45,16 +73,7 @@ class FastingScreen extends ConsumerWidget {
     final db = ref.read(databaseProvider);
     final kind = fasts[today];
 
-    Future<void> setToday(String? k) async {
-      // Logging a make-up fast takes one off the count you keep, and
-      // un-logging it puts it back.
-      if (k == 'makeup' && kind != 'makeup' && owedFasts > 0) {
-        await ref.putSetting('qadaFasts', '${owedFasts - 1}');
-      } else if (kind == 'makeup' && k != 'makeup') {
-        await ref.putSetting('qadaFasts', '${owedFasts + 1}');
-      }
-      await db.setFast(today, k, now);
-    }
+    Future<void> setToday(String? k) => logFast(db, today, k, now);
 
     return ScreenBody(
       children: [

@@ -68,39 +68,63 @@ List<Override> testOverrides(
   bool firstRun = false,
   HomeWidgetSink? homeWidget,
   RecitationPlayer? player,
-}) => [
-  firstRunEnabledProvider.overrideWithValue(firstRun),
-  googleAuthProvider.overrideWithValue(google ?? FakeAuth(granted: false)),
-  homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
-  recitationPlayerProvider.overrideWithValue(player ?? FakePlayer()),
-  appLockProvider.overrideWithValue(lock ?? FakeLock()),
-  databaseProvider.overrideWithValue(db),
-  reminderSchedulerProvider.overrideWithValue(scheduler ?? FakeScheduler()),
-  clockProvider.overrideWithValue(FixedClock(now)),
-  httpClientProvider.overrideWithValue(client ?? fakeHttp(online: online)),
-  assetLoaderProvider.overrideWithValue(assets ?? fixtureAssets),
-  reverseGeocoderProvider.overrideWithValue(
-    (lat, lon) async => (name: 'Fixture Town', countryCode: 'GB'),
-  ),
-  todayProvider.overrideWith(
-    (ref) => Stream.value(
-      '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
+  Clock? clock,
+}) {
+  final time = clock ?? FixedClock(now);
+  final reminders = scheduler ?? FakeScheduler();
+  // Like the real plugin, refuse one-off reminders before the test's "now".
+  if (reminders is FakeScheduler) reminders.now ??= time.now;
+  return [
+    firstRunEnabledProvider.overrideWithValue(firstRun),
+    googleAuthProvider.overrideWithValue(google ?? FakeAuth(granted: false)),
+    homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
+    recitationPlayerProvider.overrideWithValue(player ?? FakePlayer()),
+    appLockProvider.overrideWithValue(lock ?? FakeLock()),
+    databaseProvider.overrideWithValue(db),
+    reminderSchedulerProvider.overrideWithValue(reminders),
+    clockProvider.overrideWithValue(time),
+    httpClientProvider.overrideWithValue(client ?? fakeHttp(online: online)),
+    assetLoaderProvider.overrideWithValue(assets ?? fixtureAssets),
+    reverseGeocoderProvider.overrideWithValue(
+      (lat, lon) async => (name: 'Fixture Town', countryCode: 'GB'),
     ),
-  ),
-];
+    todayProvider.overrideWith(
+      (ref) => Stream.value(
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
+      ),
+    ),
+  ];
+}
 
 extension on String {
   List<int> toUtf8() => utf8.encode(this);
 }
 
 class FakeScheduler implements ReminderScheduler {
-  FakeScheduler({this.granted = true});
+  FakeScheduler({this.granted = true, this.now});
   final bool granted;
+
+  /// When set, a one-off reminder at or before this time throws, as
+  /// flutter_local_notifications' zonedSchedule does.
+  DateTime Function()? now;
   final synced = <List<Reminder>>[];
   @override
   Future<bool> requestPermission() async => granted;
   @override
-  Future<void> sync(List<Reminder> plan) async => synced.add(plan);
+  Future<void> sync(List<Reminder> plan) async {
+    final t = now?.call();
+    for (final r in plan) {
+      if (t != null && r.at != null && !r.at!.isAfter(t)) {
+        throw ArgumentError.value(
+          r.at,
+          'scheduledDate',
+          'Must be a date in the future',
+        );
+      }
+    }
+    synced.add(plan);
+  }
+
   bool exact = false;
   int exactAsked = 0;
   int tests = 0;
@@ -116,6 +140,14 @@ class FakeScheduler implements ReminderScheduler {
   Future<void> test() async => tests++;
 }
 
+/// A clock a test can move forward.
+class MutableClock extends Clock {
+  MutableClock(this.time);
+  DateTime time;
+  @override
+  DateTime now() => time;
+}
+
 class FakeLock implements AppLock {
   FakeLock({this.hasLock = true, this.accept = true});
   bool hasLock;
@@ -124,9 +156,10 @@ class FakeLock implements AppLock {
   @override
   Future<bool> available() async => hasLock;
   @override
-  Future<bool> unlock(String reason) async {
+  Future<UnlockResult> unlock(String reason) async {
     asked++;
-    return accept;
+    if (!hasLock) return UnlockResult.noScreenLock;
+    return accept ? UnlockResult.unlocked : UnlockResult.failed;
   }
 }
 
