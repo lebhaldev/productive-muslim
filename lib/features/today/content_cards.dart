@@ -166,7 +166,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
         : DateFormat('d MMM HH:mm').format(slot.fetchedAt!);
     final tafsir = open ? ref.watch(tafsirProvider(a.ref)).value : null;
     return [
-      ArabicBlock(a.arabic, size: 22, maxLines: open ? null : 4),
+      ArabicBlock(a.arabic, maxLines: open ? null : 4),
       if (!arabicOnly) ..._gap(_body(a.translation, open: open)),
       ..._gap(Text(a.source, style: meta())),
       // Offline with an earlier day's ayah: say so instead of passing it off
@@ -216,7 +216,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
     return [
       // Arabic copied verbatim from the same dataset (CR-7).
       if (h.arabic != null)
-        ArabicBlock(h.arabic!, size: 19, maxLines: open ? null : 4),
+        ArabicBlock(h.arabic!, size: 22, maxLines: open ? null : 4),
       if (!(arabicOnly && h.arabic != null))
         ..._gap(_body(h.text, open: open), first: h.arabic == null),
       ..._gap(Text(h.source, style: meta())),
@@ -245,7 +245,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
     if (q == null) return [_error(slot.error!)];
     return [
       // Arabic only: there is no translation we may show (CR-7).
-      ArabicBlock(q.arabic, size: 19, maxLines: open ? null : 4),
+      ArabicBlock(q.arabic, size: 22, maxLines: open ? null : 4),
       ..._gap(Text('${q.attribution} · ${q.work}', style: meta())),
       if (open) ...[
         ..._gap(

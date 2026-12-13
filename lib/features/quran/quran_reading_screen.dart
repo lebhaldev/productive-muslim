@@ -78,7 +78,7 @@ class QuranReadingScreen extends ConsumerWidget {
                       Text(
                         '$todayPages',
                         key: const Key('quran-today'),
-                        style: heading(44),
+                        style: statStyle(48),
                       ),
                       Tr(todayPages == 1 ? 'page' : 'pages', style: meta()),
                     ],

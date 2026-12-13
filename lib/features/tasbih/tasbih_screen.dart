@@ -79,7 +79,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
             ],
           ),
         ),
-        ArabicBlock(p.arabic, size: 30),
+        ArabicBlock(p.arabic, size: 32),
         Text(p.translit, textAlign: TextAlign.center, style: meta(size: 14)),
         Center(
           child: Semantics(
@@ -122,7 +122,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                             child: Text(
                               '$inRound',
                               key: ValueKey(today),
-                              style: heading(56),
+                              style: statStyle(64),
                             ),
                           ),
                           if (target > 0)
@@ -196,7 +196,7 @@ class _RelatedHadith extends ConsumerWidget {
       gap: 8,
       children: [
         const Kicker('Related hadith'),
-        if (h.arabic != null) ArabicBlock(h.arabic!, size: 18),
+        if (h.arabic != null) ArabicBlock(h.arabic!, size: 22),
         if (!arabicOnly || h.arabic == null)
           Text(h.text, style: const TextStyle(fontSize: 14, height: 1.5)),
         Text(h.source, style: meta()),

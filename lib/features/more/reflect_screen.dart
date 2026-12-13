@@ -168,7 +168,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => NCard(
     gap: 2,
     children: [
-      Text('$value', style: heading(32)),
+      Text('$value', style: statStyle(36)),
       Text(label, style: const TextStyle(fontSize: 13)),
     ],
   );

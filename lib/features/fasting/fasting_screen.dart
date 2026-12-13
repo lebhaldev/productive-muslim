@@ -135,7 +135,7 @@ class _Counter extends StatelessWidget {
           '$value',
           key: Key('$keyName-value'),
           textAlign: TextAlign.center,
-          style: heading(22),
+          style: statStyle(26),
         ),
       ),
       RoundIconButton(

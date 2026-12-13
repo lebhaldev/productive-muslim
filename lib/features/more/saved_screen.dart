@@ -51,7 +51,7 @@ class SavedScreen extends ConsumerWidget {
                 // Hadith text is bundled, so it shows verbatim offline.
                 ('hadith', final h?) => [
                   if (h.arabic != null)
-                    ArabicBlock(h.arabic!, size: 18, maxLines: 3),
+                    ArabicBlock(h.arabic!, size: 22, maxLines: 3),
                   Text(
                     h.text,
                     maxLines: 4,
@@ -61,7 +61,7 @@ class SavedScreen extends ConsumerWidget {
                   Text('${h.source} · ${h.translator}', style: meta()),
                 ],
                 ('ayah', _) => [
-                  Tr("Qur'an {0}", args: [b.ref], style: heading(17)),
+                  Tr("Qur'an {0}", args: [b.ref], style: titleStyle()),
                 ],
                 _ => [Text(b.ref, style: meta())],
               },
