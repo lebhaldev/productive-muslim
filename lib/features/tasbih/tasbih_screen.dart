@@ -73,6 +73,13 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                     selected: x.id == p.id,
                     showCheckmark: false,
                     selectedColor: AppColors.sage300,
+                    shape: StadiumBorder(
+                      side: BorderSide(
+                        color: x.id == p.id
+                            ? AppColors.sage300
+                            : AppColors.divider,
+                      ),
+                    ),
                     onSelected: (_) => setState(() => _phrase = x.id),
                   ),
                 ),
@@ -171,6 +178,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
         ),
         SettingChoice<int>(
           key: const Key('tasbih-target'),
+          expand: true,
           value: target,
           options: const {33: '33', 99: '99', 100: '100', 0: '∞'},
           onChanged: (v) => ref.putSetting('tasbihTarget', '$v'),

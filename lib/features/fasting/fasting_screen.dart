@@ -64,6 +64,7 @@ class FastingScreen extends ConsumerWidget {
           children: [
             const Kicker('Today'),
             SettingChoice<String>(
+              expand: true,
               key: const Key('fast-today'),
               value: kind ?? 'none',
               options: const {
