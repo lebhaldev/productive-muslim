@@ -89,9 +89,10 @@ class _SadaqahScreenState extends ConsumerState<SadaqahScreen> {
               EmptyState(
                 icon: Icons.volunteer_activism_outlined,
                 title: 'Keep track of what you give',
-                body:
-                    'Log each gift with who it went to and when. You see '
-                    'totals by week, month or year. Only you can see it.',
+                body: tr(
+                  'Log each gift with who it went to and when. You see '
+                  'totals by week, month or year. Only you can see it.',
+                ),
                 action: FilledButton.icon(
                   key: const Key('sadaqah-add'),
                   onPressed: () => _editGift(book),

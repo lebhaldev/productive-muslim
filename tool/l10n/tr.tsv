@@ -380,7 +380,6 @@ prayers logged this month	bu ay kaydedilen namazlar
 {0} one minute later	{0} bir dakika geç
 {0} unmarked	{0} işareti kaldırıldı
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · hesaplandı (Ümmü'l-Kura{1}); yerel hilal gözlemi bir gün farklı olabilir
-{0}: {1} of 30 days	{0}: 30 günün {1} günü
 {0}° from true North	gerçek kuzeyden {0}°
 rough	zor
 low	düşük
@@ -389,7 +388,6 @@ good	iyi
 bright	parlak
 preview	önizleme
 +1 juz	+1 cüz
-A tracker only. Read in your own mushaf or Quran app.	Yalnızca takip içindir. Kendi mushafınızdan veya Kur'an uygulamanızdan okuyun.
 Ayah of the day	Günün ayeti
 Change date	Tarihi değiştir
 Count dhikr, one total a day	Zikir say, günde bir toplam
@@ -546,3 +544,248 @@ Like my phone	Telefonum gibi
 Pin what you use most and drag to set the order. You can change it anytime in Settings.	En çok kullandıklarınızı sabitleyin ve sırayı belirlemek için sürükleyin. İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.
 Tap one and Nurday changes at once. You can change it anytime in Settings.	Birine dokunun, Nurday hemen değişsin. İstediğiniz zaman Ayarlar'dan değiştirebilirsiniz.
 Your tab bar	Sekme çubuğunuz
+1 day paused in the last 30, left out of counts	Son 30 günde 1 gün duraklatıldı, sayılara katılmadı
+1 day paused, left out of these counts	1 gün duraklatıldı, bu sayılara katılmadı
+1 gift	1 bağış
+13th, 14th and 15th: {0}, {1}, {2}	13, 14 ve 15: {0}, {1}, {2}
+2 of 5 today	Bugün 5'te 2
+A lunar year has passed	Bir kameri yıl geçti
+A minute to close the day.	Günü kapatmak için bir dakika.
+A surah needs a connection the first time it opens; after that it reads offline.	Bir sure ilk açılışta bağlantı gerektirir; sonrasında çevrimdışı okunur.
+A tracker only: log pages from any mushaf, or from Read the Quran.	Yalnızca takip içindir: herhangi bir mushaftan veya Kur'an Oku'dan okuduğunuz sayfaları kaydedin.
+About 30 minutes after Isha	Yatsıdan yaklaşık 30 dakika sonra
+Adhan for all	Hepsi için ezan
+Adhan sound	Ezan sesi
+Adhan sound uses your phone's alarm sound at alarm volume and repeats until you tap Stop, for up to 4 minutes.	Ezan sesi, telefonunuzun alarm sesini alarm seviyesinde kullanır ve siz Durdur'a dokunana kadar en fazla 4 dakika boyunca tekrarlar.
+Adhkar	Zikirler
+Adhkar and check-in	Zikirler ve gece değerlendirmesi
+After Asr	İkindiden sonra
+After Fajr	Sabah namazından sonra
+Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)	Al-Mukhtasar (Tafsir Center for Quranic Studies) ve Tafsir Al-Muyassar (Kral Fahd Kompleksi), spa5k/tafsir_api veri kümesinden (Quran.com / QUL) aynen alınmıştır
+Amethyst	Ametist
+Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible and Playfair Display (SIL Open Font License)	Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible ve Playfair Display (SIL Open Font License)
+Amount	Tutar
+Amounts in your own currency, as plain numbers.	Tutarlar kendi para biriminizde, düz sayı olarak.
+Answered	Kabul oldu
+Arabic text with translation, offline once opened	Çevirili Arapça metin, bir kez açıldıktan sonra çevrimdışı
+Arabic texts from the OpenITI corpus: Diwan al-Shafi'i, Diwan al-Mutanabbi, Ibn al-Jawzi's Sayd al-Khatir and Laftat al-Kabid, Ibn Hazm's al-Akhlaq wa al-Siyar and al-Mawardi's Adab al-Dunya wa al-Din	OpenITI derleminden Arapça metinler: Diwan al-Shafi'i, Diwan al-Mutanabbi, Ibn al-Jawzi'nin Sayd al-Khatir ve Laftat al-Kabid adlı eserleri, Ibn Hazm'ın al-Akhlaq wa al-Siyar'ı ve al-Mawardi'nin Adab al-Dunya wa al-Din'i
+Asr in 10 min	İkindiye 10 dk
+At {0}	Saat {0}
+Ayyam al-Bid	Eyyam-ı Biyd
+Back to Today	Bugün'e dön
+Back to the list of surahs	Sure listesine dön
+Before prayer times	Namaz vakitlerinden önce
+Berry	Böğürtlen
+Business goods for sale	Satılık ticari mallar
+By group	Gruba göre
+By recipient	Alıcıya göre
+Cash and bank savings	Nakit ve banka birikimi
+Choose phrases	Sözleri seçin
+Close the day after Isha	Yatsıdan sonra günü kapatın
+Continue reading	Okumaya devam et
+Could not open battery settings. Find Nurday in Android settings, then Battery.	Pil ayarları açılamadı. Android ayarlarında Nurday'i bulun, ardından Pil'e girin.
+Count {0}, {1} of {2}	{0} say, {1} / {2}
+Counted: cash and savings, gold and silver at the prices you enter, business goods for sale, and money owed to you that you expect to get. Debts and bills due now are taken away.	Hesaba katılanlar: nakit ve birikim, girdiğiniz fiyatlarla altın ve gümüş, satılık ticari mallar ve almayı beklediğiniz alacaklar. Şu an ödenmesi gereken borçlar ve faturalar düşülür.
+Currency	Para birimi
+Day of Arafah	Arefe günü
+Debts and bills due now	Şu an ödenmesi gereken borçlar ve faturalar
+Delete {0}?	{0} silinsin mi?
+Dhul Hijjah · day {0} of 10	Zilhicce · 10 günün {0}. günü
+Dhul Hijjah, Jumu'ah and Ayyam al-Bid	Zilhicce, Cuma ve Eyyam-ı Biyd
+Different for each prayer	Her namaz için farklı
+Done for today	Bugünlük tamam
+Done today	Bugün yapıldı
+Duas are locked. Unlock them on the Duas screen.	Dualar kilitli. Dualar ekranından kilidi açın.
+Duas you write on the Duas screen can be added here.	Dualar ekranında yazdığınız dualar buraya eklenebilir.
+Each currency is counted on its own, never converted.	Her para birimi ayrı hesaplanır, asla dönüştürülmez.
+Each surah is fetched once from AlQuran Cloud and then kept on this phone, so it opens without a connection.	Her sure AlQuran Cloud'dan bir kez alınır ve bu telefonda saklanır, böylece bağlantı olmadan açılır.
+Edit gift	Bağışı düzenle
+Edit recipient	Alıcıyı düzenle
+Eid al-Adha	Kurban Bayramı
+Ember	Kor
+Enter a number, like 1250.50	Bir sayı girin, örneğin 1250.50
+Enter an amount, like 50	Bir tutar girin, örneğin 50
+Enter current prices yourself. The app does not look them up.	Güncel fiyatları kendiniz girin. Uygulama bunları aramaz.
+Enter the price of gold per gram so your gold is counted.	Altınınızın hesaba katılması için gram altın fiyatını girin.
+Enter the price of gold per gram to see the nisab.	Nisabı görmek için gram altın fiyatını girin.
+Enter the price of silver per gram so your silver is counted.	Gümüşünüzün hesaba katılması için gram gümüş fiyatını girin.
+Enter the price of silver per gram to see the nisab.	Nisabı görmek için gram gümüş fiyatını girin.
+Enter the price per gram for your nisab choice to see the result.	Sonucu görmek için nisap seçiminize göre gram fiyatını girin.
+Enter who it went to	Kime verildiğini girin
+Enter your amounts above to see the result.	Sonucu görmek için tutarlarınızı yukarıya girin.
+Evening	Akşam
+Evening list	Akşam listesi
+Fast logged · Undo	Oruç kaydedildi · Geri al
+Find mosques listed on OpenStreetMap near you.	Yakınınızdaki, OpenStreetMap'te kayıtlı camileri bulun.
+Find mosques near me	Yakınımdaki camileri bul
+Finish	Bitir
+From OpenStreetMap, when you search	Arama yaptığınızda OpenStreetMap'ten
+From ayah {0}	{0}. ayetten itibaren
+Given	Verilen
+Gold (grams)	Altın (gram)
+Gold ({0} g)	Altın ({0} g)
+Group (optional)	Grup (isteğe bağlı)
+Harbor	Liman
+Hide for this season	Bu dönem için gizle
+Hide today	Bugün gizle
+How this is worked out	Nasıl hesaplanır
+If alerts are late or missing	Uyarılar gecikirse veya gelmezse
+Iftar in	İftara kalan
+It's removed from this phone with the 1 gift logged to them. This can't be undone.	Kendisine kaydedilen 1 bağışla birlikte bu telefondan silinir. Geri alınamaz.
+It's removed from this phone with the {0} gifts logged to them. This can't be undone.	Kendisine kaydedilen {0} bağışla birlikte bu telefondan silinir. Geri alınamaz.
+It's removed from this phone.	Bu telefondan silinir.
+Keep track of what you give	Verdiklerinizi takip edin
+Kept on this phone and in backups you make. Nurday does not send, take or ask for money.	Bu telefonda ve aldığınız yedeklerde saklanır. Nurday para göndermez, almaz ve istemez.
+Larger text	Daha büyük yazı
+Like Family, Mosque or Neighbours	Örneğin Aile, Cami veya Komşular
+Line {0} of {1}	Söz {0} / {1}
+List finished	Liste bitti
+Location is turned off on this phone. Turn it on, or use your saved city instead.	Bu telefonda konum kapalı. Açın veya bunun yerine kayıtlı şehrinizi kullanın.
+Location is unavailable. You can use your saved city instead.	Konum kullanılamıyor. Bunun yerine kayıtlı şehrinizi kullanabilirsiniz.
+Location permission was not granted. You can use your saved city instead.	Konum izni verilmedi. Bunun yerine kayıtlı şehrinizi kullanabilirsiniz.
+Log a fast	Oruç kaydet
+Log a gift	Bağış kaydet
+Log each gift with who it went to and when. You see totals by week, month or year. Only you can see it.	Her bağışı kime ve ne zaman verildiğiyle kaydedin. Toplamları haftaya, aya veya yıla göre görürsünüz. Bunu yalnızca siz görebilirsiniz.
+Looking for mosques…	Camiler aranıyor…
+Make your own lists from the Tasbih phrases and your duas, then count through them.	Tesbih sözlerinden ve dualarınızdan kendi listelerinizi oluşturun, sonra sırayla sayın.
+Map data is available under the Open Database License (ODbL).	Harita verileri Open Database License (ODbL) kapsamında sunulur.
+Mark Asr as prayed	İkindiyi kılındı olarak işaretle
+Metal prices change every day, so enter current prices yourself.	Maden fiyatları her gün değişir, bu yüzden güncel fiyatları kendiniz girin.
+Money owed to you that you expect to get	Almayı beklediğiniz alacaklar
+Month	Ay
+Morning	Sabah
+Morning and evening	Sabah ve akşam
+Morning list	Sabah listesi
+Morocco	Fas
+Morocco (Habous)	Fas (Habous)
+Mosque	Cami
+Mosques	Camiler
+Mosques could not be loaded just now. Try again later.	Camiler şu anda yüklenemedi. Daha sonra tekrar deneyin.
+Mosques nearby	Yakındaki camiler
+My dua	Duam
+Name	Ad
+Net total	Net toplam
+Next	Sonraki
+Night check-in	Gece değerlendirmesi
+Nisab	Nisap
+Nisab is the value of {0} g of gold or {1} g of silver. Zakat is {2} of the net total when it is at or above nisab and a lunar year has passed.	Nisap, {0} g altının veya {1} g gümüşün değeridir. Net toplam nisaba ulaştığında veya aştığında ve üzerinden bir kameri yıl geçtiğinde zekât, net toplamın {2} kadarıdır.
+Nisab: {0}	Nisap: {0}
+No app on this phone could open the map.	Bu telefonda haritayı açabilecek bir uygulama yok.
+No group	Grup yok
+No habits yet	Henüz alışkanlık yok
+No mosques found	Cami bulunamadı
+Nothing chosen yet	Henüz bir şey seçilmedi
+Nothing logged in this period.	Bu dönemde kayıt yok.
+Notification sound	Bildirim sesi
+Nurday already runs without battery limits.	Nurday zaten pil kısıtlaması olmadan çalışıyor.
+Oasis	Vaha
+One thing I am grateful for	Şükrettiğim bir şey
+Open battery settings	Pil ayarlarını aç
+Open check-in	Değerlendirmeyi aç
+Open in Read the Quran	Kur'an Oku'da aç
+Open {0} in maps, {1} away	{0} haritada aç, {1} uzakta
+OpenStreetMap lists no mosques within {0} km. Volunteers add places, so some may be missing.	OpenStreetMap'te {0} km içinde kayıtlı cami yok. Yerleri gönüllüler eklediği için bazıları eksik olabilir.
+Pause today: travel, illness, or a break from prayer	Bugünü duraklat: yolculuk, hastalık veya namaza ara
+Paused day · left out of counts	Duraklatılan gün · sayılara katılmadı
+Paused today	Bugün duraklatıldı
+People and groups	Kişiler ve gruplar
+Pine	Çam
+Play from this ayah	Bu ayetten itibaren oynat
+Prayer times (adhan)	Namaz vakitleri (ezan)
+Prayer times (silent)	Namaz vakitleri (sessiz)
+Prayers today	Bugünkü namazlar
+Prayers, habits, mood and one line of gratitude.	Namazlar, alışkanlıklar, ruh hali ve bir satır şükür.
+Price of gold per gram	Gram altın fiyatı
+Price of silver per gram	Gram gümüş fiyatı
+Prices today	Bugünkü fiyatlar
+Quran text	Kur'an metni
+Quran text: Tanzil Project (tanzil.net), Uthmani script, via AlQuran Cloud.	Kur'an metni: Tanzil Project (tanzil.net), Osmanî hat, AlQuran Cloud üzerinden.
+Read the Quran	Kur'an Oku
+Recent gifts	Son bağışlar
+Remind me after Isha	Yatsıdan sonra hatırlat
+Reminder	Hatırlatıcı
+Reminder before each prayer	Her namazdan önce hatırlatıcı
+Sadaqah	Sadaka
+Sahih al-Bukhari and Sahih Muslim, Arabic and English from the fawazahmed0/hadith-api dataset (public domain); English by Muhammad Muhsin Khan and Abdul Hamid Siddiqui; Bukhari references to sunnah.com	Sahih al-Bukhari ve Sahih Muslim; Arapça ve İngilizce metinler fawazahmed0/hadith-api veri kümesinden (kamu malı); İngilizce çeviri Muhammad Muhsin Khan ve Abdul Hamid Siddiqui'ye ait; Bukhari atıfları sunnah.com'a
+Seasonal cards on Today	Bugün'de mevsimsel kartlar
+Set a city to search without location	Konumsuz aramak için bir şehir seçin
+Set time	Saat belirle
+Set your city in Settings to get prayer-time reminders.	Namaz vakti hatırlatıcıları almak için Ayarlar'dan şehrinizi seçin.
+Set your city in Settings to see the Dhuhr time.	Öğle vaktini görmek için Ayarlar'dan şehrinizi seçin.
+Show translation	Çeviriyi göster
+Silent	Sessiz
+Silver (grams)	Gümüş (gram)
+Silver ({0} g)	Gümüş ({0} g)
+Smaller text	Daha küçük yazı
+Some phones stop alerts from apps they put to sleep to save battery. Let Nurday run without battery limits: in Battery, choose Unrestricted or Don't optimise.	Bazı telefonlar, pil tasarrufu için uyuttukları uygulamaların uyarılarını durdurur. Nurday'in pil kısıtlaması olmadan çalışmasına izin verin: Pil bölümünde Kısıtlanmamış veya Optimize etme'yi seçin.
+Someone new	Yeni biri
+Sound for each prayer	Her namaz için ses
+Sounds like an alarm at each prayer time.	Her namaz vaktinde alarm gibi çalar.
+Suhoor ends in	Sahurun bitmesine
+Surah {0}	Sure {0}
+Taken away from the total.	Toplamdan düşülür.
+Tasbih phrases	Tesbih sözleri
+Test the adhan	Ezanı dene
+The adhan alert is sounding. Tap Stop on the notification to end it.	Ezan uyarısı çalıyor. Bitirmek için bildirimdeki Durdur'a dokunun.
+The list of surahs needs a connection once; then it stays on this phone.	Sure listesi için bir kez bağlantı gerekir; sonra bu telefonda kalır.
+The map service is busy right now. Try again in a minute.	Harita hizmeti şu anda meşgul. Bir dakika sonra tekrar deneyin.
+This is guidance, not a ruling. Ask a scholar you trust about your situation.	Bu bir yol göstericidir, fetva değildir. Durumunuzu güvendiğiniz bir âlime danışın.
+This is the adhan alert. Tap Stop to end it.	Bu ezan uyarısıdır. Bitirmek için Durdur'a dokunun.
+This surah could not load.	Bu sure yüklenemedi.
+Times are calculated, so they may differ by a few minutes from the Ministry's timetable. Use the adjustments below to match your local mosque.	Vakitler hesaplanır, bu yüzden Bakanlığın takviminden birkaç dakika farklı olabilir. Camiinize uydurmak için aşağıdaki ayarları kullanın.
+Times to say {0}	{0} kaç kez söylenecek
+To whom	Kime
+Today I am grateful for	Bugün şükrettiğim şey
+Today is Jumu'ah	Bugün Cuma
+Today is paused, so nothing here counts against you. You can still check things off.	Bugün duraklatıldı, bu yüzden buradaki hiçbir şey aleyhinize sayılmaz. Yine de işaretleyebilirsiniz.
+Today's habits	Bugünün alışkanlıkları
+Tools	Araçlar
+Total that counts	Hesaba katılan toplam
+Translation: {0}, via AlQuran Cloud.	Çeviri: {0}, AlQuran Cloud üzerinden.
+Try again	Tekrar dene
+Twilight	Alaca
+Use my saved city instead	Bunun yerine kayıtlı şehrimi kullan
+Volunteers keep these listings, so some may be missing or out of date. Tap a mosque to open it in your maps app.	Bu kayıtları gönüllüler tutar, bu yüzden bazıları eksik veya güncel olmayabilir. Harita uygulamanızda açmak için bir camiye dokunun.
+Week	Hafta
+Week of {0}	{0} haftası
+What you give, to whom and when	Ne verdiğiniz, kime ve ne zaman
+What you have	Sahip olduklarınız
+What you owe	Borçlarınız
+Who received it · {0}	Kimlere verildi · {0}
+Work out nisab from:	Nisabı şuna göre hesapla:
+Work out zakat on what you hold	Sahip olduklarınızın zekâtını hesaplayın
+Year	Yıl
+You seem to be offline. Connect to the internet and try again.	Çevrimdışı görünüyorsunuz. İnternete bağlanıp tekrar deneyin.
+Your amounts are saved on this phone, and in backups you make, until you clear them.	Tutarlarınız, siz silene kadar bu telefonda ve aldığınız yedeklerde saklanır.
+Your journal is locked. Unlock it to write here.	Günlüğünüz kilitli. Buraya yazmak için kilidini açın.
+Your list is ready when you are.	Listeniz hazır, ne zaman isterseniz.
+Your location is asked for only when you tap. It is rounded to about 100 m, sent to the OpenStreetMap Overpass service for this search, and not stored.	Konumunuz yalnızca dokunduğunuzda istenir. Yaklaşık 100 m'ye yuvarlanır, bu arama için OpenStreetMap Overpass hizmetine gönderilir ve saklanmaz.
+Your location took too long to find. Try again outdoors, or use your saved city instead.	Konumunuz çok uzun sürede bulunamadı. Açık havada tekrar deneyin veya bunun yerine kayıtlı şehrinizi kullanın.
+Your net total is at or above nisab. Once a lunar year has passed, zakat at {0} would be {1}.	Net toplamınız nisaba ulaşıyor veya aşıyor. Bir kameri yıl geçtiğinde {0} oranında zekât {1} olur.
+Your net total is below nisab, so the calculator shows nothing to pay.	Net toplamınız nisabın altında, bu yüzden hesaplayıcı ödenecek bir şey göstermiyor.
+Your own adhkar lists with a counter	Sayaçlı kendi zikir listeleriniz
+Zakat	Zekât
+Zakat calculator	Zekât hesaplayıcı
+Zakat to pay	Ödenecek zekât
+check-in reminders	gece değerlendirmesi hatırlatıcıları
+no ayahs	ayet yok
+no recording for this ayah	bu ayet için kayıt yok
+of {0}	{0} içinden
+paused	duraklatıldı
+unexpected response	beklenmeyen yanıt
+your city	şehriniz
+{0} ayat	{0} ayet
+{0} days paused in the last 30, left out of counts	Son 30 günde {0} gün duraklatıldı, sayılara katılmadı
+{0} days paused, left out of these counts	{0} gün duraklatıldı, bu sayılara katılmadı
+{0} for all prayers	Tüm namazlar için {0}
+{0} gifts	{0} bağış
+{0} in {1} min · {2}	{0} vaktine {1} dk · {2}
+{0} lines	{0} söz
+{0} minutes before	{0} dakika önce
+{0} of {1}	{1} üzerinden {0}
+{0} of {1} habits done today	Bugün {1} alışkanlıktan {0} tanesi yapıldı
+{0} within {1} km of your location	Konumunuza {1} km içinde {0} cami
+{0} within {1} km of {2}	{2} çevresinde {1} km içinde {0} cami
+{0} · ayah {1}	{0} · ayet {1}
+{0}: {1} of {2} days	{0}: {2} günün {1} günü
+© OpenStreetMap contributors	© OpenStreetMap katkıda bulunanları

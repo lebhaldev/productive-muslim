@@ -365,7 +365,6 @@ prayers logged this month	solat tercatat bulan ini
 {0} one minute later	{0} satu menit lebih lambat
 {0} unmarked	{0} dibatalkan
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · dihitung (Umm al-Qura{1}); rukyat setempat bisa berbeda sehari
-{0}: {1} of 30 days	{0}: {1} dari 30 hari
 {0}° from true North	{0}° dari utara sejati
 rough	berat
 low	rendah
@@ -374,7 +373,6 @@ good	baik
 bright	ceria
 preview	pratonton
 +1 juz	+1 juzuk
-A tracker only. Read in your own mushaf or Quran app.	Penjejak sahaja. Baca dalam mushaf atau aplikasi Al-Quran anda sendiri.
 Ayah of the day	Ayat hari ini
 Change date	Tukar tarikh
 Count dhikr, one total a day	Kira zikir, satu jumlah sehari
@@ -529,3 +527,245 @@ Like my phone	Ikut telefon saya
 Pin what you use most and drag to set the order. You can change it anytime in Settings.	Semat yang paling kerap anda guna dan seret untuk menetapkan susunan. Anda boleh menukarnya bila-bila masa dalam Tetapan.
 Tap one and Nurday changes at once. You can change it anytime in Settings.	Ketik salah satu dan Nurday terus berubah. Anda boleh menukarnya bila-bila masa dalam Tetapan.
 Your tab bar	Bar tab anda
+1 day paused in the last 30, left out of counts	1 hari dijeda dalam 30 hari lepas, tidak dikira
+1 day paused, left out of these counts	1 hari dijeda, tidak termasuk dalam kiraan ini
+1 gift	1 pemberian
+13th, 14th and 15th: {0}, {1}, {2}	13, 14 dan 15 haribulan: {0}, {1}, {2}
+2 of 5 today	2 daripada 5 hari ini
+A lunar year has passed	Sudah cukup setahun Hijrah
+A minute to close the day.	Seminit untuk menutup hari.
+A surah needs a connection the first time it opens; after that it reads offline.	Surah memerlukan sambungan kali pertama dibuka; selepas itu boleh dibaca di luar talian.
+A tracker only: log pages from any mushaf, or from Read the Quran.	Penjejak sahaja: catat halaman daripada mana-mana mushaf, atau daripada Baca Al-Quran.
+About 30 minutes after Isha	Kira-kira 30 minit selepas Isyak
+Adhan for all	Azan untuk semua
+Adhan sound	Bunyi azan
+Adhan sound uses your phone's alarm sound at alarm volume and repeats until you tap Stop, for up to 4 minutes.	Bunyi azan menggunakan bunyi penggera telefon anda pada kelantangan penggera dan berulang sehingga anda ketik Henti, sehingga 4 minit.
+Adhkar	Zikir
+Adhkar and check-in	Zikir dan check-in
+After Asr	Selepas Asar
+After Fajr	Selepas Subuh
+Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)	Al-Mukhtasar (Tafsir Center for Quranic Studies) dan Tafsir Al-Muyassar (King Fahd Complex), disalin sepenuhnya daripada set data spa5k/tafsir_api (Quran.com / QUL)
+Amethyst	Kecubung
+Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible and Playfair Display (SIL Open Font License)	Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible dan Playfair Display (SIL Open Font License)
+Amount	Jumlah
+Amounts in your own currency, as plain numbers.	Jumlah dalam mata wang anda sendiri, sebagai nombor biasa.
+Answered	Dimakbulkan
+Arabic text with translation, offline once opened	Teks Arab dengan terjemahan, boleh di luar talian selepas dibuka
+Arabic texts from the OpenITI corpus: Diwan al-Shafi'i, Diwan al-Mutanabbi, Ibn al-Jawzi's Sayd al-Khatir and Laftat al-Kabid, Ibn Hazm's al-Akhlaq wa al-Siyar and al-Mawardi's Adab al-Dunya wa al-Din	Teks Arab daripada korpus OpenITI: Diwan al-Shafi'i, Diwan al-Mutanabbi, Sayd al-Khatir dan Laftat al-Kabid karya Ibn al-Jawzi, al-Akhlaq wa al-Siyar karya Ibn Hazm dan Adab al-Dunya wa al-Din karya al-Mawardi
+Asr in 10 min	Asar dalam 10 minit
+At {0}	Pada {0}
+Ayyam al-Bid	Ayyamul Bidh
+Back to Today	Kembali ke Hari ini
+Back to the list of surahs	Kembali ke senarai surah
+Before prayer times	Sebelum waktu solat
+Berry	Beri
+Business goods for sale	Barang perniagaan untuk dijual
+By group	Mengikut kumpulan
+By recipient	Mengikut penerima
+Cash and bank savings	Wang tunai dan simpanan bank
+Choose phrases	Pilih kalimah
+Close the day after Isha	Tutup hari selepas Isyak
+Continue reading	Teruskan membaca
+Could not open battery settings. Find Nurday in Android settings, then Battery.	Tetapan bateri tidak dapat dibuka. Cari Nurday dalam tetapan Android, kemudian Bateri.
+Count {0}, {1} of {2}	Kira {0}, {1} daripada {2}
+Counted: cash and savings, gold and silver at the prices you enter, business goods for sale, and money owed to you that you expect to get. Debts and bills due now are taken away.	Yang dikira: wang tunai dan simpanan, emas dan perak pada harga yang anda masukkan, barang perniagaan untuk dijual, dan wang yang dihutang kepada anda yang anda jangka akan diterima. Hutang dan bil yang perlu dibayar sekarang ditolak.
+Currency	Mata wang
+Day of Arafah	Hari Arafah
+Debts and bills due now	Hutang dan bil yang perlu dibayar sekarang
+Delete {0}?	Padam {0}?
+Dhul Hijjah · day {0} of 10	Zulhijah · hari ke-{0} daripada 10
+Dhul Hijjah, Jumu'ah and Ayyam al-Bid	Zulhijah, Jumaat dan Ayyamul Bidh
+Different for each prayer	Berbeza untuk setiap solat
+Done for today	Selesai untuk hari ini
+Done today	Selesai hari ini
+Duas are locked. Unlock them on the Duas screen.	Doa terkunci. Buka kuncinya di skrin Doa.
+Duas you write on the Duas screen can be added here.	Doa yang anda tulis di skrin Doa boleh ditambah di sini.
+Each currency is counted on its own, never converted.	Setiap mata wang dikira secara berasingan, tidak pernah ditukar.
+Each surah is fetched once from AlQuran Cloud and then kept on this phone, so it opens without a connection.	Setiap surah diambil sekali daripada AlQuran Cloud dan kemudian disimpan di telefon ini, jadi ia boleh dibuka tanpa sambungan.
+Edit gift	Edit pemberian
+Edit recipient	Edit penerima
+Eid al-Adha	Hari Raya Aidiladha
+Ember	Bara
+Enter a number, like 1250.50	Masukkan nombor, contohnya 1250.50
+Enter an amount, like 50	Masukkan jumlah, contohnya 50
+Enter current prices yourself. The app does not look them up.	Masukkan sendiri harga semasa. Aplikasi tidak mencarinya.
+Enter the price of gold per gram so your gold is counted.	Masukkan harga emas segram supaya emas anda turut dikira.
+Enter the price of gold per gram to see the nisab.	Masukkan harga emas segram untuk melihat nisab.
+Enter the price of silver per gram so your silver is counted.	Masukkan harga perak segram supaya perak anda turut dikira.
+Enter the price of silver per gram to see the nisab.	Masukkan harga perak segram untuk melihat nisab.
+Enter the price per gram for your nisab choice to see the result.	Masukkan harga segram untuk pilihan nisab anda bagi melihat hasilnya.
+Enter who it went to	Masukkan penerimanya
+Enter your amounts above to see the result.	Masukkan jumlah anda di atas untuk melihat hasilnya.
+Evening	Petang
+Evening list	Senarai petang
+Fast logged · Undo	Puasa dicatat · Buat asal
+Find mosques listed on OpenStreetMap near you.	Cari masjid yang tersenarai di OpenStreetMap berhampiran anda.
+Find mosques near me	Cari masjid berhampiran saya
+Finish	Selesai
+From OpenStreetMap, when you search	Daripada OpenStreetMap, apabila anda mencari
+From ayah {0}	Dari ayat {0}
+Given	Diberikan
+Gold (grams)	Emas (gram)
+Gold ({0} g)	Emas ({0} g)
+Group (optional)	Kumpulan (pilihan)
+Harbor	Pelabuhan
+Hide for this season	Sembunyikan untuk musim ini
+Hide today	Sembunyikan hari ini
+How this is worked out	Cara pengiraannya
+If alerts are late or missing	Jika pemberitahuan lewat atau tidak muncul
+Iftar in	Berbuka dalam
+It's removed from this phone with the 1 gift logged to them. This can't be undone.	Ia akan dipadam daripada telefon ini bersama 1 pemberian yang dicatat untuknya. Ini tidak boleh dibuat asal.
+It's removed from this phone with the {0} gifts logged to them. This can't be undone.	Ia akan dipadam daripada telefon ini bersama {0} pemberian yang dicatat untuknya. Ini tidak boleh dibuat asal.
+It's removed from this phone.	Ia akan dipadam daripada telefon ini.
+Keep track of what you give	Catat apa yang anda berikan
+Kept on this phone and in backups you make. Nurday does not send, take or ask for money.	Disimpan di telefon ini dan dalam sandaran yang anda buat. Nurday tidak menghantar, mengambil atau meminta wang.
+Larger text	Teks lebih besar
+Like Family, Mosque or Neighbours	Contohnya Keluarga, Masjid atau Jiran
+Line {0} of {1}	Baris {0} daripada {1}
+List finished	Senarai selesai
+Location is turned off on this phone. Turn it on, or use your saved city instead.	Lokasi dimatikan pada telefon ini. Hidupkannya, atau gunakan kota yang disimpan sahaja.
+Location is unavailable. You can use your saved city instead.	Lokasi tidak tersedia. Anda boleh menggunakan kota yang disimpan.
+Location permission was not granted. You can use your saved city instead.	Izin lokasi tidak diberikan. Anda boleh menggunakan kota yang disimpan.
+Log a fast	Catat puasa
+Log a gift	Catat pemberian
+Log each gift with who it went to and when. You see totals by week, month or year. Only you can see it.	Catat setiap pemberian bersama penerima dan masanya. Anda boleh melihat jumlah mengikut minggu, bulan atau tahun. Hanya anda yang boleh melihatnya.
+Looking for mosques…	Mencari masjid…
+Make your own lists from the Tasbih phrases and your duas, then count through them.	Buat senarai sendiri daripada kalimah Tasbih dan doa anda, kemudian kira satu demi satu.
+Map data is available under the Open Database License (ODbL).	Data peta tersedia di bawah Open Database License (ODbL).
+Mark Asr as prayed	Tandakan Asar sudah ditunaikan
+Metal prices change every day, so enter current prices yourself.	Harga logam berubah setiap hari, jadi masukkan sendiri harga semasa.
+Mint	Pudina
+Mocha	Moka
+Modern	Moden
+Money owed to you that you expect to get	Wang yang dihutang kepada anda yang anda jangka akan diterima
+Month	Bulan
+Morning	Pagi
+Morning and evening	Pagi dan petang
+Morning list	Senarai pagi
+Morocco	Maghribi
+Morocco (Habous)	Maghribi (Habous)
+Mosque	Masjid
+Mosques	Masjid
+Mosques could not be loaded just now. Try again later.	Masjid tidak dapat dimuatkan sekarang. Cuba lagi nanti.
+Mosques nearby	Masjid berhampiran
+My dua	Doa saya
+Name	Nama
+Net total	Jumlah bersih
+Next	Seterusnya
+Night check-in	Check-in malam
+Nisab is the value of {0} g of gold or {1} g of silver. Zakat is {2} of the net total when it is at or above nisab and a lunar year has passed.	Nisab ialah nilai {0} g emas atau {1} g perak. Zakat ialah {2} daripada jumlah bersih apabila mencapai nisab atau lebih dan sudah cukup setahun Hijrah.
+No app on this phone could open the map.	Tiada aplikasi di telefon ini yang boleh membuka peta.
+No group	Tiada kumpulan
+No habits yet	Belum ada tabiat
+No mosques found	Tiada masjid ditemui
+Nothing chosen yet	Belum ada yang dipilih
+Nothing logged in this period.	Tiada catatan dalam tempoh ini.
+Notification sound	Bunyi pemberitahuan
+Nurday already runs without battery limits.	Nurday sudah berjalan tanpa had bateri.
+One thing I am grateful for	Satu perkara yang saya syukuri
+Open battery settings	Buka tetapan bateri
+Open check-in	Buka check-in
+Open in Read the Quran	Buka dalam Baca Al-Quran
+Open {0} in maps, {1} away	Buka {0} dalam peta, {1} dari sini
+OpenStreetMap lists no mosques within {0} km. Volunteers add places, so some may be missing.	OpenStreetMap tidak menyenaraikan masjid dalam lingkungan {0} km. Tempat ditambah oleh sukarelawan, jadi mungkin ada yang tiada.
+Pause today: travel, illness, or a break from prayer	Jeda hari ini: musafir, sakit, atau cuti daripada solat
+Paused day · left out of counts	Hari dijeda · tidak dikira
+Paused today	Dijeda hari ini
+People and groups	Orang dan kumpulan
+Pine	Pain
+Play from this ayah	Main dari ayat ini
+Prayer times (adhan)	Waktu solat (azan)
+Prayer times (silent)	Waktu solat (senyap)
+Prayers today	Solat hari ini
+Prayers, habits, mood and one line of gratitude.	Solat, tabiat, mood dan satu baris kesyukuran.
+Price of gold per gram	Harga emas segram
+Price of silver per gram	Harga perak segram
+Prices today	Harga hari ini
+Quran text	Teks Al-Quran
+Quran text: Tanzil Project (tanzil.net), Uthmani script, via AlQuran Cloud.	Teks Al-Quran: Tanzil Project (tanzil.net), rasm Uthmani, melalui AlQuran Cloud.
+Read the Quran	Baca Al-Quran
+Recent gifts	Pemberian terkini
+Remind me after Isha	Ingatkan saya selepas Isyak
+Reminder	Peringatan
+Reminder before each prayer	Peringatan sebelum setiap solat
+Sadaqah	Sedekah
+Sahih al-Bukhari and Sahih Muslim, Arabic and English from the fawazahmed0/hadith-api dataset (public domain); English by Muhammad Muhsin Khan and Abdul Hamid Siddiqui; Bukhari references to sunnah.com	Sahih al-Bukhari dan Sahih Muslim, teks Arab dan Inggeris daripada set data fawazahmed0/hadith-api (domain awam); terjemahan Inggeris oleh Muhammad Muhsin Khan dan Abdul Hamid Siddiqui; rujukan Bukhari ke sunnah.com
+Seasonal cards on Today	Kad bermusim di Hari ini
+Set a city to search without location	Tetapkan kota untuk mencari tanpa lokasi
+Set time	Tetapkan masa
+Set your city in Settings to get prayer-time reminders.	Tetapkan kota anda di Tetapan untuk mendapat peringatan waktu solat.
+Set your city in Settings to see the Dhuhr time.	Tetapkan kota anda di Tetapan untuk melihat waktu Zohor.
+Show translation	Tunjukkan terjemahan
+Silent	Senyap
+Silver (grams)	Perak (gram)
+Silver ({0} g)	Perak ({0} g)
+Smaller text	Teks lebih kecil
+Some phones stop alerts from apps they put to sleep to save battery. Let Nurday run without battery limits: in Battery, choose Unrestricted or Don't optimise.	Sesetengah telefon menghentikan pemberitahuan daripada aplikasi yang ditidurkan untuk menjimatkan bateri. Biarkan Nurday berjalan tanpa had bateri: dalam Bateri, pilih Tanpa had atau Jangan optimumkan.
+Someone new	Penerima baharu
+Sound for each prayer	Bunyi untuk setiap solat
+Sounds like an alarm at each prayer time.	Berbunyi seperti penggera pada setiap waktu solat.
+Suhoor ends in	Sahur berakhir dalam
+Taken away from the total.	Ditolak daripada jumlah.
+Tasbih phrases	Kalimah tasbih
+Test the adhan	Uji azan
+The adhan alert is sounding. Tap Stop on the notification to end it.	Pemberitahuan azan sedang berbunyi. Ketik Henti pada pemberitahuan untuk menghentikannya.
+The list of surahs needs a connection once; then it stays on this phone.	Senarai surah memerlukan sambungan sekali; selepas itu ia kekal di telefon ini.
+The map service is busy right now. Try again in a minute.	Perkhidmatan peta sedang sibuk. Cuba lagi seminit lagi.
+This is guidance, not a ruling. Ask a scholar you trust about your situation.	Ini panduan, bukan fatwa. Tanyakan keadaan anda kepada ulama yang anda percayai.
+This is the adhan alert. Tap Stop to end it.	Ini pemberitahuan azan. Ketik Henti untuk menghentikannya.
+This surah could not load.	Surah ini gagal dimuatkan.
+Times are calculated, so they may differ by a few minutes from the Ministry's timetable. Use the adjustments below to match your local mosque.	Waktu dikira, jadi mungkin berbeza beberapa minit daripada jadual Kementerian. Gunakan pelarasan di bawah supaya sepadan dengan masjid setempat anda.
+Times to say {0}	Bilangan bacaan {0}
+To whom	Kepada siapa
+Today I am grateful for	Hari ini saya bersyukur atas
+Today is Jumu'ah	Hari ini Jumaat
+Today is paused, so nothing here counts against you. You can still check things off.	Hari ini dijeda, jadi tiada apa-apa di sini dikira terhadap anda. Anda masih boleh menandakannya.
+Today's habits	Tabiat hari ini
+Tools	Alatan
+Total that counts	Jumlah yang dikira
+Translation: {0}, via AlQuran Cloud.	Terjemahan: {0}, melalui AlQuran Cloud.
+Try again	Cuba lagi
+Twilight	Senja
+Use my saved city instead	Gunakan kota yang disimpan
+Volunteers keep these listings, so some may be missing or out of date. Tap a mosque to open it in your maps app.	Senarai ini diselenggara oleh sukarelawan, jadi mungkin ada yang tiada atau sudah lapuk. Ketik masjid untuk membukanya dalam aplikasi peta anda.
+Week	Minggu
+Week of {0}	Minggu {0}
+What you give, to whom and when	Apa yang anda berikan, kepada siapa dan bila
+What you have	Yang anda miliki
+What you owe	Hutang anda
+Who received it · {0}	Penerima · {0}
+Work out nisab from:	Kira nisab berdasarkan:
+Work out zakat on what you hold	Kira zakat atas harta anda
+Year	Tahun
+You seem to be offline. Connect to the internet and try again.	Anda nampaknya di luar talian. Sambung ke internet dan cuba lagi.
+Your amounts are saved on this phone, and in backups you make, until you clear them.	Jumlah anda disimpan di telefon ini, dan dalam sandaran yang anda buat, sehingga anda mengosongkannya.
+Your journal is locked. Unlock it to write here.	Jurnal anda terkunci. Buka kuncinya untuk menulis di sini.
+Your list is ready when you are.	Senarai anda sedia bila-bila masa anda bersedia.
+Your location is asked for only when you tap. It is rounded to about 100 m, sent to the OpenStreetMap Overpass service for this search, and not stored.	Lokasi anda hanya diminta apabila anda mengetik. Ia dibundarkan kepada kira-kira 100 m, dihantar ke perkhidmatan OpenStreetMap Overpass untuk carian ini, dan tidak disimpan.
+Your location took too long to find. Try again outdoors, or use your saved city instead.	Lokasi anda terlalu lama untuk ditemui. Cuba lagi di luar, atau gunakan kota yang disimpan sahaja.
+Your net total is at or above nisab. Once a lunar year has passed, zakat at {0} would be {1}.	Jumlah bersih anda mencapai nisab atau lebih. Setelah cukup setahun Hijrah, zakat pada kadar {0} ialah {1}.
+Your net total is below nisab, so the calculator shows nothing to pay.	Jumlah bersih anda di bawah nisab, jadi kalkulator tidak menunjukkan zakat yang perlu dibayar.
+Your own adhkar lists with a counter	Senarai zikir anda sendiri dengan pembilang
+Zakat calculator	Kalkulator zakat
+Zakat to pay	Zakat yang perlu dibayar
+check-in reminders	peringatan check-in
+no ayahs	tiada ayat
+no recording for this ayah	tiada rakaman untuk ayat ini
+of {0}	daripada {0}
+paused	dijeda
+unexpected response	respons tidak dijangka
+your city	kota anda
+{0} days paused in the last 30, left out of counts	{0} hari dijeda dalam 30 hari lepas, tidak dikira
+{0} days paused, left out of these counts	{0} hari dijeda, tidak termasuk dalam kiraan ini
+{0} for all prayers	{0} untuk semua solat
+{0} gifts	{0} pemberian
+{0} in {1} min · {2}	{0} dalam {1} minit · {2}
+{0} lines	{0} baris
+{0} minutes before	{0} minit sebelum
+{0} of {1}	{0} daripada {1}
+{0} of {1} habits done today	{0} daripada {1} tabiat selesai hari ini
+{0} within {1} km of your location	{0} dalam lingkungan {1} km dari lokasi anda
+{0} within {1} km of {2}	{0} dalam lingkungan {1} km dari {2}
+{0} · ayah {1}	{0} · ayat {1}
+{0}: {1} of {2} days	{0}: {1} daripada {2} hari
+© OpenStreetMap contributors	© penyumbang OpenStreetMap

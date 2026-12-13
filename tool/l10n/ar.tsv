@@ -383,7 +383,6 @@ prayers logged this month	صلوات سُجّلت هذا الشهر
 {0} one minute later	{0} أبطأ بدقيقة
 {0} unmarked	أُلغي تسجيل {0}
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · محسوب (أم القرى{1})؛ قد تختلف رؤية الهلال المحلية بيوم
-{0}: {1} of 30 days	{0}: {1} من 30 يومًا
 {0}° from true North	{0}° من الشمال الحقيقي
 rough	صعب
 low	منخفض
@@ -392,7 +391,6 @@ good	جيد
 bright	مشرق
 preview	معاينة
 +1 juz	+1 جزء
-A tracker only. Read in your own mushaf or Quran app.	للتتبّع فقط. اقرأ في مصحفك أو تطبيق القرآن الذي تستخدمه.
 Ayah of the day	آية اليوم
 Change date	تغيير التاريخ
 Count dhikr, one total a day	عدّ الأذكار، مجموع واحد كل يوم
@@ -549,3 +547,254 @@ Like my phone	مثل هاتفي
 Pin what you use most and drag to set the order. You can change it anytime in Settings.	ثبّت ما تستخدمه أكثر، واسحب لترتيبه. يمكنك تغيير ذلك في أي وقت من الإعدادات.
 Tap one and Nurday changes at once. You can change it anytime in Settings.	اضغط على أحدها ويتغيّر Nurday فورًا. يمكنك تغييره في أي وقت من الإعدادات.
 Your tab bar	شريط التبويب الخاص بك
+1 day paused in the last 30, left out of counts	يوم واحد موقوف في آخر 30 يومًا، لا يُحتسب في الأرقام
+1 day paused, left out of these counts	يوم واحد موقوف، لا يُحتسب في هذه الأرقام
+1 gift	صدقة واحدة
+13th, 14th and 15th: {0}, {1}, {2}	الثالث عشر والرابع عشر والخامس عشر: {0}، {1}، {2}
+2 of 5 today	2 من 5 اليوم
+A lunar year has passed	مرّت سنة قمرية
+A minute to close the day.	دقيقة لختام يومك.
+A surah needs a connection the first time it opens; after that it reads offline.	تحتاج السورة إلى اتصال عند فتحها أول مرة، ثم تُقرأ بعد ذلك دون اتصال.
+A tracker only: log pages from any mushaf, or from Read the Quran.	للتتبّع فقط: سجّل الصفحات من أي مصحف، أو من «اقرأ القرآن».
+About 30 minutes after Isha	بعد العشاء بنحو 30 دقيقة
+Adhan for all	الأذان لكل الصلوات
+Adhan sound	صوت الأذان
+Adhan sound uses your phone's alarm sound at alarm volume and repeats until you tap Stop, for up to 4 minutes.	يستخدم «صوت الأذان» نغمة المنبّه في هاتفك بمستوى صوت المنبّه، ويتكرر حتى تضغط «إيقاف»، لمدة أقصاها 4 دقائق.
+Adhkar	الأذكار
+Adhkar and check-in	الأذكار ومراجعة الليل
+After Asr	بعد العصر
+After Fajr	بعد الفجر
+Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)	المختصر في التفسير (مركز تفسير للدراسات القرآنية) والتفسير الميسّر (مجمع الملك فهد)، منقولان حرفيًا من مجموعة بيانات spa5k/tafsir_api (Quran.com / QUL)
+AlQuran Cloud (Uthmani text, Saheeh International)	AlQuran Cloud (النص العثماني، Saheeh International)
+Amethyst	جمشت
+Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible and Playfair Display (SIL Open Font License)	خطوط Amiri Quran وScheherazade New وNoto Naskh Arabic وLateef وCairo وTajawal وReem Kufi وCaprasimo وFraunces وNunito وLora وAtkinson Hyperlegible وPlayfair Display (SIL Open Font License)
+Amount	المبلغ
+Amounts in your own currency, as plain numbers.	المبالغ بعملتك، أرقامًا بسيطة.
+Answered	مستجاب
+Arabic text with translation, offline once opened	النص العربي مع الترجمة، متاح دون اتصال بعد فتحه
+Arabic texts from the OpenITI corpus: Diwan al-Shafi'i, Diwan al-Mutanabbi, Ibn al-Jawzi's Sayd al-Khatir and Laftat al-Kabid, Ibn Hazm's al-Akhlaq wa al-Siyar and al-Mawardi's Adab al-Dunya wa al-Din	نصوص عربية من مكتبة OpenITI: ديوان الشافعي، وديوان المتنبي، وصيد الخاطر ولفتة الكبد لابن الجوزي، والأخلاق والسير لابن حزم، وأدب الدنيا والدين للماوردي
+Asr in 10 min	العصر بعد 10 د
+At {0}	في {0}
+Ayyam al-Bid	الأيام البيض
+Back to Today	العودة إلى اليوم
+Back to the list of surahs	العودة إلى قائمة السور
+Before prayer times	قبل مواقيت الصلاة
+Berry	توتي
+Business goods for sale	سلع تجارية معدّة للبيع
+By group	حسب المجموعة
+By recipient	حسب المستفيد
+Cash and bank savings	النقد والمدخرات البنكية
+Choose phrases	اختر الأذكار
+Close the day after Isha	اختم يومك بعد العشاء
+Continue reading	تابع القراءة
+Could not open battery settings. Find Nurday in Android settings, then Battery.	تعذّر فتح إعدادات البطارية. ابحث عن Nurday في إعدادات أندرويد، ثم افتح «البطارية».
+Count {0}, {1} of {2}	عدّ {0}، {1} من {2}
+Counted: cash and savings, gold and silver at the prices you enter, business goods for sale, and money owed to you that you expect to get. Debts and bills due now are taken away.	يُحتسب: النقد والمدخرات، والذهب والفضة بالأسعار التي تُدخلها، والسلع التجارية المعدّة للبيع، والديون التي لك وتتوقع تحصيلها. وتُخصم الديون والفواتير المستحقة الآن.
+Currency	العملة
+Day of Arafah	يوم عرفة
+Debts and bills due now	الديون والفواتير المستحقة الآن
+Delete {0}?	حذف {0}؟
+Dhul Hijjah · day {0} of 10	ذو الحجة · اليوم {0} من 10
+Dhul Hijjah, Jumu'ah and Ayyam al-Bid	ذو الحجة والجمعة والأيام البيض
+Different for each prayer	مختلف لكل صلاة
+Done for today	انتهيت لهذا اليوم
+Done today	أُنجز اليوم
+Dr. Mustafa Khattab, The Clear Quran	د. مصطفى خطاب، The Clear Quran
+Duas are locked. Unlock them on the Duas screen.	الأدعية مقفلة. افتحها من شاشة الأدعية.
+Duas you write on the Duas screen can be added here.	يمكنك إضافة الأدعية التي تكتبها في شاشة الأدعية إلى هنا.
+Each currency is counted on its own, never converted.	تُحسب كل عملة على حدة، ولا تُحوَّل أبدًا.
+Each surah is fetched once from AlQuran Cloud and then kept on this phone, so it opens without a connection.	تُجلب كل سورة مرة واحدة من AlQuran Cloud ثم تُحفظ على هذا الهاتف، فتُفتح دون اتصال.
+Edit gift	تعديل الصدقة
+Edit recipient	تعديل المستفيد
+Eid al-Adha	عيد الأضحى
+Ember	جمر
+Enter a number, like 1250.50	أدخل رقمًا، مثل 1250.50
+Enter an amount, like 50	أدخل مبلغًا، مثل 50
+Enter current prices yourself. The app does not look them up.	أدخل الأسعار الحالية بنفسك، فالتطبيق لا يبحث عنها.
+Enter the price of gold per gram so your gold is counted.	أدخل سعر غرام الذهب ليُحتسب ذهبك.
+Enter the price of gold per gram to see the nisab.	أدخل سعر غرام الذهب لترى النصاب.
+Enter the price of silver per gram so your silver is counted.	أدخل سعر غرام الفضة لتُحتسب فضتك.
+Enter the price of silver per gram to see the nisab.	أدخل سعر غرام الفضة لترى النصاب.
+Enter the price per gram for your nisab choice to see the result.	أدخل سعر الغرام للمعدن الذي اخترته للنصاب لترى النتيجة.
+Enter who it went to	أدخل لمن ذهبت
+Enter your amounts above to see the result.	أدخل مبالغك في الأعلى لترى النتيجة.
+Evening	المساء
+Evening list	قائمة المساء
+Fast logged · Undo	سُجّل الصيام · تراجع
+Find mosques listed on OpenStreetMap near you.	اعثر على المساجد المدرجة في OpenStreetMap بالقرب منك.
+Find mosques near me	ابحث عن مساجد قريبة مني
+Finish	إنهاء
+From OpenStreetMap, when you search	من OpenStreetMap، عند البحث
+From ayah {0}	من الآية {0}
+Given	ما تصدّقت به
+Gold (grams)	الذهب (غرام)
+Gold ({0} g)	الذهب ({0} غ)
+Group (optional)	المجموعة (اختياري)
+Harbor	مرفأ
+Hide for this season	إخفاء لهذا الموسم
+Hide today	إخفاء لهذا اليوم
+How this is worked out	كيف يُحسب هذا
+If alerts are late or missing	إذا تأخرت التنبيهات أو لم تصل
+Iftar in	الإفطار بعد
+It's removed from this phone with the 1 gift logged to them. This can't be undone.	سيُحذف من هذا الهاتف مع الصدقة الواحدة المسجّلة له. لا يمكن التراجع عن ذلك.
+It's removed from this phone with the {0} gifts logged to them. This can't be undone.	سيُحذف من هذا الهاتف مع الصدقات المسجّلة له ({0}). لا يمكن التراجع عن ذلك.
+It's removed from this phone.	سيُحذف من هذا الهاتف.
+Keep track of what you give	تابع ما تتصدّق به
+Kept on this phone and in backups you make. Nurday does not send, take or ask for money.	تُحفظ على هذا الهاتف وفي النسخ الاحتياطية التي تُنشئها. لا يرسل Nurday أموالًا ولا يأخذها ولا يطلبها.
+Larger text	تكبير النص
+Like Family, Mosque or Neighbours	مثل العائلة أو المسجد أو الجيران
+Line {0} of {1}	العنصر {0} من {1}
+List finished	اكتملت القائمة
+Location is turned off on this phone. Turn it on, or use your saved city instead.	الموقع متوقف على هذا الهاتف. شغّله، أو استخدم مدينتك المحفوظة بدلًا من ذلك.
+Location is unavailable. You can use your saved city instead.	الموقع غير متاح. يمكنك استخدام مدينتك المحفوظة بدلًا من ذلك.
+Location permission was not granted. You can use your saved city instead.	لم يُمنح إذن الموقع. يمكنك استخدام مدينتك المحفوظة بدلًا من ذلك.
+Log a fast	سجّل صيامًا
+Log a gift	سجّل صدقة
+Log each gift with who it went to and when. You see totals by week, month or year. Only you can see it.	سجّل كل صدقة مع من ذهبت إليه ومتى. ترى المجاميع حسب الأسبوع أو الشهر أو السنة. لا يراها أحد غيرك.
+Looking for mosques…	جارٍ البحث عن مساجد…
+Make your own lists from the Tasbih phrases and your duas, then count through them.	أنشئ قوائمك من أذكار التسبيح وأدعيتك، ثم اعدُد عليها واحدًا تلو الآخر.
+Map data is available under the Open Database License (ODbL).	بيانات الخريطة متاحة بموجب Open Database License (ODbL).
+Mark Asr as prayed	سجّل صلاة العصر
+Metal prices change every day, so enter current prices yourself.	تتغيّر أسعار المعادن كل يوم، لذا أدخل الأسعار الحالية بنفسك.
+Mocha	موكا
+Money owed to you that you expect to get	ديون لك تتوقع تحصيلها
+Month	شهر
+Morning	الصباح
+Morning and evening	الصباح والمساء
+Morning list	قائمة الصباح
+Morocco	المغرب
+Morocco (Habous)	المغرب (وزارة الأوقاف)
+Mosque	مسجد
+Mosques	المساجد
+Mosques could not be loaded just now. Try again later.	تعذّر تحميل المساجد الآن. حاول لاحقًا.
+Mosques nearby	مساجد قريبة
+My dua	دعائي
+Name	الاسم
+Neon	نيون
+Net total	صافي المجموع
+Next	التالي
+Night check-in	مراجعة الليل
+Nisab	النصاب
+Nisab is the value of {0} g of gold or {1} g of silver. Zakat is {2} of the net total when it is at or above nisab and a lunar year has passed.	النصاب هو قيمة {0} غ من الذهب أو {1} غ من الفضة. والزكاة {2} من صافي المجموع إذا بلغ النصاب أو زاد عليه ومرّت سنة قمرية.
+Nisab: {0}	النصاب: {0}
+No app on this phone could open the map.	لا يوجد على هذا الهاتف تطبيق يستطيع فتح الخريطة.
+No group	بلا مجموعة
+No habits yet	لا عادات بعد
+No mosques found	لم يُعثر على مساجد
+Nothing chosen yet	لم تختر شيئًا بعد
+Nothing logged in this period.	لم يُسجَّل شيء في هذه الفترة.
+Notification sound	صوت الإشعار
+Nurday already runs without battery limits.	يعمل Nurday بالفعل دون قيود على البطارية.
+Oasis	واحة
+One thing I am grateful for	شيء واحد أنا ممتنّ له
+Open battery settings	افتح إعدادات البطارية
+Open check-in	افتح المراجعة
+Open in Read the Quran	افتح في «اقرأ القرآن»
+Open {0} in maps, {1} away	افتح {0} في الخرائط، على بُعد {1}
+OpenStreetMap lists no mosques within {0} km. Volunteers add places, so some may be missing.	لا يُدرج OpenStreetMap أي مسجد في نطاق {0} كم. يضيف المتطوعون الأماكن، لذا قد يكون بعضها ناقصًا.
+Pause today: travel, illness, or a break from prayer	أوقف اليوم مؤقتًا: سفر أو مرض أو انقطاع عن الصلاة
+Paused day · left out of counts	يوم موقوف · لا يُحتسب في الأرقام
+Paused today	اليوم موقوف
+People and groups	الأشخاص والمجموعات
+Pine	صنوبر
+Play from this ayah	شغّل من هذه الآية
+Prayer times (adhan)	مواقيت الصلاة (أذان)
+Prayer times (silent)	مواقيت الصلاة (صامت)
+Prayers today	صلوات اليوم
+Prayers, habits, mood and one line of gratitude.	الصلوات والعادات والمزاج وسطر واحد من الامتنان.
+Price of gold per gram	سعر غرام الذهب
+Price of silver per gram	سعر غرام الفضة
+Prices today	أسعار اليوم
+Quran text	نص القرآن
+Quran text: Tanzil Project (tanzil.net), Uthmani script, via AlQuran Cloud.	نص القرآن: Tanzil Project (tanzil.net)، بالرسم العثماني، عبر AlQuran Cloud.
+Read the Quran	اقرأ القرآن
+Recent gifts	أحدث الصدقات
+Remind me after Isha	ذكّرني بعد العشاء
+Reminder	التذكير
+Reminder before each prayer	تذكير قبل كل صلاة
+Sadaqah	الصدقة
+Sahih al-Bukhari and Sahih Muslim, Arabic and English from the fawazahmed0/hadith-api dataset (public domain); English by Muhammad Muhsin Khan and Abdul Hamid Siddiqui; Bukhari references to sunnah.com	صحيح البخاري وصحيح مسلم، بالعربية والإنجليزية من مجموعة بيانات fawazahmed0/hadith-api (ملكية عامة)؛ الترجمة الإنجليزية لمحمد محسن خان وعبد الحميد صديقي؛ إحالات البخاري إلى sunnah.com
+Seasonal cards on Today	البطاقات الموسمية في «اليوم»
+Set a city to search without location	حدّد مدينة للبحث دون استخدام الموقع
+Set time	وقت محدد
+Set your city in Settings to get prayer-time reminders.	حدّد مدينتك في الإعدادات لتصلك تذكيرات مواقيت الصلاة.
+Set your city in Settings to see the Dhuhr time.	حدّد مدينتك في الإعدادات لترى وقت الظهر.
+Show translation	إظهار الترجمة
+Silent	صامت
+Silver (grams)	الفضة (غرام)
+Silver ({0} g)	الفضة ({0} غ)
+Smaller text	تصغير النص
+Some phones stop alerts from apps they put to sleep to save battery. Let Nurday run without battery limits: in Battery, choose Unrestricted or Don't optimise.	توقف بعض الهواتف تنبيهات التطبيقات التي تُنيمها لتوفير البطارية. اسمح لـ Nurday بالعمل دون قيود على البطارية: في «البطارية» اختر «غير مقيّد» أو «عدم التحسين».
+Someone new	شخص جديد
+Sound for each prayer	الصوت لكل صلاة
+Sounds like an alarm at each prayer time.	يرنّ كالمنبّه عند دخول وقت كل صلاة.
+Suhoor ends in	ينتهي السحور بعد
+Surah {0}	السورة {0}
+Taken away from the total.	يُخصم من المجموع.
+Tasbih phrases	أذكار التسبيح
+Test the adhan	جرّب الأذان
+The adhan alert is sounding. Tap Stop on the notification to end it.	تنبيه الأذان يرنّ الآن. اضغط «إيقاف» في الإشعار لإنهائه.
+The list of surahs needs a connection once; then it stays on this phone.	تحتاج قائمة السور إلى اتصال مرة واحدة، ثم تبقى على هذا الهاتف.
+The map service is busy right now. Try again in a minute.	خدمة الخرائط مشغولة الآن. حاول مجددًا بعد دقيقة.
+This is guidance, not a ruling. Ask a scholar you trust about your situation.	هذا إرشاد وليس فتوى. اسأل عالمًا تثق به عن حالتك.
+This is the adhan alert. Tap Stop to end it.	هذا تنبيه الأذان. اضغط «إيقاف» لإنهائه.
+This surah could not load.	تعذّر تحميل هذه السورة.
+Times are calculated, so they may differ by a few minutes from the Ministry's timetable. Use the adjustments below to match your local mosque.	المواقيت محسوبة، لذا قد تختلف بضع دقائق عن جدول الوزارة. استخدم التعديلات أدناه لتوافق مسجدك.
+Times to say {0}	عدد مرات قول {0}
+To whom	لمن
+Today I am grateful for	اليوم أنا ممتنّ لـ
+Today is Jumu'ah	اليوم الجمعة
+Today is paused, so nothing here counts against you. You can still check things off.	اليوم موقوف، فلا يُحسب عليك شيء هنا. وما زال بإمكانك تعليم ما أنجزته.
+Today's habits	عادات اليوم
+Tools	الأدوات
+Total that counts	المجموع المحتسب
+Translation: {0}, via AlQuran Cloud.	الترجمة: {0}، عبر AlQuran Cloud.
+Try again	حاول مجددًا
+Twilight	شفق
+Use my saved city instead	استخدم مدينتي المحفوظة بدلًا من ذلك
+Volunteers keep these listings, so some may be missing or out of date. Tap a mosque to open it in your maps app.	يحافظ متطوعون على هذه القوائم، لذا قد يكون بعضها ناقصًا أو قديمًا. اضغط على مسجد لفتحه في تطبيق الخرائط.
+Week	أسبوع
+Week of {0}	أسبوع {0}
+What you give, to whom and when	ما تتصدّق به، ولمن، ومتى
+What you have	ما تملكه
+What you owe	ما عليك
+Who received it · {0}	من تلقّاها · {0}
+Work out nisab from:	احسب النصاب على أساس:
+Work out zakat on what you hold	احسب زكاة ما تملكه
+Year	سنة
+You seem to be offline. Connect to the internet and try again.	يبدو أنك غير متصل. اتصل بالإنترنت وحاول مجددًا.
+Your amounts are saved on this phone, and in backups you make, until you clear them.	تُحفظ مبالغك على هذا الهاتف وفي النسخ الاحتياطية التي تُنشئها، حتى تمسحها.
+Your journal is locked. Unlock it to write here.	يومياتك مقفلة. افتحها لتكتب هنا.
+Your list is ready when you are.	قائمتك جاهزة متى شئت.
+Your location is asked for only when you tap. It is rounded to about 100 m, sent to the OpenStreetMap Overpass service for this search, and not stored.	لا يُطلب موقعك إلا عند الضغط. يُقرَّب إلى نحو 100 م، ويُرسل إلى خدمة Overpass التابعة لـ OpenStreetMap لأجل هذا البحث، ولا يُخزَّن.
+Your location took too long to find. Try again outdoors, or use your saved city instead.	استغرق تحديد موقعك وقتًا طويلًا. حاول مجددًا في مكان مفتوح، أو استخدم مدينتك المحفوظة بدلًا من ذلك.
+Your net total is at or above nisab. Once a lunar year has passed, zakat at {0} would be {1}.	صافي مجموعك بلغ النصاب أو زاد عليه. بعد مرور سنة قمرية، تكون الزكاة بنسبة {0} مقدار {1}.
+Your net total is below nisab, so the calculator shows nothing to pay.	صافي مجموعك أقل من النصاب، لذا لا تُظهر الحاسبة مبلغًا مستحقًا.
+Your own adhkar lists with a counter	قوائم أذكارك الخاصة مع عدّاد
+Zakat	الزكاة
+Zakat calculator	حاسبة الزكاة
+Zakat to pay	الزكاة المستحقة
+check-in reminders	تذكيرات مراجعة الليل
+no ayahs	لا توجد آيات
+no recording for this ayah	لا يوجد تسجيل لهذه الآية
+of {0}	من {0}
+paused	موقوف
+unexpected response	استجابة غير متوقعة
+your city	مدينتك
+{0} ayat	{0} آية
+{0} days paused in the last 30, left out of counts	{0} أيام موقوفة في آخر 30 يومًا، لا تُحتسب في الأرقام
+{0} days paused, left out of these counts	{0} أيام موقوفة، لا تُحتسب في هذه الأرقام
+{0} for all prayers	{0} لكل الصلوات
+{0} gifts	{0} صدقات
+{0} in {1} min · {2}	{0} بعد {1} د · {2}
+{0} km	{0} كم
+{0} lines	{0} عناصر
+{0} m	{0} م
+{0} minutes before	قبل {0} دقيقة
+{0} of {1}	{0} من {1}
+{0} of {1} habits done today	{0} من {1} عادات أُنجزت اليوم
+{0} within {1} km of your location	مساجد في نطاق {1} كم من موقعك: {0}
+{0} within {1} km of {2}	مساجد في نطاق {1} كم من {2}: {0}
+{0} · ayah {1}	{0} · الآية {1}
+{0}: {1} of {2} days	{0}: {1} من {2} أيام
+© OpenStreetMap contributors	© المساهمون في OpenStreetMap

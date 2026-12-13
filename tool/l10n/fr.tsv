@@ -364,7 +364,6 @@ prayers logged this month	prières notées ce mois-ci
 {0} one minute later	{0} une minute plus tard
 {0} unmarked	{0} retirée
 {0} · calculated (Umm al-Qura{1}); local moon sighting can differ by a day	{0} · calculée (Umm al-Qura{1}) ; l'observation locale du croissant peut différer d'un jour
-{0}: {1} of 30 days	{0} : {1} sur 30 jours
 {0}° from true North	{0}° du nord géographique
 rough	difficile
 low	bas
@@ -372,7 +371,6 @@ okay	correct
 good	bien
 bright	radieux
 preview	aperçu
-A tracker only. Read in your own mushaf or Quran app.	Un suivi seulement. Lisez dans votre mushaf ou votre application de Coran.
 Ayah of the day	Verset du jour
 Change date	Changer la date
 Count dhikr, one total a day	Compter le dhikr, un total par jour
@@ -522,3 +520,245 @@ Like my phone	Comme mon téléphone
 Pin what you use most and drag to set the order. You can change it anytime in Settings.	Épinglez ce que vous utilisez le plus et faites glisser pour choisir l'ordre. Vous pouvez le changer à tout moment dans les Réglages.
 Tap one and Nurday changes at once. You can change it anytime in Settings.	Touchez-en un et Nurday change aussitôt. Vous pouvez le changer à tout moment dans les Réglages.
 Your tab bar	Votre barre d'onglets
+1 day paused in the last 30, left out of counts	1 jour en pause sur les 30 derniers, non compté
+1 day paused, left out of these counts	1 jour en pause, non compté ici
+1 gift	1 don
+13th, 14th and 15th: {0}, {1}, {2}	13, 14 et 15 : {0}, {1}, {2}
+2 of 5 today	2 sur 5 aujourd'hui
+A lunar year has passed	Une année lunaire s'est écoulée
+A minute to close the day.	Une minute pour clore la journée.
+A surah needs a connection the first time it opens; after that it reads offline.	Une sourate nécessite une connexion à sa première ouverture ; ensuite, elle se lit hors ligne.
+A tracker only: log pages from any mushaf, or from Read the Quran.	Un suivi seulement : notez les pages lues dans n'importe quel mushaf, ou dans Lire le Coran.
+About 30 minutes after Isha	Environ 30 minutes après Isha
+Adhan for all	Adhan pour toutes
+Adhan sound	Son de l'adhan
+Adhan sound uses your phone's alarm sound at alarm volume and repeats until you tap Stop, for up to 4 minutes.	Le son de l'adhan utilise le son d'alarme du téléphone, au volume de l'alarme, et se répète jusqu'à ce que vous touchiez Arrêter, pendant 4 minutes au maximum.
+Adhkar and check-in	Adhkar et bilan du soir
+After Asr	Après Asr
+After Fajr	Après Fajr
+Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)	Al-Mukhtasar (Tafsir Center for Quranic Studies) et Tafsir Al-Muyassar (Complexe du Roi Fahd), repris mot pour mot du jeu de données spa5k/tafsir_api (Quran.com / QUL)
+Amethyst	Améthyste
+Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible and Playfair Display (SIL Open Font License)	Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef, Cairo, Tajawal, Reem Kufi, Caprasimo, Fraunces, Nunito, Lora, Atkinson Hyperlegible et Playfair Display (SIL Open Font License)
+Amount	Montant
+Amounts in your own currency, as plain numbers.	Montants dans votre propre devise, en chiffres simples.
+Answered	Exaucée
+Arabic text with translation, offline once opened	Texte arabe avec traduction, hors ligne une fois ouvert
+Arabic texts from the OpenITI corpus: Diwan al-Shafi'i, Diwan al-Mutanabbi, Ibn al-Jawzi's Sayd al-Khatir and Laftat al-Kabid, Ibn Hazm's al-Akhlaq wa al-Siyar and al-Mawardi's Adab al-Dunya wa al-Din	Textes arabes du corpus OpenITI : Diwan al-Shafi'i, Diwan al-Mutanabbi, Sayd al-Khatir et Laftat al-Kabid d'Ibn al-Jawzi, al-Akhlaq wa al-Siyar d'Ibn Hazm et Adab al-Dunya wa al-Din d'al-Mawardi
+Asr in 10 min	Asr dans 10 min
+At {0}	À {0}
+Back to Today	Retour à Aujourd'hui
+Back to the list of surahs	Retour à la liste des sourates
+Before prayer times	Avant les heures de prière
+Berry	Baies
+Business goods for sale	Marchandises destinées à la vente
+By group	Par groupe
+By recipient	Par bénéficiaire
+Cash and bank savings	Espèces et épargne bancaire
+Choose phrases	Choisir les formules
+Close the day after Isha	Clore la journée après Isha
+Continue reading	Continuer la lecture
+Could not open battery settings. Find Nurday in Android settings, then Battery.	Impossible d'ouvrir les réglages de batterie. Cherchez Nurday dans les paramètres Android, puis Batterie.
+Count {0}, {1} of {2}	Compter {0}, {1} sur {2}
+Counted: cash and savings, gold and silver at the prices you enter, business goods for sale, and money owed to you that you expect to get. Debts and bills due now are taken away.	Sont pris en compte : espèces et épargne, or et argent aux prix que vous saisissez, marchandises destinées à la vente, et sommes qu'on vous doit et que vous comptez récupérer. Les dettes et factures à payer maintenant sont déduites.
+Currency	Devise
+Day of Arafah	Jour d'Arafat
+Debts and bills due now	Dettes et factures à payer maintenant
+Delete {0}?	Supprimer {0} ?
+Dhul Hijjah · day {0} of 10	Dhou al-Hijja · jour {0} sur 10
+Dhul Hijjah, Jumu'ah and Ayyam al-Bid	Dhou al-Hijja, Jumu'a et Ayyam al-Bid
+Different for each prayer	Différent pour chaque prière
+Done for today	Terminé pour aujourd'hui
+Done today	Fait aujourd'hui
+Duas are locked. Unlock them on the Duas screen.	Les invocations sont verrouillées. Déverrouillez-les dans l'écran Invocations.
+Duas you write on the Duas screen can be added here.	Les invocations que vous écrivez dans l'écran Invocations peuvent être ajoutées ici.
+Each currency is counted on its own, never converted.	Chaque devise est comptée séparément, jamais convertie.
+Each surah is fetched once from AlQuran Cloud and then kept on this phone, so it opens without a connection.	Chaque sourate est récupérée une seule fois depuis AlQuran Cloud puis conservée sur ce téléphone, pour s'ouvrir sans connexion.
+Edit gift	Modifier le don
+Edit recipient	Modifier le bénéficiaire
+Eid al-Adha	Aïd al-Adha
+Ember	Braise
+Enter a number, like 1250.50	Saisissez un nombre, comme 1250.50
+Enter an amount, like 50	Saisissez un montant, comme 50
+Enter current prices yourself. The app does not look them up.	Saisissez vous-même les prix actuels. L'application ne les recherche pas.
+Enter the price of gold per gram so your gold is counted.	Saisissez le prix de l'or au gramme pour que votre or soit pris en compte.
+Enter the price of gold per gram to see the nisab.	Saisissez le prix de l'or au gramme pour voir le nisab.
+Enter the price of silver per gram so your silver is counted.	Saisissez le prix de l'argent au gramme pour que votre argent soit pris en compte.
+Enter the price of silver per gram to see the nisab.	Saisissez le prix de l'argent au gramme pour voir le nisab.
+Enter the price per gram for your nisab choice to see the result.	Saisissez le prix au gramme du métal choisi pour le nisab pour voir le résultat.
+Enter who it went to	Indiquez à qui il a été donné
+Enter your amounts above to see the result.	Saisissez vos montants ci-dessus pour voir le résultat.
+Evening	Soir
+Evening list	Liste du soir
+Fast logged · Undo	Jeûne noté · Annuler
+Find mosques listed on OpenStreetMap near you.	Trouvez les mosquées répertoriées sur OpenStreetMap près de chez vous.
+Find mosques near me	Trouver des mosquées près de moi
+Finish	Terminer
+From OpenStreetMap, when you search	Depuis OpenStreetMap, lors de vos recherches
+From ayah {0}	À partir du verset {0}
+Given	Donné
+Gold (grams)	Or (grammes)
+Gold ({0} g)	Or ({0} g)
+Group (optional)	Groupe (facultatif)
+Harbor	Port
+Hide for this season	Masquer pour cette période
+Hide today	Masquer aujourd'hui
+How this is worked out	Comment c'est calculé
+If alerts are late or missing	Si les alertes arrivent en retard ou pas du tout
+Iftar in	Iftar dans
+It's removed from this phone with the 1 gift logged to them. This can't be undone.	Ce nom sera supprimé de ce téléphone, avec le don noté à son nom. Action irréversible.
+It's removed from this phone with the {0} gifts logged to them. This can't be undone.	Ce nom sera supprimé de ce téléphone, avec les {0} dons notés à son nom. Action irréversible.
+It's removed from this phone.	Ce nom sera supprimé de ce téléphone.
+Keep track of what you give	Gardez une trace de ce que vous donnez
+Kept on this phone and in backups you make. Nurday does not send, take or ask for money.	Conservé sur ce téléphone et dans les sauvegardes que vous faites. Nurday n'envoie, ne prend et ne demande aucun argent.
+Larger text	Texte plus grand
+Like Family, Mosque or Neighbours	Comme Famille, Mosquée ou Voisins
+Line {0} of {1}	Formule {0} sur {1}
+List finished	Liste terminée
+Location is turned off on this phone. Turn it on, or use your saved city instead.	La localisation est désactivée sur ce téléphone. Activez-la, ou utilisez plutôt votre ville enregistrée.
+Location is unavailable. You can use your saved city instead.	Position indisponible. Vous pouvez utiliser plutôt votre ville enregistrée.
+Location permission was not granted. You can use your saved city instead.	Autorisation de localisation refusée. Vous pouvez utiliser plutôt votre ville enregistrée.
+Log a fast	Noter un jeûne
+Log a gift	Noter un don
+Log each gift with who it went to and when. You see totals by week, month or year. Only you can see it.	Notez chaque don, à qui et quand. Vous voyez les totaux par semaine, mois ou année. Vous seul y avez accès.
+Looking for mosques…	Recherche de mosquées…
+Make your own lists from the Tasbih phrases and your duas, then count through them.	Créez vos propres listes à partir des formules du Tasbih et de vos invocations, puis comptez-les une à une.
+Map data is available under the Open Database License (ODbL).	Les données cartographiques sont disponibles sous Open Database License (ODbL).
+Mark Asr as prayed	Marquer Asr comme accomplie
+Metal prices change every day, so enter current prices yourself.	Le prix des métaux change chaque jour : saisissez vous-même les prix actuels.
+Mocha	Moka
+Money owed to you that you expect to get	Sommes qu'on vous doit et que vous comptez récupérer
+Month	Mois
+Morning	Matin
+Morning and evening	Matin et soir
+Morning list	Liste du matin
+Morocco	Maroc
+Morocco (Habous)	Maroc (Habous)
+Mosque	Mosquée
+Mosques	Mosquées
+Mosques could not be loaded just now. Try again later.	Les mosquées n'ont pas pu être chargées. Réessayez plus tard.
+Mosques nearby	Mosquées à proximité
+My dua	Mon invocation
+Name	Nom
+Neon	Néon
+Net total	Total net
+Next	Suivant
+Night check-in	Bilan du soir
+Nisab is the value of {0} g of gold or {1} g of silver. Zakat is {2} of the net total when it is at or above nisab and a lunar year has passed.	Le nisab correspond à la valeur de {0} g d'or ou de {1} g d'argent. La zakat est de {2} du total net lorsqu'il atteint ou dépasse le nisab et qu'une année lunaire s'est écoulée.
+Nisab: {0}	Nisab : {0}
+No app on this phone could open the map.	Aucune application de ce téléphone n'a pu ouvrir la carte.
+No group	Sans groupe
+No habits yet	Pas encore d'habitude
+No mosques found	Aucune mosquée trouvée
+Nothing chosen yet	Rien de choisi pour l'instant
+Nothing logged in this period.	Rien de noté sur cette période.
+Notification sound	Son de notification
+Nurday already runs without battery limits.	Nurday fonctionne déjà sans restriction de batterie.
+One thing I am grateful for	Une chose pour laquelle je suis reconnaissant
+Open battery settings	Ouvrir les réglages de batterie
+Open check-in	Ouvrir le bilan
+Open in Read the Quran	Ouvrir dans Lire le Coran
+Open {0} in maps, {1} away	Ouvrir {0} dans Cartes, à {1}
+OpenStreetMap lists no mosques within {0} km. Volunteers add places, so some may be missing.	OpenStreetMap ne répertorie aucune mosquée dans un rayon de {0} km. Ce sont des bénévoles qui ajoutent les lieux, certains peuvent donc manquer.
+Pause today: travel, illness, or a break from prayer	Mettre aujourd'hui en pause : voyage, maladie ou pause dans la prière
+Paused day · left out of counts	Jour en pause · non compté
+Paused today	En pause aujourd'hui
+People and groups	Personnes et groupes
+Pine	Pin
+Play from this ayah	Écouter à partir de ce verset
+Prayer times (adhan)	Heures de prière (adhan)
+Prayer times (silent)	Heures de prière (silencieux)
+Prayers today	Prières aujourd'hui
+Prayers, habits, mood and one line of gratitude.	Prières, habitudes, humeur et une ligne de gratitude.
+Price of gold per gram	Prix de l'or au gramme
+Price of silver per gram	Prix de l'argent au gramme
+Prices today	Prix du jour
+Quran text	Texte du Coran
+Quran text: Tanzil Project (tanzil.net), Uthmani script, via AlQuran Cloud.	Texte du Coran : Tanzil Project (tanzil.net), écriture uthmani, via AlQuran Cloud.
+Read the Quran	Lire le Coran
+Recent gifts	Dons récents
+Remind me after Isha	Me le rappeler après Isha
+Reminder	Rappel
+Reminder before each prayer	Rappel avant chaque prière
+Sadaqah	Sadaqa
+Sahih al-Bukhari and Sahih Muslim, Arabic and English from the fawazahmed0/hadith-api dataset (public domain); English by Muhammad Muhsin Khan and Abdul Hamid Siddiqui; Bukhari references to sunnah.com	Sahih al-Bukhari et Sahih Muslim, arabe et anglais issus du jeu de données fawazahmed0/hadith-api (domaine public) ; anglais de Muhammad Muhsin Khan et Abdul Hamid Siddiqui ; références de Bukhari vers sunnah.com
+Seasonal cards on Today	Cartes de saison dans Aujourd'hui
+Set a city to search without location	Choisissez une ville pour chercher sans localisation
+Set time	Choisir l'heure
+Set your city in Settings to get prayer-time reminders.	Indiquez votre ville dans Réglages pour recevoir les rappels aux heures de prière.
+Set your city in Settings to see the Dhuhr time.	Indiquez votre ville dans Réglages pour voir l'heure de Dhuhr.
+Show translation	Afficher la traduction
+Silent	Silencieux
+Silver (grams)	Argent (grammes)
+Silver ({0} g)	Argent ({0} g)
+Smaller text	Texte plus petit
+Some phones stop alerts from apps they put to sleep to save battery. Let Nurday run without battery limits: in Battery, choose Unrestricted or Don't optimise.	Certains téléphones bloquent les alertes des applications mises en veille pour économiser la batterie. Laissez Nurday fonctionner sans restriction : dans Batterie, choisissez Sans restriction ou Ne pas optimiser.
+Someone new	Quelqu'un de nouveau
+Sound for each prayer	Son pour chaque prière
+Sounds like an alarm at each prayer time.	Sonne comme une alarme à chaque heure de prière.
+Suhoor ends in	Fin du suhour dans
+Surah {0}	Sourate {0}
+Taken away from the total.	Déduit du total.
+Tasbih phrases	Formules du Tasbih
+Test the adhan	Tester l'adhan
+The adhan alert is sounding. Tap Stop on the notification to end it.	L'alerte de l'adhan retentit. Touchez Arrêter sur la notification pour l'arrêter.
+The list of surahs needs a connection once; then it stays on this phone.	La liste des sourates nécessite une connexion une fois ; ensuite, elle reste sur ce téléphone.
+The map service is busy right now. Try again in a minute.	Le service de carte est occupé pour le moment. Réessayez dans une minute.
+This is guidance, not a ruling. Ask a scholar you trust about your situation.	Ceci est une aide, pas un avis religieux. Interrogez un savant de confiance sur votre situation.
+This is the adhan alert. Tap Stop to end it.	Ceci est l'alerte de l'adhan. Touchez Arrêter pour l'arrêter.
+This surah could not load.	Cette sourate n'a pas pu se charger.
+Times are calculated, so they may differ by a few minutes from the Ministry's timetable. Use the adjustments below to match your local mosque.	Les horaires sont calculés et peuvent donc différer de quelques minutes du calendrier du ministère. Utilisez les ajustements ci-dessous pour les aligner sur votre mosquée.
+Times to say {0}	Nombre de fois pour {0}
+To whom	À qui
+Today I am grateful for	Aujourd'hui, je suis reconnaissant pour
+Today is Jumu'ah	Aujourd'hui, c'est Jumu'a
+Today is paused, so nothing here counts against you. You can still check things off.	Aujourd'hui est en pause : rien ici ne compte contre vous. Vous pouvez quand même cocher.
+Today's habits	Habitudes du jour
+Tools	Outils
+Total that counts	Total pris en compte
+Translation: {0}, via AlQuran Cloud.	Traduction : {0}, via AlQuran Cloud.
+Try again	Réessayer
+Twilight	Crépuscule
+Use my saved city instead	Utiliser plutôt ma ville enregistrée
+Volunteers keep these listings, so some may be missing or out of date. Tap a mosque to open it in your maps app.	Ces listes sont tenues par des bénévoles : certaines mosquées peuvent manquer ou ne plus être à jour. Touchez une mosquée pour l'ouvrir dans votre application de cartes.
+Week	Semaine
+Week of {0}	Semaine du {0}
+What you give, to whom and when	Ce que vous donnez, à qui et quand
+What you have	Ce que vous possédez
+What you owe	Ce que vous devez
+Who received it · {0}	Bénéficiaires · {0}
+Work out nisab from:	Calculer le nisab à partir de :
+Work out zakat on what you hold	Calculez la zakat sur ce que vous possédez
+Year	Année
+You seem to be offline. Connect to the internet and try again.	Vous semblez hors ligne. Connectez-vous à Internet et réessayez.
+Your amounts are saved on this phone, and in backups you make, until you clear them.	Vos montants sont enregistrés sur ce téléphone, et dans les sauvegardes que vous faites, jusqu'à ce que vous les effaciez.
+Your journal is locked. Unlock it to write here.	Votre journal est verrouillé. Déverrouillez-le pour écrire ici.
+Your list is ready when you are.	Votre liste vous attend, quand vous voulez.
+Your location is asked for only when you tap. It is rounded to about 100 m, sent to the OpenStreetMap Overpass service for this search, and not stored.	Votre position n'est demandée que lorsque vous touchez. Elle est arrondie à environ 100 m, envoyée au service Overpass d'OpenStreetMap pour cette recherche, et n'est pas conservée.
+Your location took too long to find. Try again outdoors, or use your saved city instead.	Votre position a mis trop de temps à être trouvée. Réessayez à l'extérieur, ou utilisez plutôt votre ville enregistrée.
+Your net total is at or above nisab. Once a lunar year has passed, zakat at {0} would be {1}.	Votre total net atteint ou dépasse le nisab. Une fois une année lunaire écoulée, la zakat à {0} serait de {1}.
+Your net total is below nisab, so the calculator shows nothing to pay.	Votre total net est inférieur au nisab : le calculateur n'indique donc rien à payer.
+Your own adhkar lists with a counter	Vos propres listes d'adhkar avec un compteur
+Zakat calculator	Calculateur de zakat
+Zakat to pay	Zakat à payer
+check-in reminders	rappels du bilan du soir
+no ayahs	aucun verset
+no recording for this ayah	aucun enregistrement pour ce verset
+of {0}	sur {0}
+paused	en pause
+unexpected response	réponse inattendue
+your city	votre ville
+{0} ayat	{0} versets
+{0} days paused in the last 30, left out of counts	{0} jours en pause sur les 30 derniers, non comptés
+{0} days paused, left out of these counts	{0} jours en pause, non comptés ici
+{0} for all prayers	{0} pour toutes les prières
+{0} gifts	{0} dons
+{0} in {1} min · {2}	{0} dans {1} min · {2}
+{0} lines	{0} formules
+{0} minutes before	{0} minutes avant
+{0} of {1}	{0} sur {1}
+{0} of {1} habits done today	{0} habitudes sur {1} faites aujourd'hui
+{0} within {1} km of your location	{0} à moins de {1} km de votre position
+{0} within {1} km of {2}	{0} à moins de {1} km de {2}
+{0} · ayah {1}	{0} · verset {1}
+{0}: {1} of {2} days	{0} : {1} jours sur {2}
+© OpenStreetMap contributors	© les contributeurs d'OpenStreetMap
