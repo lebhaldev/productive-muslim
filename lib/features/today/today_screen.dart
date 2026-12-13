@@ -20,6 +20,8 @@ import '../../widgets/weather_icon.dart';
 import '../prayer/prayer_screen.dart';
 import 'content_cards.dart';
 import 'ramadan_card.dart';
+import 'seasonal_cards.dart';
+import '../checkin/checkin_screen.dart' show CheckinCard;
 import 'mood_week.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -44,6 +46,8 @@ class TodayScreen extends ConsumerWidget {
           if (settings.showFaith &&
               hijriDate(now, offset: settings.hijriOffset).month == 9)
             const RamadanCard(),
+          if (settings.showFaith) const SeasonalCards(),
+          const CheckinCard(),
           if (settings.showFaith) const PrayerCard(),
           if (settings.showFaith) const ContentCards(),
           _HabitsSection(today: today),
@@ -310,7 +314,7 @@ class _HabitsSection extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    Flexible(child: Tag(l.excusedToday)),
+                    Flexible(child: Tag(tr('Paused today'))),
                     const Spacer(),
                     TextButton(
                       key: const Key('excused-today'),
@@ -338,7 +342,9 @@ class _HabitsSection extends ConsumerWidget {
                 ),
                 onPressed: () =>
                     db.setExcused(today, true, ref.read(clockProvider).now()),
-                child: Text(l.excusedToday),
+                child: Text(
+                  tr('Pause today: travel, illness, or a break from prayer'),
+                ),
               ),
             ),
         ],

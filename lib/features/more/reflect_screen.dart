@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../core/day_key.dart';
+import '../../core/copy.dart' show weeklyDays;
 import '../../core/moods.dart';
+import '../../core/practice.dart';
 import '../../core/streak.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
@@ -28,9 +30,13 @@ class ReflectScreen extends ConsumerWidget {
     final last30 = [for (var n = 29; n >= 0; n--) shiftDay(today, -n)];
     final month = today.substring(0, 7);
     final prayers = ref.watch(prayerLogsProvider).value ?? const {};
-    final prayersThisMonth = prayers.entries
-        .where((e) => e.key.startsWith(month))
-        .fold(0, (n, e) => n + e.value.length);
+    final paused = ref.watch(excusedDaysProvider).value ?? const <String>{};
+    // Paused days leave the counts (FR-18), so they never count against.
+    final monthDays = [
+      for (var d = today; d.startsWith(month); d = shiftDay(d, -1)) d,
+    ];
+    final prayersThisMonth = prayerCounts(prayers, monthDays, paused);
+    final paused30 = last30.where(paused.contains).length;
     final nothingYet =
         moods.isEmpty &&
         journals.isEmpty &&
@@ -81,18 +87,32 @@ class ReflectScreen extends ConsumerWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 1.5),
                           child: FractionallySizedBox(
                             heightFactor: moods[d] == null
-                                ? 0.06
+                                ? (paused.contains(d) ? 0.2 : 0.06)
                                 : (moods[d]! + 1) * 0.2,
                             alignment: Alignment.bottomCenter,
                             child: Tooltip(
-                              message: moods[d] == null
-                                  ? d
-                                  : '$d ${moodLabel(moods[d]!)}',
+                              message: [
+                                d,
+                                if (moods[d] != null) moodLabel(moods[d]!),
+                                if (paused.contains(d)) tr('paused'),
+                              ].join(' '),
                               child: Container(
+                                key: paused.contains(d)
+                                    ? Key('reflect-paused-$d')
+                                    : null,
                                 decoration: BoxDecoration(
-                                  color: moods[d] == null
-                                      ? AppColors.neutral300
-                                      : AppColors.moods[moods[d]!],
+                                  color: moods[d] != null
+                                      ? AppColors.moods[moods[d]!]
+                                      : paused.contains(d)
+                                      ? Colors.transparent
+                                      : AppColors.neutral300,
+                                  // A paused day is a quiet outline.
+                                  border: paused.contains(d)
+                                      ? Border.all(
+                                          color: AppColors.neutral500,
+                                          width: 1.2,
+                                        )
+                                      : null,
                                   borderRadius: BorderRadius.circular(
                                     AppRadii.pill,
                                   ),
@@ -114,7 +134,21 @@ class ReflectScreen extends ConsumerWidget {
             ),
           ],
         ),
-        _Stat(value: prayersThisMonth, label: tr('prayers logged this month')),
+        if (paused30 > 0)
+          Text(
+            paused30 == 1
+                ? tr('1 day paused in the last 30, left out of counts')
+                : tr('{0} days paused in the last 30, left out of counts', [
+                    paused30,
+                  ]),
+            key: const Key('reflect-paused'),
+            style: meta(size: 13),
+          ),
+        _Stat(
+          value: prayersThisMonth.done,
+          label: tr('prayers logged this month'),
+          sub: tr('of {0}', [prayersThisMonth.of]),
+        ),
         Row(
           children: [
             Expanded(
@@ -139,9 +173,12 @@ class ReflectScreen extends ConsumerWidget {
             for (final h in habits)
               Builder(
                 builder: (context) {
-                  final n = last30
-                      .where((d) => done[h.id]?.contains(d) ?? false)
-                      .length;
+                  final c = dayCounts(
+                    last30,
+                    (d) => done[h.id]?.contains(d) ?? false,
+                    paused,
+                  );
+                  final n = c.done;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -153,20 +190,24 @@ class ReflectScreen extends ConsumerWidget {
                               style: const TextStyle(fontSize: 14),
                             ),
                           ),
-                          Text('$n', style: const TextStyle(fontSize: 14)),
+                          Text(
+                            weeklyDays(n, c.of),
+                            style: const TextStyle(fontSize: 14),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 4),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(AppRadii.pill),
                         child: LinearProgressIndicator(
-                          value: n / 30,
+                          value: c.of == 0 ? 0 : n / c.of,
                           minHeight: 8,
                           backgroundColor: AppColors.neutral200,
                           color: AppColors.sage600,
-                          semanticsLabel: tr('{0}: {1} of 30 days', [
+                          semanticsLabel: tr('{0}: {1} of {2} days', [
                             h.name,
                             n,
+                            c.of,
                           ]),
                         ),
                       ),
@@ -182,15 +223,26 @@ class ReflectScreen extends ConsumerWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+  const _Stat({required this.value, required this.label, this.sub});
   final int value;
   final String label;
+  final String? sub;
 
   @override
   Widget build(BuildContext context) => NCard(
     gap: 2,
     children: [
-      Text('$value', style: statStyle(36)),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Text('$value', style: statStyle(36)),
+          if (sub != null) ...[
+            const SizedBox(width: 6),
+            Text(sub!, style: meta(size: 13)),
+          ],
+        ],
+      ),
       Text(label, style: const TextStyle(fontSize: 13)),
     ],
   );

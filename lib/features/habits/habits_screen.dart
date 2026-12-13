@@ -59,7 +59,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             if (segments.isNotEmpty) ...[
               Text(
                 isExcused
-                    ? AppLocalizations.of(context).excusedToday
+                    ? tr('Paused today')
                     : AppLocalizations.of(context)
                           .nOfMToday(doneToday, segments.length),
                 key: const Key('habits-today-count'),

@@ -60,6 +60,18 @@ class MoreScreen extends ConsumerWidget {
       Icons.touch_app_outlined,
     ),
     (
+      'adhkar',
+      'Morning and evening',
+      'Your own adhkar lists with a counter',
+      Icons.wb_twilight_outlined,
+    ),
+    (
+      'checkin',
+      'Night check-in',
+      'Close the day after Isha',
+      Icons.bedtime_outlined,
+    ),
+    (
       'fasting',
       'Fasting',
       'Fasts and make-up counts',

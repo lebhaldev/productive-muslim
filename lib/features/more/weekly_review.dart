@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../../core/copy.dart';
 import '../../core/day_key.dart';
 import '../../core/moods.dart';
+import '../../core/practice.dart';
 import '../../widgets/common.dart';
 import '../../l10n/strings.dart';
 
@@ -16,12 +17,14 @@ typedef WeekCounts = ({
   int habitDays,
   int habitOf,
   int prayers,
+  int prayerOf,
+  int paused,
   int? mostlyMood,
   int journalDays,
 });
 
 /// The 7 days ending [today]. Habit days have at least one habit done;
-/// excused days leave the habit count (FR-18). The most frequent mood wins,
+/// paused (excused) days leave the habit and prayer counts (FR-18). The most frequent mood wins,
 /// ties going to the later day.
 WeekCounts weekCounts({
   required String today,
@@ -42,10 +45,13 @@ WeekCounts weekCounts({
     tally[m] = (tally[m] ?? 0) + 1;
     if (mostly == null || tally[m]! >= tally[mostly]!) mostly = m;
   }
+  final p = prayerCounts(prayers, days, excused);
   return (
     habitDays: counted.where(doneDays.contains).length,
     habitOf: counted.length,
-    prayers: days.fold(0, (n, d) => n + (prayers[d]?.length ?? 0)),
+    prayers: p.done,
+    prayerOf: p.of,
+    paused: days.length - counted.length,
     mostlyMood: mostly,
     journalDays: days.where(journalDays.contains).length,
   );
@@ -101,7 +107,18 @@ class WeeklyReviewCard extends ConsumerWidget {
         Kicker('${tr(weeklyTitle)} · ${weekRangeLabel(friday)}'),
         row(tr(weeklyHabitsLabel), weeklyDays(c.habitDays, c.habitOf)),
         if (settingsOf(ref).showFaith)
-          row(tr(weeklyPrayersLabel), '${c.prayers}'),
+          row(
+            tr(weeklyPrayersLabel),
+            tr('{0} of {1}', [c.prayers, c.prayerOf]),
+          ),
+        if (c.paused > 0)
+          Text(
+            c.paused == 1
+                ? tr('1 day paused, left out of these counts')
+                : tr('{0} days paused, left out of these counts', [c.paused]),
+            key: const Key('weekly-paused'),
+            style: meta(size: 13),
+          ),
         row(
           tr(weeklyMoodLabel),
           weeklyMood(c.mostlyMood == null ? null : moodLabel(c.mostlyMood!)),

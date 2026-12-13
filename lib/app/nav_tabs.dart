@@ -123,6 +123,14 @@ const navDests = <NavDest>[
     '/prayer/qibla',
   ),
   NavDest(
+    'adhkar',
+    'Adhkar',
+    Icons.wb_twilight_outlined,
+    'Adhkar',
+    'Morning and evening',
+    '/more/adhkar',
+  ),
+  NavDest(
     'fasting',
     'Fasting',
     Icons.nightlight_outlined,

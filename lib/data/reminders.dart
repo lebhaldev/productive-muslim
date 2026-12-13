@@ -38,6 +38,7 @@ enum ReminderKind {
   prayerSound,
   prayerAdhan,
   prayerBefore,
+  practice,
 }
 
 /// One repeating daily notification.
@@ -85,6 +86,25 @@ const prayerReminderBase = 2000;
 /// Early reminders ("Asr in 10 min") use ids 3000 + the same index.
 const prayerBeforeBase = 3000;
 
+/// Morning and evening adhkar and the night check-in at a set time repeat
+/// daily with these ids.
+const adhkarMorningReminderId = 2901;
+const adhkarEveningReminderId = 2902;
+const checkinReminderId = 2903;
+
+/// The same reminders tied to a prayer time are one-offs from this id.
+const practiceReminderBase = 4000;
+
+/// An adhkar or check-in reminder: [time] (HH:mm) repeats daily under [id];
+/// [at] is a one-off after a prayer.
+typedef PracticeReminder = ({
+  int id,
+  String? time,
+  DateTime? at,
+  String title,
+  String body,
+});
+
 /// The full set of reminders implied by settings and habits. Archived habits
 /// and habits without a time get none. With [beforeMinutes] above 0 each
 /// prayer also gets a quiet reminder that many minutes ahead.
@@ -94,6 +114,7 @@ List<Reminder> planReminders({
   List<({String name, DateTime at, String place, PrayerAlert alert})> prayers =
       const [],
   int beforeMinutes = 0,
+  List<PracticeReminder> practice = const [],
 }) => [
   if (dailyTime != null)
     Reminder(
@@ -130,7 +151,28 @@ List<Reminder> planReminders({
       kind: p.alert.kind,
     ),
   ],
+  for (final (i, p) in practice.where((p) => p.at != null).indexed)
+    Reminder(
+      id: practiceReminderBase + i,
+      time: _hhmm(p.at!),
+      title: p.title,
+      body: p.body,
+      at: p.at,
+      kind: ReminderKind.practice,
+    ),
+  for (final p in practice)
+    if (p.at == null && p.time != null)
+      Reminder(
+        id: p.id,
+        time: p.time!,
+        title: p.title,
+        body: p.body,
+        kind: ReminderKind.practice,
+      ),
 ];
+
+/// Adhkar and check-in reminders have their own quiet channel.
+bool isPracticeReminder(Reminder r) => r.kind == ReminderKind.practice;
 
 /// The phone's own alarm sound, used for "Adhan sound". (No adhan recording
 /// is bundled: none with a licence clear enough to redistribute was found.)
@@ -187,6 +229,11 @@ AndroidNotificationDetails androidDetails(ReminderKind kind) => switch (kind) {
     actions: [
       AndroidNotificationAction('stop', tr('Stop'), cancelNotification: true),
     ],
+  ),
+  ReminderKind.practice => AndroidNotificationDetails(
+    'practice',
+    tr('Adhkar and check-in'),
+    importance: Importance.defaultImportance,
   ),
   ReminderKind.prayerBefore => AndroidNotificationDetails(
     'prayer_before',
@@ -369,6 +416,8 @@ class LocalReminderScheduler implements ReminderScheduler {
   }
 
   Future<void> _schedule(Reminder r, bool exact) async {
+    // Adhkar and check-in reminders are gentle, so inexact is enough.
+    final precise = exact && r.kind != ReminderKind.practice;
     if (r.at != null) {
       await _plugin.zonedSchedule(
         id: r.id,
@@ -378,7 +427,7 @@ class LocalReminderScheduler implements ReminderScheduler {
         notificationDetails: NotificationDetails(
           android: androidDetails(r.kind),
         ),
-        androidScheduleMode: exact
+        androidScheduleMode: precise
             ? AndroidScheduleMode.exactAllowWhileIdle
             : AndroidScheduleMode.inexactAllowWhileIdle,
       );

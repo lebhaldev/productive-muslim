@@ -103,6 +103,15 @@ class AppSettings {
   String get reciter =>
       (raw['reciter'] ?? '').isEmpty ? 'ar.alafasy' : raw['reciter']!;
 
+  /// Seasonal cards on Today (Dhul Hijjah, Jumu'ah, Ayyam al-Bid).
+  bool get seasonalCards => raw['seasonalCards'] != 'false';
+
+  /// The night check-in reminder, ~30 minutes after Isha (off by default).
+  bool get checkinReminder => raw['checkinReminder'] == 'true';
+
+  /// Day key on which the night check-in was finished.
+  String? get checkinDoneOn => raw['checkinDone'];
+
   /// Content language: Arabic with the English translation, or Arabic only.
   bool get arabicOnly => raw['contentLanguage'] == 'ar';
 }
