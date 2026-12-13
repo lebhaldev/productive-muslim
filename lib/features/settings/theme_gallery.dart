@@ -15,14 +15,26 @@ class ThemeCard extends StatelessWidget {
     required this.theme,
     required this.selected,
     required this.onTap,
+    this.brightness,
+    this.label,
+    this.tapKey,
   });
   final ColorTheme theme;
   final bool selected;
   final VoidCallback onTap;
 
+  /// Draw the theme light or dark whatever the app shows now (the first-run
+  /// light or dark step). Null follows the app.
+  final Brightness? brightness;
+
+  /// Shown under the card in place of the theme's name.
+  final String? label;
+  final Key? tapKey;
+
   @override
   Widget build(BuildContext context) {
-    final p = theme.paletteFor(Theme.of(context).brightness);
+    final p = theme.paletteFor(brightness ?? Theme.of(context).brightness);
+    final name = label ?? tr(theme.label);
     final d = motion(context, Motion.medium);
     Widget habit(bool done) => Container(
       height: 15,
@@ -59,10 +71,10 @@ class ThemeCard extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: tr('{0} colours', [tr(theme.label)]),
+      label: label ?? tr('{0} colours', [tr(theme.label)]),
       excludeSemantics: true,
       child: GestureDetector(
-        key: Key('color-theme-${theme.name}'),
+        key: tapKey ?? Key('color-theme-${theme.name}'),
         onTap: onTap,
         child: AnimatedScale(
           duration: d,
@@ -194,7 +206,7 @@ class ThemeCard extends StatelessWidget {
                 MediaQuery.withClampedTextScaling(
                   maxScaleFactor: 1.3,
                   child: Text(
-                    tr(theme.label),
+                    name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

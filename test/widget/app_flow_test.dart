@@ -1096,7 +1096,22 @@ void main() {
   testWidgets('a fresh install opens the first-run steps once', (tester) async {
     final db = await pumpApp(tester, firstRun: true);
     expect(find.text('Choose your language'), findsOneWidget);
-    expect(find.text('Step 1 of 5'), findsOneWidget);
+    expect(find.text('Step 1 of 7'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('welcome-next')));
+    await settle(tester);
+    // Light or dark, applied at once.
+    expect(find.text('Light or dark?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('look-dark')));
+    await settle(tester);
+    expect(
+      Theme.of(tester.element(find.byKey(const Key('welcome-next'))))
+          .brightness,
+      Brightness.dark,
+    );
+    expect(
+      (await tester.runAsync(() => db.watchSettings().first))!['themeMode'],
+      'dark',
+    );
     await tester.tap(find.byKey(const Key('welcome-next')));
     await settle(tester);
     expect(find.text('Where are you?'), findsOneWidget);
@@ -1118,6 +1133,21 @@ void main() {
     expect(find.text('Add 2 habits'), findsOneWidget);
     await tester.tap(find.byKey(const Key('welcome-next')));
     await settle(tester);
+    // The tab bar, with a preview that follows the picks.
+    expect(find.text('Your tab bar'), findsOneWidget);
+    expect(find.byKey(const Key('tab-bar-preview')), findsOneWidget);
+    await scrollTo(tester, find.byKey(const Key('pin-tasbih')));
+    await tester.tap(find.byKey(const Key('pin-tasbih')));
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('tab-bar-preview')),
+        matching: find.text('Tasbih'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('welcome-next')));
+    await settle(tester);
     expect(find.text('Your data stays on this phone.'), findsOneWidget);
     await tester.tap(find.text('Start my day'));
     await settle(tester);
@@ -1127,6 +1157,8 @@ void main() {
     final settings = await tester.runAsync(() => db.watchSettings().first);
     expect(settings!['onboarded'], 'true');
     expect(settings['themePicked2'], 'true');
+    expect(settings['tabBar'], contains('tasbih'));
+    expect(find.byKey(const Key('tab-Tasbih')), findsOneWidget);
     expect(find.text('Where are you?'), findsNothing);
     await scrollTo(tester, find.text('Walk'));
     expect(find.text('Walk'), findsOneWidget);
@@ -1169,7 +1201,7 @@ void main() {
       await closeApp(tester, db);
 
       final fresh = await pumpApp(tester, firstRun: true);
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < 7; i++) {
         await tester.tap(find.byKey(const Key('welcome-skip')));
         await settle(tester);
       }

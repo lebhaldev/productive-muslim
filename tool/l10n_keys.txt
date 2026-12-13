@@ -210,6 +210,8 @@ Lateef
 Lavender
 Light
 Light cloud
+Light or dark?
+Like my phone
 Like “4 of the last 7 days” on each habit
 Listen
 Listen to the Quran
@@ -320,6 +322,7 @@ Peach
 Per-habit reminders are set on each habit.
 Pick a few habits
 Pick your colours
+Pin what you use most and drag to set the order. You can change it anytime in Settings.
 Pine
 Play
 Plum
@@ -440,6 +443,7 @@ Take a slow walk
 Tap a prayer that has started to log it. Logs stay on this phone.
 Tap for source
 Tap for tafsir
+Tap one and Nurday changes at once. You can change it anytime in Settings.
 Tap to log
 Tap to unmark
 Tasbih
@@ -520,6 +524,7 @@ Your last 30 days
 Your location took too long to find. Try again outdoors, or search for a city instead.
 Your own duas, private to this phone
 Your records
+Your tab bar
 Your week
 adhan library (MIT), calculated on this phone
 d MMM HH:mm

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/nav_tabs.dart';
 import '../../app/providers.dart';
+import '../../app/router.dart' show TabBarRow;
 import '../../app/theme.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
@@ -11,6 +13,7 @@ import '../settings/appearance_section.dart';
 import '../settings/theme_gallery.dart';
 import '../settings/location_section.dart';
 import '../settings/settings_widgets.dart';
+import '../settings/tabs_section.dart';
 import '../../data/prayer/prayer.dart';
 
 /// Starter habits offered on first run, in this order.
@@ -23,10 +26,10 @@ const starterHabits = [
   'Walk',
 ];
 
-enum _Step { language, location, prayer, habits, privacy, colours }
+enum _Step { language, look, location, prayer, habits, tabs, privacy, colours }
 
-/// First run: language, location, prayer reminders, starter habits, privacy
-/// promise.
+/// First run: language, light or dark, location, prayer reminders, starter
+/// habits, the tab bar, privacy promise.
 /// Every step can be skipped; finishing or skipping the last one never shows
 /// them again. Colours live in Settings (the colour step is only shown to
 /// phones set up before it existed).
@@ -49,9 +52,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       ? const [_Step.colours]
       : const [
           _Step.language,
+          _Step.look,
           _Step.location,
           _Step.prayer,
           _Step.habits,
+          _Step.tabs,
           _Step.privacy,
         ];
   _Step get _step => _steps[_index];
@@ -96,6 +101,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       _Step.language => (
         'Choose your language',
         'Nurday will speak this language. You can change it anytime in Settings.',
+      ),
+      _Step.look => (
+        'Light or dark?',
+        'Tap one and Nurday changes at once. You can change it anytime in Settings.',
+      ),
+      _Step.tabs => (
+        'Your tab bar',
+        'Pin what you use most and drag to set the order. You can change it anytime in Settings.',
       ),
       _Step.location => (
         'Where are you?',
@@ -199,6 +212,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     const ThemePicker(),
                   ],
                   if (_step == _Step.language) const LanguageChoices(),
+                  if (_step == _Step.look) const LookChoices(),
+                  if (_step == _Step.tabs) const TabsSection(),
                   if (_step == _Step.location) const LocationSection(),
                   if (_step == _Step.prayer) const _PrayerStep(),
                   if (_step == _Step.habits)
@@ -234,6 +249,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 ],
               ),
             ),
+            // Stays in view while the list above scrolls, like the real bar.
+            if (_step == _Step.tabs)
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: TabBarPreview(),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               child: SizedBox(
@@ -411,6 +432,77 @@ class _LanguageRow extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// First-run choice between the phone's own setting, light and dark, drawn
+/// as small phones in the current colours. Picking one applies it at once.
+class LookChoices extends ConsumerWidget {
+  const LookChoices({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = settingsOf(ref);
+    final phone = MediaQuery.platformBrightnessOf(context);
+    final mode = s.colorTheme.alwaysDark ? ThemeMode.dark : s.themeMode;
+    final options = [
+      (ThemeMode.system, tr('Like my phone'), phone),
+      (ThemeMode.light, tr('Light'), Brightness.light),
+      (ThemeMode.dark, tr('Dark'), Brightness.dark),
+    ];
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 12,
+      runSpacing: 16,
+      children: [
+        for (final (m, label, b) in options)
+          ThemeCard(
+            tapKey: Key('look-${m.name}'),
+            theme: s.colorTheme,
+            brightness: b,
+            label: label,
+            selected: mode == m,
+            onTap: () async {
+              // Night is always dark, so a light pick moves to the default
+              // colours.
+              if (m != ThemeMode.dark && s.colorTheme.alwaysDark) {
+                await ref.putSetting('colorTheme', ColorTheme.fallback.name);
+              }
+              await ref.putSetting('themeMode', m.name);
+            },
+          ),
+      ],
+    );
+  }
+}
+
+/// The bottom bar as it will look with the tabs picked so far.
+class TabBarPreview extends ConsumerWidget {
+  const TabBarPreview({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pinned = pinnedDests(settingsOf(ref).raw['tabBar']);
+    return ExcludeSemantics(
+      child: IgnorePointer(
+        child: Container(
+          key: const Key('tab-bar-preview'),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(color: AppColors.divider),
+          ),
+          clipBehavior: Clip.antiAlias,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: TabBarRow(
+            dests: [...pinned, moreDest],
+            selected: pinned.first,
+            onTap: (_) {},
+            onLongPress: () {},
           ),
         ),
       ),
