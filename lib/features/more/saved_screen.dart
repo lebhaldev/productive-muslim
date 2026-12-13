@@ -21,9 +21,10 @@ class SavedScreen extends ConsumerWidget {
       children: [
         const MoreTitle('Saved'),
         if (saved.isEmpty)
-          Tr(
-            'Tap the bookmark on an ayah or hadith card to keep it here.',
-            style: meta(size: 13),
+          const EmptyState(
+            icon: Icons.bookmark_border,
+            title: 'Nothing saved yet',
+            body: 'Choose Save in the menu of an ayah or hadith card on Today to keep it here.',
           ),
         for (final b in saved)
           NCard(

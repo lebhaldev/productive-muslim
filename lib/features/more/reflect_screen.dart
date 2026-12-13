@@ -31,6 +31,28 @@ class ReflectScreen extends ConsumerWidget {
     final prayersThisMonth = prayers.entries
         .where((e) => e.key.startsWith(month))
         .fold(0, (n, e) => n + e.value.length);
+    final nothingYet =
+        moods.isEmpty &&
+        journals.isEmpty &&
+        prayers.values.every((p) => p.isEmpty) &&
+        done.values.every((d) => d.isEmpty);
+
+    if (nothingYet) {
+      // Nothing logged yet: a calm promise instead of a page of zeros.
+      return const ScreenBody(
+        gap: 16,
+        children: [
+          MoreTitle('Reflect'),
+          WeeklyReviewCard(),
+          EmptyState(
+            key: Key('reflect-empty'),
+            icon: Icons.insights_outlined,
+            title: 'Your first week will appear here',
+            body: 'Log a mood, a prayer or a habit, and your days start to take shape.',
+          ),
+        ],
+      );
+    }
 
     return ScreenBody(
       gap: 16,

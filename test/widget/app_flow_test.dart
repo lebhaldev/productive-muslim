@@ -1051,7 +1051,9 @@ void main() {
     await tester.tap(find.byTooltip('Remove from Saved'));
     await settle(tester);
     expect(
-      find.text('Tap the bookmark on an ayah or hadith card to keep it here.'),
+      find.text(
+        'Choose Save in the menu of an ayah or hadith card on Today to keep it here.',
+      ),
       findsOneWidget,
     );
     await closeApp(tester, db);

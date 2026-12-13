@@ -88,9 +88,10 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
           ],
         ),
         if (all.isEmpty)
-          Tr(
-            'Write the duas you are making. Only you see them.',
-            style: meta(size: 13),
+          const EmptyState(
+            icon: Icons.spa_outlined,
+            title: 'No duas yet',
+            body: 'Write the duas you are making. Only you see them.',
           ),
         if (asking.isNotEmpty) ...[
           Tr('Asking · {0}', args: [asking.length], style: heading(17)),
