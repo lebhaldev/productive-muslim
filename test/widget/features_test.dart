@@ -169,6 +169,8 @@ void main() {
       tester,
       share: (png, caption) async => shared.add((png.length, caption)),
     );
+    await tester.tap(find.byKey(const Key('content-more-ayah')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('content-share-ayah')));
     await settle(tester);
     expect(find.byType(ShareCardView), findsOneWidget);

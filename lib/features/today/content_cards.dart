@@ -61,7 +61,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
 
   Widget _card(_Kind kind, DailyContent c, bool arabicOnly) {
     final open = _open.contains(kind);
-    return NCard(
+    final card = NCard(
       key: Key('content-card-${kind.name}'),
       onTap: () => setState(() => open ? _open.remove(kind) : _open.add(kind)),
       animateSize: true,
@@ -71,21 +71,11 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
             Expanded(child: Kicker(kind.kicker)),
             if (kind == _Kind.ayah && c.ayah.value != null)
               _PlayAyahButton(ayahRef: c.ayah.value!.ref),
-            if (_shareContent(kind, c, arabicOnly) case final share?)
-              IconButton(
-                key: Key('content-share-${kind.name}'),
-                tooltip: tr('Share as image'),
-                visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.ios_share, color: AppColors.neutral700),
-                onPressed: () => showShareCard(context, share),
-              ),
-            if (_savedRef(kind, c) case final ref?) _SaveButton(kind.name, ref),
-            IconButton(
-              key: Key('content-next-${kind.name}'),
-              tooltip: tr('Show another {0}', [kind.label.toLowerCase()]),
-              visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.autorenew, color: AppColors.neutral700),
-              onPressed: () {
+            _CardMenu(
+              kind: kind,
+              share: _shareContent(kind, c, arabicOnly),
+              savedRef: _savedRef(kind, c),
+              onNext: () {
                 setState(() => _open.remove(kind));
                 ref
                     .read(contentOffsetsProvider.notifier)
@@ -115,6 +105,12 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
           ),
         ),
       ],
+    );
+    return Semantics(
+      hint: open
+          ? null
+          : tr(kind == _Kind.ayah ? 'Tap for tafsir' : 'Tap for source'),
+      child: card,
     );
   }
 
@@ -168,7 +164,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
     return [
       ArabicBlock(a.arabic, maxLines: open ? null : 4),
       if (!arabicOnly) ..._gap(_body(a.translation, open: open)),
-      ..._gap(Text(a.source, style: meta())),
+      ..._gap(_sourceRow(a.source, open)),
       // Offline with an earlier day's ayah: say so instead of passing it off
       // as today's (review R3).
       if (slot.stale && slot.fetchedAt != null)
@@ -179,7 +175,6 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
             style: meta(color: AppColors.accent700),
           ),
         ),
-      if (!open) ..._gap(_hint('Tap for tafsir')),
       if (open) ...[
         if (tafsir != null) ...[
           ..._gap(const Divider(height: 8)),
@@ -219,8 +214,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
         ArabicBlock(h.arabic!, size: 22, maxLines: open ? null : 4),
       if (!(arabicOnly && h.arabic != null))
         ..._gap(_body(h.text, open: open), first: h.arabic == null),
-      ..._gap(Text(h.source, style: meta())),
-      if (!open) ..._gap(_hint('Tap for source')),
+      ..._gap(_sourceRow(h.source, open)),
       if (open) ...[
         // No reviewed explanation exists for this dataset yet; none is
         // ever written by the app (CR-1, CR-4).
@@ -246,7 +240,7 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
     return [
       // Arabic only: there is no translation we may show (CR-7).
       ArabicBlock(q.arabic, size: 22, maxLines: open ? null : 4),
-      ..._gap(Text('${q.attribution} · ${q.work}', style: meta())),
+      ..._gap(_sourceRow('${q.attribution} · ${q.work}', open)),
       if (open) ...[
         ..._gap(
           const Align(
@@ -276,34 +270,111 @@ class _ContentCardsState extends ConsumerState<ContentCards> {
     style: const TextStyle(fontSize: 15, height: 1.5),
   );
 
-  Widget _hint(String text) => Text(tr(text), style: meta(size: 11));
+  /// The reference line, with a quiet chevron that says the card opens.
+  Widget _sourceRow(String source, bool open) => Row(
+    children: [
+      Expanded(child: Text(source, style: meta())),
+      ExcludeSemantics(
+        child: AnimatedRotation(
+          turns: open ? 0.5 : 0,
+          duration: motion(context, Motion.quick),
+          child: Icon(Icons.expand_more, size: 20, color: AppColors.neutral600),
+        ),
+      ),
+    ],
+  );
 
   Widget _error(String error) =>
       Text(error, style: meta(size: 13, color: AppColors.neutral800));
 }
 
-/// Adds the card's ayah or hadith to More → Saved, or removes it.
-class _SaveButton extends ConsumerWidget {
-  const _SaveButton(this.kind, this.ref_);
-  final String kind;
-  final String ref_;
+enum _CardAction { share, save, next }
+
+/// Share, Save and "Show another" behind one quiet menu, so the card
+/// leads with its text rather than a row of icons.
+class _CardMenu extends ConsumerWidget {
+  const _CardMenu({
+    required this.kind,
+    required this.share,
+    required this.savedRef,
+    required this.onNext,
+  });
+  final _Kind kind;
+  final ShareContent? share;
+
+  /// Adds the card's ayah or hadith to More → Saved, or removes it.
+  final String? savedRef;
+  final VoidCallback onNext;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final saved = (ref.watch(bookmarksProvider).value ?? const []).any(
-      (b) => b.kind == kind && b.ref == ref_,
-    );
-    return IconButton(
-      key: Key('save-$kind'),
-      tooltip: saved ? 'Remove from Saved' : 'Save',
-      visualDensity: VisualDensity.compact,
-      icon: Icon(
-        saved ? Icons.bookmark : Icons.bookmark_border,
-        color: saved ? AppColors.sage600 : AppColors.neutral700,
+    final saved =
+        savedRef != null &&
+        (ref.watch(bookmarksProvider).value ?? const []).any(
+          (b) => b.kind == kind.name && b.ref == savedRef,
+        );
+    PopupMenuItem<_CardAction> item(
+      _CardAction value,
+      String key,
+      IconData icon,
+      String label,
+    ) => PopupMenuItem(
+      key: Key(key),
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: AppColors.neutral700),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label)),
+        ],
       ),
-      onPressed: () => ref
-          .read(databaseProvider)
-          .toggleBookmark(kind, ref_, ref.read(clockProvider).now()),
+    );
+    return PopupMenuButton<_CardAction>(
+      key: Key('content-more-${kind.name}'),
+      tooltip: tr('More options'),
+      icon: Icon(Icons.more_horiz, color: AppColors.neutral700),
+      color: AppColors.neutral100,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+      ),
+      itemBuilder: (_) => [
+        if (share != null)
+          item(
+            _CardAction.share,
+            'content-share-${kind.name}',
+            Icons.ios_share,
+            tr('Share as image'),
+          ),
+        if (savedRef != null)
+          item(
+            _CardAction.save,
+            'save-${kind.name}',
+            saved ? Icons.bookmark : Icons.bookmark_border,
+            saved ? tr('Remove from Saved') : tr('Save'),
+          ),
+        item(
+          _CardAction.next,
+          'content-next-${kind.name}',
+          Icons.autorenew,
+          tr('Show another {0}', [kind.label.toLowerCase()]),
+        ),
+      ],
+      onSelected: (a) {
+        switch (a) {
+          case _CardAction.share:
+            showShareCard(context, share!);
+          case _CardAction.save:
+            ref
+                .read(databaseProvider)
+                .toggleBookmark(
+                  kind.name,
+                  savedRef!,
+                  ref.read(clockProvider).now(),
+                );
+          case _CardAction.next:
+            onNext();
+        }
+      },
     );
   }
 }
@@ -322,7 +393,6 @@ class _PlayAyahButton extends ConsumerWidget {
     return IconButton(
       key: const Key('content-play-ayah'),
       tooltip: mine && p.playing ? tr('Pause') : tr('Listen'),
-      visualDensity: VisualDensity.compact,
       icon: Icon(
         mine && p.playing
             ? Icons.pause_circle_outline

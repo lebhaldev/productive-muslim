@@ -153,14 +153,16 @@ void main() {
       expect(find.textContaining('Grading'), findsNothing);
       expect(find.textContaining('App summary'), findsNothing);
 
-      await scrollTo(tester, find.byKey(const Key('content-next-quote')));
+      await scrollTo(tester, find.byKey(const Key('content-more-quote')));
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));
       await settle(tester);
       expect(find.text('Fixture Author · Fixture work'), findsOneWidget);
       final first = find.text('[ fixture arabic quote ]').evaluate().isEmpty
           ? '[ second fixture quote ]'
           : '[ fixture arabic quote ]';
-      // "Show another" moves to the next quote of the pool.
+      // "Show another" (in the card's menu) moves to the next quote.
+      await tester.tap(find.byKey(const Key('content-more-quote')));
+      await settle(tester);
       await tester.tap(find.byKey(const Key('content-next-quote')));
       await settle(tester);
       expect(find.text(first), findsNothing);
@@ -1022,12 +1024,20 @@ void main() {
     tester,
   ) async {
     final db = await pumpApp(tester);
-    await scrollTo(tester, find.byKey(const Key('save-hadith')));
-    await tester.ensureVisible(find.byKey(const Key('save-hadith')));
+    final menu = find.byKey(const Key('content-more-hadith'));
+    await scrollTo(tester, menu);
+    await tester.ensureVisible(menu);
+    await settle(tester);
+    await tester.tap(menu);
     await settle(tester);
     await tester.tap(find.byKey(const Key('save-hadith')));
     await settle(tester);
-    expect(find.byTooltip('Remove from Saved'), findsOneWidget);
+    // The menu now offers to remove it.
+    await tester.tap(menu);
+    await settle(tester);
+    expect(find.text('Remove from Saved'), findsOneWidget);
+    await tester.tapAt(const Offset(4, 4));
+    await settle(tester);
 
     GoRouter.of(tester.element(find.byType(Scaffold).last)).go('/more/saved');
     await settle(tester);
