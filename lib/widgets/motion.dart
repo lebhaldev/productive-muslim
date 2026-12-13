@@ -366,8 +366,10 @@ class _BurstPainter extends CustomPainter {
   bool shouldRepaint(_BurstPainter old) => old.seed != seed;
 }
 
-/// A two-colour wash whose light drifts slowly corner to corner (one sway
-/// every 8 s); still when animations are off.
+/// A two-colour wash whose light drifts slowly corner to corner: one calm
+/// sway there and back (8 s each way) when it appears and when the app
+/// comes back to the foreground, then it rests so the GPU can idle. Still
+/// when animations are off.
 class DriftingWash extends StatefulWidget {
   const DriftingWash({
     super.key,
@@ -384,30 +386,58 @@ class DriftingWash extends StatefulWidget {
 }
 
 class _DriftingWashState extends State<DriftingWash>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final _c = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 8),
   );
+  bool _played = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (reduceMotion(context)) {
       _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat(reverse: true);
+      _c.value = 0;
+    } else if (!_played) {
+      _play();
     }
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        mounted &&
+        !reduceMotion(context) &&
+        !_c.isAnimating) {
+      _play();
+    }
+  }
+
+  /// One sway there and back, ending where it started.
+  void _play() {
+    _played = true;
+    _c.value = 0;
+    _c.repeat(reverse: true, count: 2);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _c.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
+  Widget build(BuildContext context) => RepaintBoundary(child: _wash(context));
+
+  Widget _wash(BuildContext context) => AnimatedBuilder(
     animation: _c,
     child: widget.child,
     builder: (context, child) {

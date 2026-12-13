@@ -7,8 +7,10 @@ import '../data/weather/weather.dart';
 import 'motion.dart';
 
 /// Line weather icons drawn in code (design section 12): the sun's rays turn
-/// once every 24 s, clouds drift, rain and snow fall, lightning flickers
-/// every 3 s. Still when the phone asks for reduced motion.
+/// once, clouds drift, rain and snow fall, lightning flickers every 3 s,
+/// for one 24 s cycle when the icon appears and when the app comes back to
+/// the foreground; then it rests. Still when the phone asks for reduced
+/// motion.
 class WeatherIcon extends StatefulWidget {
   const WeatherIcon({super.key, required this.kind, this.size = 40});
   final WeatherKind kind;
@@ -19,12 +21,20 @@ class WeatherIcon extends StatefulWidget {
 }
 
 class _WeatherIconState extends State<WeatherIcon>
-    with SingleTickerProviderStateMixin {
-  // One 24 s loop; faster motions repeat inside it.
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  // One 24 s cycle; faster motions repeat inside it and all of them end
+  // where they started, so stopping at the end does not jump.
   late final _c = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 24),
   );
+  bool _played = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
   void didChangeDependencies() {
@@ -33,13 +43,25 @@ class _WeatherIconState extends State<WeatherIcon>
     if (still) {
       _c.stop();
       _c.value = 0.1;
-    } else if (!_c.isAnimating) {
-      _c.repeat();
+    } else if (!_played) {
+      _played = true;
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        mounted &&
+        !reduceMotion(context) &&
+        !_c.isAnimating) {
+      _c.forward(from: 0);
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _c.dispose();
     super.dispose();
   }
