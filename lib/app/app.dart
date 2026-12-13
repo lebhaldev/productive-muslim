@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show Intl;
 
+import '../data/home_widget_sync.dart';
 import '../data/reminders.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/strings.dart';
@@ -24,6 +27,7 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
   final GoRouter _router = buildRouter();
   List<Reminder>? _scheduled;
   late final AppLifecycleListener _lifecycle;
+  StreamSubscription<Uri>? _widgetLinks;
 
   @override
   void initState() {
@@ -50,6 +54,11 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
       if (mapEquals(prev, next)) return;
       ref.read(homeWidgetProvider).write(next).catchError((Object _) {});
     }, fireImmediately: true);
+    // A home-screen widget can open a screen (Today's habits opens Habits).
+    _widgetLinks = ref.read(homeWidgetProvider).launches().listen((uri) {
+      final route = routeForWidgetLink(uri);
+      if (route != null) _router.go(route);
+    }, onError: (Object _) {});
     // Keep scheduled notifications in step with settings and habits.
     ref.listenManual<List<Reminder>?>(reminderPlanProvider, (_, plan) {
       if (plan == null || listEquals(plan, _scheduled)) return;
@@ -68,6 +77,7 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
 
   @override
   void dispose() {
+    _widgetLinks?.cancel();
     _lifecycle.dispose();
     _router.dispose();
     super.dispose();

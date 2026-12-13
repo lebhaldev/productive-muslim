@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../data/prayer/prayer.dart';
+import '../../data/reminders.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
 import 'settings_widgets.dart';
@@ -21,14 +22,17 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
   /// Whether Android lets Nurday fire alerts at the exact minute; null until
   /// checked.
   bool? _exact;
+
+  /// Whether Nurday is exempt from battery optimisation; null if unknown.
+  bool? _unrestricted;
   late final AppLifecycleListener _life;
 
   @override
   void initState() {
     super.initState();
     _checkExact();
-    // The "Alarms & reminders" page is a separate Android screen; re-check
-    // when the user comes back from it.
+    // The "Alarms & reminders" and battery pages are separate Android
+    // screens; re-check when the user comes back from them.
     _life = AppLifecycleListener(onResume: _checkExact);
   }
 
@@ -40,7 +44,13 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
 
   Future<void> _checkExact() async {
     final ok = await ref.read(reminderSchedulerProvider).canExact();
-    if (mounted) setState(() => _exact = ok);
+    final free = await ref.read(batteryHelperProvider).unrestricted();
+    if (mounted) {
+      setState(() {
+        _exact = ok;
+        _unrestricted = free;
+      });
+    }
   }
 
   Future<void> _adjust(PrayerName p, int by) async {
@@ -52,7 +62,7 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
   Widget build(BuildContext context) {
     final s = settingsOf(ref);
     final method = ref.watch(prayerMethodProvider);
-    return NCard(
+    final main = NCard(
       gap: 10,
       children: [
         SettingPicker<PrayerMethod>(
@@ -63,6 +73,12 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
           options: {for (final m in PrayerMethod.values) m: m.label},
           onChanged: (m) => ref.putSetting('prayerMethod', m.name),
         ),
+        if (method == PrayerMethod.morocco)
+          const Note(
+            'Times are calculated, so they may differ by a few minutes from '
+            "the Ministry's timetable. Use the adjustments below to match "
+            'your local mosque.',
+          ),
         SettingPicker<AsrMadhab>(
           label: tr('Asr'),
           value: s.madhab,
@@ -107,7 +123,45 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
             child: const Tr('Allow on-time alerts'),
           ),
         ],
-        if (s.prayerAlerts)
+        if (s.prayerAlerts) ...[
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              key: const Key('prayer-sounds'),
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsetsDirectional.only(bottom: 4),
+              title: const Tr('Sound for each prayer'),
+              subtitle: Text(_soundSummary(s), style: meta()),
+              children: [
+                for (final p in fivePrayers)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: SettingPicker<PrayerAlert>(
+                      key: Key('alert-${p.name}'),
+                      label: prayerLabels[p]!,
+                      value: s.prayerAlert(p),
+                      options: {for (final a in PrayerAlert.values) a: a.label},
+                      onChanged: (a) =>
+                          ref.putSetting('alert_${p.name}', a.name),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const Note(
+            'Adhan sound uses your phone\'s alarm sound at alarm volume and '
+            'repeats until you tap Stop, for up to 4 minutes.',
+          ),
+          SettingPicker<int>(
+            key: const Key('prayer-before'),
+            label: tr('Reminder before each prayer'),
+            value: s.prayerBefore,
+            options: {
+              for (final m in prayerBeforeOptions)
+                m: m == 0 ? tr('Off') : tr('{0} minutes before', [m]),
+            },
+            onChanged: (m) => ref.putSetting('prayerBefore', '$m'),
+          ),
           OutlinedButton(
             key: const Key('test-notification'),
             onPressed: () async {
@@ -118,6 +172,21 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
             },
             child: const Tr('Send a test notification'),
           ),
+          OutlinedButton(
+            key: const Key('test-adhan'),
+            onPressed: () async {
+              await ref.read(reminderSchedulerProvider).testAdhan();
+              if (mounted) {
+                setState(
+                  () => _note =
+                      'The adhan alert is sounding. Tap Stop on '
+                      'the notification to end it.',
+                );
+              }
+            },
+            child: const Tr('Test the adhan'),
+          ),
+        ],
         SettingPicker<int>(
           key: const Key('hijri-offset'),
           label: tr('Hijri date'),
@@ -153,7 +222,74 @@ class _PrayerSectionState extends ConsumerState<PrayerSection> {
         ),
       ],
     );
+    if (!s.prayerAlerts) return main;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        main,
+        const SizedBox(height: 10),
+        _BatteryCard(
+          unrestricted: _unrestricted,
+          onOpen: () async {
+            final opened = await ref.read(batteryHelperProvider).openSettings();
+            if (!opened && mounted) {
+              setState(
+                () => _note =
+                    'Could not open battery settings. Find Nurday in '
+                    'Android settings, then Battery.',
+              );
+            }
+          },
+        ),
+      ],
+    );
   }
+
+  /// "Adhan for all", or which prayers use which sound.
+  String _soundSummary(AppSettings s) {
+    final styles = {for (final p in fivePrayers) s.prayerAlert(p)};
+    if (styles.length == 1) {
+      return tr('{0} for all prayers', [tr(styles.single.label)]);
+    }
+    return tr('Different for each prayer');
+  }
+}
+
+/// Explains that some phones stop alerts to save battery, with a button to
+/// Android's settings for Nurday.
+class _BatteryCard extends StatelessWidget {
+  const _BatteryCard({required this.unrestricted, required this.onOpen});
+  final bool? unrestricted;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) => NCard(
+    key: const Key('battery-card'),
+    color: AppColors.accent200,
+    gap: 8,
+    children: [
+      Text(
+        tr('If alerts are late or missing'),
+        style: titleStyle(size: 16, color: AppColors.accent900),
+      ),
+      const Note(
+        'Some phones stop alerts from apps they put to sleep to save '
+        'battery. Let Nurday run without battery limits: in Battery, choose '
+        'Unrestricted or Don\'t optimise.',
+      ),
+      if (unrestricted == true)
+        const Note('Nurday already runs without battery limits.')
+      else
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            key: const Key('open-battery'),
+            onPressed: onOpen,
+            child: const Tr('Open battery settings'),
+          ),
+        ),
+    ],
+  );
 }
 
 class _AdjustRow extends StatelessWidget {

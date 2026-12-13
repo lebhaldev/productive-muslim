@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' show ThemeMode;
 
 import '../data/content/quran_client.dart';
 import '../data/prayer/prayer.dart';
+import '../data/reminders.dart' show PrayerAlert, prayerBeforeOptions;
 import '../l10n/strings.dart';
 import 'theme.dart';
 
@@ -86,6 +87,17 @@ class AppSettings {
   HighLatitude get highLatitude => HighLatitude.parse(raw['highLatitude']);
   // Off by default, like the daily reminder.
   bool get prayerAlerts => raw['prayerAlerts'] == 'true';
+
+  /// How one prayer's alert sounds: silent, notification sound (default) or
+  /// the adhan (alarm-style).
+  PrayerAlert prayerAlert(PrayerName p) =>
+      PrayerAlert.parse(raw['alert_${p.name}']);
+
+  /// Minutes before each prayer for an early reminder; 0 is off.
+  int get prayerBefore {
+    final m = int.tryParse(raw['prayerBefore'] ?? '') ?? 0;
+    return prayerBeforeOptions.contains(m) ? m : 0;
+  }
 
   /// AlQuran Cloud audio edition used for recitation.
   String get reciter =>

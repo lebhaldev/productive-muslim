@@ -82,10 +82,13 @@ void main() {
     final plan = planReminders(
       dailyTime: null,
       habits: const [],
-      prayers: [(name: 'Maghrib', at: at, place: 'London')],
+      prayers: [
+        (name: 'Maghrib', at: at, place: 'London', alert: PrayerAlert.sound),
+      ],
     );
     expect(plan.single.id, prayerReminderBase);
     expect(plan.single.at, at);
     expect(plan.single.body, 'Maghrib at 18:29 · London');
+    expect(plan.single.kind, ReminderKind.prayerSound);
   });
 }

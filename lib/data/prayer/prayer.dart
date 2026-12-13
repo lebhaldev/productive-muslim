@@ -22,11 +22,22 @@ enum PrayerMethod {
   ),
   singapore('Singapore', adhan.CalculationMethod.singapore),
   turkey('Diyanet, Turkey', adhan.CalculationMethod.turkey),
-  tehran('Tehran', adhan.CalculationMethod.tehran);
+  tehran('Tehran', adhan.CalculationMethod.tehran),
+
+  /// Custom angles (Fajr 19°, Isha 17°, no minute offsets), as in the
+  /// Aladhan API's "Morocco" method (id 21). Calculated, so it can differ by
+  /// a few minutes from the Ministry of Habous timetable.
+  morocco('Morocco (Habous)', adhan.CalculationMethod.other);
 
   const PrayerMethod(this.label, this.method);
   final String label;
   final adhan.CalculationMethod method;
+
+  /// Fresh calculation parameters for this method.
+  adhan.CalculationParameters parameters() => switch (this) {
+    morocco => adhan.CalculationParameters(fajrAngle: 19, ishaAngle: 17),
+    _ => method.getParameters(),
+  };
 
   static PrayerMethod parse(String? s) =>
       values.firstWhere((m) => m.name == s, orElse: () => mwl);
@@ -42,6 +53,7 @@ enum PrayerMethod {
     'KW' => kuwait,
     'TR' => turkey,
     'IR' => tehran,
+    'MA' => morocco,
     'SG' || 'MY' || 'ID' || 'BN' => singapore,
     _ => mwl,
   };
@@ -119,7 +131,7 @@ PrayerDay prayerDay({
   /// Minutes added to each time so it matches the local mosque (±30).
   Map<PrayerName, int> adjust = const {},
 }) {
-  final params = method.method.getParameters()
+  final params = method.parameters()
     ..madhab = madhab.madhab
     ..highLatitudeRule = highLatitude.rule;
   final t = adhan.PrayerTimes.utc(
