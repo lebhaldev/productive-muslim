@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
@@ -63,6 +64,17 @@ class SavedScreen extends ConsumerWidget {
                 ],
                 ('ayah', _) => [
                   Tr("Qur'an {0}", args: [b.ref], style: titleStyle()),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      key: Key('saved-open-${b.ref}'),
+                      onPressed: () {
+                        final p = b.ref.split(':');
+                        context.go('/more/mushaf/${p.first}?ayah=${p.last}');
+                      },
+                      child: const Tr('Open in Read the Quran'),
+                    ),
+                  ),
                 ],
                 _ => [Text(b.ref, style: meta())],
               },

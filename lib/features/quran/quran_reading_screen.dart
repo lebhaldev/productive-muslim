@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app/providers.dart';
@@ -48,7 +49,7 @@ DateTime goalPickerStart(String today, String? goal) {
 }
 
 /// More → Quran reading: pages read per day and progress of the current
-/// khatm. A tracker only; there is no Qur'an reader in the app.
+/// khatm. A tracker only; the reader is More → Read the Quran.
 class QuranReadingScreen extends ConsumerWidget {
   const QuranReadingScreen({super.key});
 
@@ -222,7 +223,16 @@ class QuranReadingScreen extends ConsumerWidget {
             _WeekBars(reads: reads, today: today),
           ],
         ),
-        const Note('A tracker only. Read in your own mushaf or Quran app.'),
+        NavRow(
+          key: const Key('quran-open-mushaf'),
+          icon: Icons.chrome_reader_mode_outlined,
+          title: 'Read the Quran',
+          sub: 'Arabic text with translation, offline once opened',
+          onTap: () => context.go('/more/mushaf'),
+        ),
+        const Note(
+          'A tracker only: log pages from any mushaf, or from Read the Quran.',
+        ),
       ],
     );
   }

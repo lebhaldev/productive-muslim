@@ -42,6 +42,12 @@ class MoreScreen extends ConsumerWidget {
       Icons.menu_book_outlined,
     ),
     (
+      'mushaf',
+      'Read the Quran',
+      'Arabic text with translation, offline once opened',
+      Icons.chrome_reader_mode_outlined,
+    ),
+    (
       'listen',
       'Listen to the Quran',
       'Choose a reciter and a surah',

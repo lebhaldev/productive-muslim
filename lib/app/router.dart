@@ -13,6 +13,7 @@ import '../features/more/activities_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/more/reflect_screen.dart';
 import '../features/more/saved_screen.dart';
+import '../features/mushaf/mushaf_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/qibla/qibla_screen.dart';
@@ -110,6 +111,26 @@ GoRouter buildRouter() => GoRouter(
                 GoRoute(
                   path: 'quran',
                   builder: (_, _) => const QuranReadingScreen(),
+                ),
+                GoRoute(
+                  path: 'mushaf',
+                  builder: (_, _) => const MushafScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':surah',
+                      builder: (_, state) => MushafReaderScreen(
+                        surah:
+                            (int.tryParse(
+                                      state.pathParameters['surah'] ?? '',
+                                    ) ??
+                                    1)
+                                .clamp(1, 114),
+                        ayah: int.tryParse(
+                          state.uri.queryParameters['ayah'] ?? '',
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 GoRoute(
                   path: 'fasting',

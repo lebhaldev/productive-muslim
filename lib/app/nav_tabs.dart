@@ -99,6 +99,14 @@ const navDests = <NavDest>[
     '/more/quran',
   ),
   NavDest(
+    'mushaf',
+    'Quran text',
+    Icons.chrome_reader_mode_outlined,
+    'Quran text',
+    'Read the Quran',
+    '/more/mushaf',
+  ),
+  NavDest(
     'tasbih',
     'Tasbih',
     Icons.touch_app_outlined,
