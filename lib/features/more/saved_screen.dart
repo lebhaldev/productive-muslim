@@ -21,9 +21,10 @@ class SavedScreen extends ConsumerWidget {
       children: [
         const MoreTitle('Saved'),
         if (saved.isEmpty)
-          Tr(
-            'Tap the bookmark on an ayah or hadith card to keep it here.',
-            style: meta(size: 13),
+          const EmptyState(
+            icon: Icons.bookmark_border,
+            title: 'Nothing saved yet',
+            body: 'Choose Save in the menu of an ayah or hadith card on Today to keep it here.',
           ),
         for (final b in saved)
           NCard(
@@ -51,7 +52,7 @@ class SavedScreen extends ConsumerWidget {
                 // Hadith text is bundled, so it shows verbatim offline.
                 ('hadith', final h?) => [
                   if (h.arabic != null)
-                    ArabicBlock(h.arabic!, size: 18, maxLines: 3),
+                    ArabicBlock(h.arabic!, size: 22, maxLines: 3),
                   Text(
                     h.text,
                     maxLines: 4,
@@ -61,7 +62,7 @@ class SavedScreen extends ConsumerWidget {
                   Text('${h.source} · ${h.translator}', style: meta()),
                 ],
                 ('ayah', _) => [
-                  Tr("Qur'an {0}", args: [b.ref], style: heading(17)),
+                  Tr("Qur'an {0}", args: [b.ref], style: titleStyle()),
                 ],
                 _ => [Text(b.ref, style: meta())],
               },

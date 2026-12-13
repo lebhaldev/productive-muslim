@@ -93,6 +93,7 @@ class SettingChoice<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.expand = false,
   });
   final T value;
   final Map<T, String> options;
@@ -100,10 +101,14 @@ class SettingChoice<T> extends StatelessWidget {
   /// Null disables the control.
   final ValueChanged<T>? onChanged;
 
+  /// Fill the width, segments sharing it equally, so long labels don't clip.
+  final bool expand;
+
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
     child: SegmentedButton<T>(
+      expandedInsets: expand ? EdgeInsets.zero : null,
       segments: [
         for (final e in options.entries)
           ButtonSegment(value: e.key, label: Text(tr(e.value))),

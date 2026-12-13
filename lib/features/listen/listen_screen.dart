@@ -123,7 +123,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen> {
                 args: [playback.index + 1, playback.length],
                 key: const Key('listen-position'),
                 textAlign: TextAlign.center,
-                style: heading(22),
+                style: titleStyle(size: 20),
               ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

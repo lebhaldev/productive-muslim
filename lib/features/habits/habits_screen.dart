@@ -85,7 +85,14 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            FilledButton(onPressed: _add, child: const Tr('Add')),
+            FilledButton.tonal(
+              onPressed: _add,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.sage200,
+                foregroundColor: AppColors.sage900,
+              ),
+              child: const Tr('Add'),
+            ),
           ],
         ),
         if (active.isEmpty)
@@ -153,7 +160,7 @@ class _HabitCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final db = ref.read(databaseProvider);
     return NCard(
-      gap: 10,
+      gap: 6,
       children: [
         Row(
           children: [
@@ -200,6 +207,27 @@ class _HabitCard extends ConsumerWidget {
               ],
             ),
           ],
+        ),
+        // Weekday initials over the week's pills, oldest first.
+        ExcludeSemantics(
+          child: Row(
+            children: [
+              for (var back = 6; back >= 0; back--) ...[
+                if (back < 6) const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    DateFormat('EEEEE')
+                        .format(parseDayKey(shiftDay(today, -back))),
+                    textAlign: TextAlign.center,
+                    style: meta(
+                      size: 11,
+                      color: back == 0 ? AppColors.text : AppColors.neutral600,
+                    ).copyWith(fontWeight: back == 0 ? FontWeight.w600 : null),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
         Row(
           children: [
@@ -345,10 +373,18 @@ class _DayRing extends ConsumerWidget {
               duration: motion(context, Motion.medium),
               curve: Curves.easeOutBack,
               height: 28,
+              // Done: filled. Today, not yet: a soft fill so the eye lands
+              // there. Earlier days not done: a quiet outline.
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(AppRadii.pill),
-                color: done ? AppColors.sage600 : Colors.transparent,
-                border: Border.all(color: AppColors.sage600, width: 2),
+                color: done
+                    ? AppColors.sage600
+                    : isToday
+                    ? AppColors.sage200
+                    : Colors.transparent,
+                border: done || isToday
+                    ? Border.all(color: AppColors.sage600, width: 2)
+                    : Border.all(color: AppColors.neutral300, width: 1.5),
               ),
             ),
           ),

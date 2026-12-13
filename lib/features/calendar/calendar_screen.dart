@@ -113,11 +113,21 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           ],
         ),
         Wrap(
-          spacing: 14,
+          spacing: 16,
+          runSpacing: 4,
           children: [
-            Tr('● mood', style: meta(size: 11)),
-            Tr('• journal', style: meta(size: 11)),
-            Tr('▪ prayers logged', style: meta(size: 11)),
+            _LegendItem(
+              mark: _mark(8, 8, AppColors.moods[3], circle: true),
+              label: 'mood',
+            ),
+            _LegendItem(
+              mark: _mark(5, 5, AppColors.text, circle: true),
+              label: 'journal',
+            ),
+            _LegendItem(
+              mark: _mark(10, 4, AppColors.sage600),
+              label: 'prayers logged',
+            ),
           ],
         ),
         NCard(
@@ -130,10 +140,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     DateFormat('EEE d MMMM').format(parseDayKey(sel)),
                   ),
                 ),
-                Tag(
-                  selMood == null ? tr('No mood') : moodLabel(selMood),
-                  sage: true,
-                ),
+                if (selMood == null)
+                  Tr('No mood', style: meta(size: 13))
+                else
+                  Tag(moodLabel(selMood), sage: true),
               ],
             ),
             Tr('Journal', style: meta()),
@@ -174,7 +184,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                if (selPrayers.isEmpty) Tag('None', sage: true),
+                if (selPrayers.isEmpty) Tr('None', style: meta(size: 14)),
                 for (final p in fivePrayers)
                   if (selPrayers.contains(p.name))
                     Tag(prayerLabels[p]!, sage: true),
@@ -185,13 +195,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final h in selHabits.isEmpty ? ['None'] : selHabits)
-                  Tag(h, sage: true),
+                if (selHabits.isEmpty) Tr('None', style: meta(size: 14)),
+                for (final h in selHabits) Tag(h, sage: true),
               ],
             ),
             Tr('Activities', style: meta()),
-            if (acts.isEmpty)
-              const Tr('None logged', style: TextStyle(fontSize: 14)),
+            if (acts.isEmpty) Tr('None logged', style: meta(size: 14)),
             for (final a in acts)
               Tr(
                 '{0}  {1} · {2} min',
@@ -203,6 +212,34 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       ],
     );
   }
+}
+
+/// A small mark drawn like the ones in the day cells.
+Widget _mark(double w, double h, Color color, {bool circle = false}) =>
+    Container(
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        color: color,
+        shape: circle ? BoxShape.circle : BoxShape.rectangle,
+        borderRadius: circle ? null : BorderRadius.circular(2),
+      ),
+    );
+
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({required this.mark, required this.label});
+  final Widget mark;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      mark,
+      const SizedBox(width: 6),
+      Tr(label, style: meta(size: 11)),
+    ],
+  );
 }
 
 class _DayCell extends ConsumerWidget {

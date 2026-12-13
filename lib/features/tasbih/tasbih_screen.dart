@@ -73,13 +73,20 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                     selected: x.id == p.id,
                     showCheckmark: false,
                     selectedColor: AppColors.sage300,
+                    shape: StadiumBorder(
+                      side: BorderSide(
+                        color: x.id == p.id
+                            ? AppColors.sage300
+                            : AppColors.divider,
+                      ),
+                    ),
                     onSelected: (_) => setState(() => _phrase = x.id),
                   ),
                 ),
             ],
           ),
         ),
-        ArabicBlock(p.arabic, size: 30),
+        ArabicBlock(p.arabic, size: 32),
         Text(p.translit, textAlign: TextAlign.center, style: meta(size: 14)),
         Center(
           child: Semantics(
@@ -122,7 +129,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                             child: Text(
                               '$inRound',
                               key: ValueKey(today),
-                              style: heading(56),
+                              style: statStyle(64),
                             ),
                           ),
                           if (target > 0)
@@ -174,6 +181,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
         ),
         SettingChoice<int>(
           key: const Key('tasbih-target'),
+          expand: true,
           value: target,
           options: const {33: '33', 99: '99', 100: '100', 0: '∞'},
           onChanged: (v) => ref.putSetting('tasbihTarget', '$v'),
@@ -199,7 +207,7 @@ class _RelatedHadith extends ConsumerWidget {
       gap: 8,
       children: [
         const Kicker('Related hadith'),
-        if (h.arabic != null) ArabicBlock(h.arabic!, size: 18),
+        if (h.arabic != null) ArabicBlock(h.arabic!, size: 22),
         if (!arabicOnly || h.arabic == null)
           Text(h.text, style: const TextStyle(fontSize: 14, height: 1.5)),
         Text(h.source, style: meta()),

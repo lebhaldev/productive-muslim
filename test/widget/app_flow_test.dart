@@ -153,14 +153,16 @@ void main() {
       expect(find.textContaining('Grading'), findsNothing);
       expect(find.textContaining('App summary'), findsNothing);
 
-      await scrollTo(tester, find.byKey(const Key('content-next-quote')));
+      await scrollTo(tester, find.byKey(const Key('content-more-quote')));
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));
       await settle(tester);
       expect(find.text('Fixture Author · Fixture work'), findsOneWidget);
       final first = find.text('[ fixture arabic quote ]').evaluate().isEmpty
           ? '[ second fixture quote ]'
           : '[ fixture arabic quote ]';
-      // "Show another" moves to the next quote of the pool.
+      // "Show another" (in the card's menu) moves to the next quote.
+      await tester.tap(find.byKey(const Key('content-more-quote')));
+      await settle(tester);
       await tester.tap(find.byKey(const Key('content-next-quote')));
       await settle(tester);
       expect(find.text(first), findsNothing);
@@ -473,8 +475,7 @@ void main() {
     final db = memoryDb();
     await tester.runAsync(() => db.putSetting('city', 'London'));
     await pumpApp(tester, db: db);
-    await tapTab(tester, 'More');
-    await tester.tap(find.text('Prayer times'));
+    GoRouter.of(tester.element(find.byType(Scaffold).last)).go('/more/prayer');
     await settle(tester);
     for (final p in ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       expect(find.byKey(Key('prayer-row-$p')), findsOneWidget);
@@ -890,7 +891,10 @@ void main() {
   ) async {
     final db = await pumpApp(tester);
     await tapTab(tester, 'More');
-    await tester.tap(find.text('Duas'));
+    await scrollTo(tester, find.text('My duas'));
+    await tester.ensureVisible(find.text('My duas'));
+    await settle(tester);
+    await tester.tap(find.text('My duas'));
     await settle(tester);
     expect(
       find.text('Write the duas you are making. Only you see them.'),
@@ -935,7 +939,10 @@ void main() {
     });
     await pumpApp(tester, db: db, lock: lock);
     await tapTab(tester, 'More');
-    await tester.tap(find.text('Duas'));
+    await scrollTo(tester, find.text('My duas'));
+    await tester.ensureVisible(find.text('My duas'));
+    await settle(tester);
+    await tester.tap(find.text('My duas'));
     await settle(tester);
     expect(find.text('Duas are locked'), findsOneWidget);
     expect(find.text('Private dua'), findsNothing);
@@ -1022,12 +1029,20 @@ void main() {
     tester,
   ) async {
     final db = await pumpApp(tester);
-    await scrollTo(tester, find.byKey(const Key('save-hadith')));
-    await tester.ensureVisible(find.byKey(const Key('save-hadith')));
+    final menu = find.byKey(const Key('content-more-hadith'));
+    await scrollTo(tester, menu);
+    await tester.ensureVisible(menu);
+    await settle(tester);
+    await tester.tap(menu);
     await settle(tester);
     await tester.tap(find.byKey(const Key('save-hadith')));
     await settle(tester);
-    expect(find.byTooltip('Remove from Saved'), findsOneWidget);
+    // The menu now offers to remove it.
+    await tester.tap(menu);
+    await settle(tester);
+    expect(find.text('Remove from Saved'), findsOneWidget);
+    await tester.tapAt(const Offset(4, 4));
+    await settle(tester);
 
     GoRouter.of(tester.element(find.byType(Scaffold).last)).go('/more/saved');
     await settle(tester);
@@ -1036,7 +1051,9 @@ void main() {
     await tester.tap(find.byTooltip('Remove from Saved'));
     await settle(tester);
     expect(
-      find.text('Tap the bookmark on an ayah or hadith card to keep it here.'),
+      find.text(
+        'Choose Save in the menu of an ayah or hadith card on Today to keep it here.',
+      ),
       findsOneWidget,
     );
     await closeApp(tester, db);

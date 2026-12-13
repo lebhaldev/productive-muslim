@@ -94,7 +94,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
                         ]),
                   key: const Key('qibla-status'),
                   textAlign: TextAlign.center,
-                  style: heading(22),
+                  style: titleStyle(size: 22),
                 ),
                 Tr(
                   'Qibla {0}° from true North · you face {1}°',

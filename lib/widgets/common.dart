@@ -148,11 +148,31 @@ class Tag extends StatelessWidget {
   );
 }
 
+/// Title of a card, row or tile: the body face, semibold. The display face
+/// ([heading]) is kept for screen titles, the Today greeting and section
+/// headers so it stays special.
+TextStyle titleStyle({double size = 17, Color? color}) => TextStyle(
+  fontSize: size,
+  fontWeight: FontWeight.w600,
+  height: 1.25,
+  color: color ?? AppColors.text,
+);
+
+/// A large number (a count, pages read, days): light body face with
+/// tabular figures so digits don't jump as they change.
+TextStyle statStyle(double size, {Color? color}) => TextStyle(
+  fontSize: size,
+  fontWeight: FontWeight.w300,
+  height: 1.1,
+  fontFeatures: const [FontFeature.tabularFigures()],
+  color: color ?? AppColors.text,
+);
+
 class CardTitle extends StatelessWidget {
   const CardTitle(this.text, {super.key});
   final String text;
   @override
-  Widget build(BuildContext context) => Text(tr(text), style: heading(17));
+  Widget build(BuildContext context) => Text(tr(text), style: titleStyle());
 }
 
 class RoundIconButton extends StatelessWidget {
@@ -246,7 +266,7 @@ class NavRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(tr(title), style: heading(17)),
+                    Text(tr(title), style: titleStyle(size: 16)),
                     const SizedBox(height: 2),
                     Text(tr(sub), style: meta(size: 13)),
                   ],
@@ -296,7 +316,7 @@ class ActionTile extends StatelessWidget {
               children: [
                 Icon(icon, size: 20, color: ink),
                 const SizedBox(height: 6),
-                Text(tr(title), style: heading(17, color: ink)),
+                Text(tr(title), style: titleStyle(color: ink)),
                 const SizedBox(height: 2),
                 Text(
                   tr(sub),
@@ -313,28 +333,31 @@ class ActionTile extends StatelessWidget {
   }
 }
 
-/// Arabic scripture or poetry on its own tinted block, right to left.
+/// Arabic scripture or poetry, right to left. It sits on the card itself
+/// with no tinted box, so the Arabic is the hero of the card.
 class ArabicBlock extends StatelessWidget {
-  const ArabicBlock(this.text, {super.key, this.size = 22, this.maxLines});
+  const ArabicBlock(this.text, {super.key, this.size = 26, this.maxLines});
   final String text;
   final double size;
   final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.neutral100,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Text(
         text,
         textDirection: TextDirection.rtl,
         textAlign: TextAlign.right,
         maxLines: maxLines,
         overflow: maxLines == null ? null : TextOverflow.ellipsis,
-        style: arabicStyle.copyWith(fontSize: size),
+        style: arabicStyle.copyWith(fontSize: size, height: 2.0),
+        // Generous space between lines, not above the first or below the
+        // last, so the block sits close to its kicker and reference.
+        textHeightBehavior: const TextHeightBehavior(
+          applyHeightToFirstAscent: false,
+          applyHeightToLastDescent: false,
+        ),
       ),
     );
   }
@@ -369,6 +392,52 @@ class NumberBadge extends StatelessWidget {
         fontWeight: FontWeight.w700,
         color: AppColors.bg,
       ),
+    ),
+  );
+}
+
+/// A calm placeholder for a screen or card with nothing in it yet.
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.action,
+  });
+  final IconData icon;
+
+  /// Plain English; translated here.
+  final String title;
+  final String body;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.sage200,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 24, color: AppColors.sage900),
+        ),
+        const SizedBox(height: 14),
+        Text(tr(title), textAlign: TextAlign.center, style: titleStyle()),
+        const SizedBox(height: 6),
+        Text(
+          tr(body),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 14, color: AppColors.neutral700),
+        ),
+        if (action != null) ...[const SizedBox(height: 16), action!],
+      ],
     ),
   );
 }

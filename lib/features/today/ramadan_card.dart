@@ -46,7 +46,7 @@ class RamadanCard extends ConsumerWidget {
             Expanded(
               child: Text(
                 tr('Ramadan · day {0}', [h.day]),
-                style: heading(19, color: AppColors.accent900),
+                style: titleStyle(color: AppColors.accent900),
               ),
             ),
             if (countdown != null)
@@ -93,7 +93,7 @@ class _Time extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Tr(label, style: meta(color: AppColors.accent900)),
-      Text(time, style: heading(22, color: AppColors.accent900)),
+      Text(time, style: statStyle(24, color: AppColors.accent900)),
     ],
   );
 }

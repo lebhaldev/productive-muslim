@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/strings.dart';
+import '../../widgets/common.dart';
 import '../../widgets/motion.dart';
 
 /// A small phone drawn in [theme]'s own colours: header wash, three habits,
@@ -328,7 +329,7 @@ class _LiveThemePreviewState extends State<LiveThemePreview> {
                       child: Text(
                         '$_done/3',
                         key: ValueKey(_done),
-                        style: heading(18, color: AppColors.sage900),
+                        style: titleStyle(size: 18, color: AppColors.sage900),
                       ),
                     ),
                   ],

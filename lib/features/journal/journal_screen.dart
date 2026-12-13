@@ -157,7 +157,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
           key: const Key('journal-title'),
           controller: _title,
           onChanged: (_) => _changed(),
-          style: heading(16),
+          style: titleStyle(size: 16),
           decoration: InputDecoration(hintText: tr('Title (optional)')),
         ),
         const SizedBox(height: 16),

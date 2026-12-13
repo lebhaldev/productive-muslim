@@ -50,13 +50,7 @@ void main() {
       await settle(tester);
       expect(tester.takeException(), isNull, reason: tab);
     }
-    for (final sub in [
-      'Prayer times',
-      'Activities',
-      'Duas',
-      'Saved',
-      'Reflect',
-    ]) {
+    for (final sub in ['Activities', 'My duas', 'Saved', 'Reflect']) {
       await tester.tap(find.byKey(const Key('tab-More')));
       await settle(tester);
       await tester.scrollUntilVisible(

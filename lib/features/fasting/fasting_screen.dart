@@ -83,6 +83,7 @@ class FastingScreen extends ConsumerWidget {
           children: [
             const Kicker('Today'),
             SettingChoice<String>(
+              expand: true,
               key: const Key('fast-today'),
               value: kind ?? 'none',
               options: const {
@@ -154,7 +155,7 @@ class _Counter extends StatelessWidget {
           '$value',
           key: Key('$keyName-value'),
           textAlign: TextAlign.center,
-          style: heading(22),
+          style: statStyle(26),
         ),
       ),
       RoundIconButton(
