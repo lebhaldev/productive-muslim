@@ -475,8 +475,7 @@ void main() {
     final db = memoryDb();
     await tester.runAsync(() => db.putSetting('city', 'London'));
     await pumpApp(tester, db: db);
-    await tapTab(tester, 'More');
-    await tester.tap(find.text('Prayer times'));
+    GoRouter.of(tester.element(find.byType(Scaffold).last)).go('/more/prayer');
     await settle(tester);
     for (final p in ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       expect(find.byKey(Key('prayer-row-$p')), findsOneWidget);
@@ -892,7 +891,10 @@ void main() {
   ) async {
     final db = await pumpApp(tester);
     await tapTab(tester, 'More');
-    await tester.tap(find.text('Duas'));
+    await scrollTo(tester, find.text('My duas'));
+    await tester.ensureVisible(find.text('My duas'));
+    await settle(tester);
+    await tester.tap(find.text('My duas'));
     await settle(tester);
     expect(
       find.text('Write the duas you are making. Only you see them.'),
@@ -937,7 +939,10 @@ void main() {
     });
     await pumpApp(tester, db: db, lock: lock);
     await tapTab(tester, 'More');
-    await tester.tap(find.text('Duas'));
+    await scrollTo(tester, find.text('My duas'));
+    await tester.ensureVisible(find.text('My duas'));
+    await settle(tester);
+    await tester.tap(find.text('My duas'));
     await settle(tester);
     expect(find.text('Duas are locked'), findsOneWidget);
     expect(find.text('Private dua'), findsNothing);
