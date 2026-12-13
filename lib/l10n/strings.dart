@@ -95,12 +95,17 @@ class Tr extends StatelessWidget {
   final bool? softWrap;
 
   @override
-  Widget build(BuildContext context) => Text(
-    tr(en, args),
-    style: style,
-    textAlign: textAlign,
-    maxLines: maxLines,
-    overflow: overflow,
-    softWrap: softWrap,
-  );
+  Widget build(BuildContext context) {
+    // Depend on the locale, so a const Tr rebuilds when the language
+    // changes in place (as on the first setup step).
+    Localizations.maybeLocaleOf(context);
+    return Text(
+      tr(en, args),
+      style: style,
+      textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow,
+      softWrap: softWrap,
+    );
+  }
 }

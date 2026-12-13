@@ -95,6 +95,15 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
     final language = ref.watch(
       settingsProvider.select((s) => s.value?.language ?? AppLanguage.system),
     );
+    // The interface language as it will resolve: a picked language, or the
+    // phone's only when reviewed (see localeResolutionCallback).
+    final uiCode =
+        language.code ??
+        (reviewedLanguages.contains(
+              WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+            )
+            ? WidgetsBinding.instance.platformDispatcher.locale.languageCode
+            : 'en');
     return MaterialApp.router(
       title: 'Nurday',
       localizationsDelegates: const [
@@ -114,8 +123,8 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
                 : 'en'),
       ),
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(colors.light, bodyFont: font.body),
-      darkTheme: buildTheme(colors.dark, bodyFont: font.body),
+      theme: buildTheme(colors.light, bodyFont: bodyFontFor(font, uiCode)),
+      darkTheme: buildTheme(colors.dark, bodyFont: bodyFontFor(font, uiCode)),
       themeMode: colors.alwaysDark ? ThemeMode.dark : mode,
       themeAnimationDuration: Duration.zero,
       routerConfig: _router,
@@ -124,6 +133,9 @@ class _NurdayAppState extends ConsumerState<NurdayApp> {
         AppColors.current = palette;
         AppFonts.current = font;
         AppFonts.arabic = arabic;
+        AppFonts.arabicScript = isArabicScript(
+          Localizations.localeOf(context).languageCode,
+        );
         MotionPref.current = motionPref;
         final lang = Localizations.localeOf(context).languageCode;
         if (AppStrings.code != lang) {

@@ -12,6 +12,7 @@ import '../../core/moods.dart';
 import '../../data/db/database.dart' show gratitudeLines;
 import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
+import '../more/more_screen.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -62,16 +63,17 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     return ScreenBody(
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: IconButton(
-            key: const Key('calendar-back'),
-            tooltip: tr('Back'),
-            icon: const BackButtonIcon(),
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/more'),
+        if (!isPinnedScreen(context, ref))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: IconButton(
+              key: const Key('calendar-back'),
+              tooltip: tr('Back'),
+              icon: const BackButtonIcon(),
+              onPressed: () =>
+                  context.canPop() ? context.pop() : context.go('/more'),
+            ),
           ),
-        ),
         ScreenTitle(
           DateFormat('MMMM y').format(month),
           trailing: Row(

@@ -72,6 +72,7 @@ void main() {
     for (final section in [
       'location',
       'appearance',
+      'tabs',
       'prayer',
       'habits',
       'backup',
@@ -205,7 +206,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.byKey(const Key('open-settings')));
       await settle(tester);
-      for (final section in ['appearance', 'prayer', 'backup']) {
+      for (final section in ['appearance', 'tabs', 'prayer', 'backup']) {
         await tester.scrollUntilVisible(
           find.byKey(Key('settings-$section')),
           200,

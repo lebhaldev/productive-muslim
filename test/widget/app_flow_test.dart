@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -102,7 +103,11 @@ void main() {
     await tapTab(tester, 'Today');
     await tester.tap(find.byKey(const Key('open-settings')));
     await settle(tester);
-    await tester.tap(find.byKey(Key('settings-$section')));
+    final row = find.byKey(Key('settings-$section'));
+    await scrollTo(tester, row);
+    await tester.ensureVisible(row);
+    await settle(tester);
+    await tester.tap(row);
     await settle(tester);
   }
 
@@ -511,6 +516,112 @@ void main() {
     await tapTab(tester, 'Prayer');
     expect(find.text('1 of 5 prayers logged today'), findsOneWidget);
     expect(find.byKey(const Key('prayer-row-asr')), findsOneWidget);
+    await closeApp(tester, db);
+  });
+
+  testWidgets(
+    'tabs can be pinned, removed and reordered, and the bar scrolls',
+    (tester) async {
+      final db = await pumpApp(tester);
+      // Default bar: the daily loop plus the Quran, ending with More.
+      for (final t in [
+        'Today',
+        'Prayer',
+        'Quran',
+        'Habits',
+        'Journal',
+        'More',
+      ]) {
+        expect(find.byKey(Key('tab-$t')), findsOneWidget, reason: t);
+      }
+      expect(find.byKey(const Key('tab-bar-scroll')), findsNothing);
+
+      // The Quran tab opens Listen as a tab of its own, with no back arrow.
+      await tapTab(tester, 'Quran');
+      expect(find.text('Listen to the Quran'), findsOneWidget);
+      expect(find.byTooltip('Back to More'), findsNothing);
+
+      await openSettings(tester, 'tabs');
+      await tester.tap(find.byKey(const Key('unpin-habits')));
+      await settle(tester);
+      for (final id in ['tasbih', 'qibla', 'duas', 'calendar']) {
+        final pin = find.byKey(Key('pin-$id'));
+        await scrollTo(tester, pin);
+        await tester.ensureVisible(pin);
+        await settle(tester);
+        await tester.tap(pin);
+        await settle(tester);
+      }
+      var raw = (await tester.runAsync(() => db.watchSettings().first))!;
+      expect(
+        raw['tabBar'],
+        'today,prayer,listen,journal,tasbih,qibla,duas,calendar',
+      );
+
+      // Move Tasbih up one, as TalkBack would.
+      final handle = tester.ensureSemantics();
+      final tasbih = find.byKey(const ValueKey('pinned-tasbih'));
+      await scrollTo(tester, tasbih);
+      final node = tester.getSemantics(
+        find.descendant(of: tasbih, matching: find.byType(Semantics)).first,
+      );
+      final up = node
+          .getSemanticsData()
+          .customSemanticsActionIds!
+          .map(CustomSemanticsAction.getAction)
+          .firstWhere((a) => a!.label == 'Move up')!;
+      tester.binding.performSemanticsAction(
+        SemanticsActionEvent(
+          type: SemanticsAction.customAction,
+          viewId: tester.view.viewId,
+          nodeId: node.id,
+          arguments: CustomSemanticsAction.getIdentifier(up),
+        ),
+      );
+      await settle(tester);
+      handle.dispose();
+      raw = (await tester.runAsync(() => db.watchSettings().first))!;
+      expect(
+        raw['tabBar'],
+        'today,prayer,listen,tasbih,journal,qibla,duas,calendar',
+      );
+
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).go('/today');
+      await settle(tester);
+      // Nine tabs do not fit, so the bar scrolls; Habits moved to More.
+      expect(find.byKey(const Key('tab-bar-scroll')), findsOneWidget);
+      expect(find.byKey(const Key('tab-Habits')), findsNothing);
+      final calendar = find.byKey(const Key('tab-Calendar'));
+      await tester.ensureVisible(calendar);
+      await settle(tester);
+      await tester.tap(calendar);
+      await settle(tester);
+      expect(find.byKey(const Key('calendar-back')), findsNothing);
+      await tapTab(tester, 'More');
+      expect(find.byKey(const Key('more-habits')), findsOneWidget);
+      await closeApp(tester, db);
+    },
+  );
+
+  testWidgets('in Arabic the scrolling tab bar runs right to left', (
+    tester,
+  ) async {
+    final db = memoryDb();
+    await tester.runAsync(() async {
+      await db.putSetting('language', 'ar');
+      await db.putSetting(
+        'tabBar',
+        'today,prayer,listen,habits,journal,tasbih,quran,duas',
+      );
+    });
+    await pumpApp(tester, db: db);
+    expect(find.byKey(const Key('tab-bar-scroll')), findsOneWidget);
+    final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
+    final today = tester.getCenter(find.byKey(const Key('tab-Today')));
+    final prayer = tester.getCenter(find.byKey(const Key('tab-Prayer')));
+    expect(today.dx, greaterThan(width / 2));
+    expect(prayer.dx, lessThan(today.dx));
+    expect(tester.takeException(), isNull);
     await closeApp(tester, db);
   });
 
@@ -984,8 +1095,11 @@ void main() {
 
   testWidgets('a fresh install opens the first-run steps once', (tester) async {
     final db = await pumpApp(tester, firstRun: true);
+    expect(find.text('Choose your language'), findsOneWidget);
+    expect(find.text('Step 1 of 5'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('welcome-next')));
+    await settle(tester);
     expect(find.text('Where are you?'), findsOneWidget);
-    expect(find.text('Step 1 of 4'), findsOneWidget);
     await tester.tap(find.byKey(const Key('welcome-skip')));
     await settle(tester);
     expect(find.text('Never miss the time'), findsOneWidget);
@@ -1019,6 +1133,25 @@ void main() {
     await closeApp(tester, db);
   });
 
+  testWidgets('the first step picks the language and switches at once', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester, firstRun: true);
+    await tester.tap(find.byKey(const Key('language-ar')));
+    await settle(tester);
+    final settings = await tester.runAsync(() => db.watchSettings().first);
+    expect(settings!['language'], 'ar');
+    // Still on the language step, now right to left.
+    final next = find.byKey(const Key('welcome-next'));
+    expect(next, findsOneWidget);
+    expect(Directionality.of(tester.element(next)), TextDirection.rtl);
+    expect(tester.takeException(), isNull);
+    await tester.tap(next);
+    await settle(tester);
+    expect(find.byKey(const Key('language-ar')), findsNothing);
+    await closeApp(tester, db);
+  });
+
   testWidgets(
     'set-up phones only get the colour step, and Skip moves past each step',
     (tester) async {
@@ -1036,7 +1169,7 @@ void main() {
       await closeApp(tester, db);
 
       final fresh = await pumpApp(tester, firstRun: true);
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 5; i++) {
         await tester.tap(find.byKey(const Key('welcome-skip')));
         await settle(tester);
       }

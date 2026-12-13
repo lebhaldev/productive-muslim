@@ -22,6 +22,7 @@ import '../features/today/today_screen.dart';
 import '../features/welcome/welcome_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/strings.dart';
+import 'nav_tabs.dart';
 import 'providers.dart';
 import 'theme.dart';
 import '../widgets/motion.dart';
@@ -49,7 +50,8 @@ GoRouter buildRouter() => GoRouter(
       ),
     ),
     StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => AppShell(shell: shell),
+      builder: (context, state, shell) =>
+          AppShell(shell: shell, path: state.uri.path),
       branches: [
         StatefulShellBranch(
           routes: [
@@ -132,23 +134,6 @@ void openJournal(BuildContext context, WidgetRef ref, String day) {
   context.go('/journal');
 }
 
-class _Tab {
-  const _Tab(this.id, this.icon, this.label);
-
-  /// English name, used for test keys whatever the UI language.
-  final String id;
-  final IconData icon;
-  final String Function(AppLocalizations) label;
-}
-
-final _tabs = [
-  _Tab('Today', Icons.wb_sunny_outlined, (l) => l.tabToday),
-  _Tab('Prayer', Icons.mosque_outlined, (_) => tr('Prayer')),
-  _Tab('Habits', Icons.check, (l) => l.tabHabits),
-  _Tab('Journal', Icons.edit_outlined, (l) => l.tabJournal),
-  _Tab('More', Icons.more_horiz, (l) => l.tabMore),
-];
-
 /// A fresh install (no flag, no habits, no place) opens the first-run steps.
 void _maybeFirstRun(BuildContext context, WidgetRef ref) {
   if (!ref.watch(firstRunEnabledProvider)) return;
@@ -174,27 +159,61 @@ void _maybeFirstRun(BuildContext context, WidgetRef ref) {
 }
 
 class AppShell extends ConsumerWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, this.path = '/today'});
   final StatefulNavigationShell shell;
+  final String path;
+
+  /// Last place in each tab that is not a pinned screen, so tapping Prayer
+  /// or More goes back there and not to a screen that has its own tab.
+  /// Kept per router, so a new app (or test) starts fresh.
+  static final _lastPlainByRouter = Expando<Map<int, String>>();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     _maybeFirstRun(context, ref);
+    final lastPlain = _lastPlainByRouter[shell.route] ??= {};
+    final pinned = pinnedDests(settingsOf(ref).raw['tabBar']);
+    final here = selectedDest(pinned, path);
+    if (here == null || here.branch != null) {
+      lastPlain[shell.currentIndex] = path;
+    }
+    final selected = here ?? moreDest;
+    void open(NavDest d) {
+      final branch = d.branch;
+      if (branch == null) {
+        if (path != d.route) context.go(d.route);
+        return;
+      }
+      // Journal always opens on today, as in the design.
+      if (d.id == 'journal') {
+        ref
+            .read(selectedDayProvider.notifier)
+            .set(dayKey(ref.read(clockProvider).now()));
+      }
+      final last = lastPlain[branch];
+      if (branch == shell.currentIndex) {
+        shell.goBranch(branch, initialLocation: true);
+      } else if (last == null) {
+        shell.goBranch(branch);
+      } else {
+        context.go(last);
+      }
+    }
+
     return Scaffold(
       body: Column(
         children: [
           Expanded(
             child: SafeArea(
               bottom: false,
-              child: FadeOnChange(trigger: shell.currentIndex, child: shell),
+              child: FadeOnChange(trigger: selected.id, child: shell),
             ),
           ),
           // Recitation keeps playing between tabs; this bar controls it.
           const NowPlayingBar(),
         ],
       ),
-      // Nav labels scale up to 1.4x; larger sizes would push five tabs off
-      // screen, and each tab still has its spoken label.
+      // Nav labels scale up to 1.4x; each tab still has its spoken label.
       bottomNavigationBar: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.4,
         child: Container(
@@ -205,29 +224,11 @@ class AppShell extends ConsumerWidget {
             6,
             8 + MediaQuery.paddingOf(context).bottom,
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              for (var i = 0; i < _tabs.length; i++)
-                Expanded(
-                  child: _NavButton(
-                    tab: _tabs[i],
-                    selected: shell.currentIndex == i,
-                    onTap: () {
-                      // Journal tab always opens on today, as in the design.
-                      if (i == 3) {
-                        ref
-                            .read(selectedDayProvider.notifier)
-                            .set(dayKey(ref.read(clockProvider).now()));
-                      }
-                      shell.goBranch(
-                        i,
-                        initialLocation: i == shell.currentIndex,
-                      );
-                    },
-                  ),
-                ),
-            ],
+          child: TabBarRow(
+            dests: [...pinned, moreDest],
+            selected: selected,
+            onTap: open,
+            onLongPress: () => context.go('/settings/tabs'),
           ),
         ),
       ),
@@ -235,19 +236,120 @@ class AppShell extends ConsumerWidget {
   }
 }
 
-class _NavButton extends StatelessWidget {
-  const _NavButton({
-    required this.tab,
+/// The bottom bar: equal-width tabs when they fit, otherwise a row that
+/// scrolls sideways (mirrored in Arabic and Urdu), keeping the selected tab
+/// in view. Long-press any tab to edit the bar.
+class TabBarRow extends StatefulWidget {
+  const TabBarRow({
+    super.key,
+    required this.dests,
     required this.selected,
     required this.onTap,
+    required this.onLongPress,
   });
-  final _Tab tab;
-  final bool selected;
-  final VoidCallback onTap;
+  final List<NavDest> dests;
+  final NavDest selected;
+  final void Function(NavDest) onTap;
+  final VoidCallback onLongPress;
+
+  /// Narrower than this and labels would be cut.
+  static const minTabWidth = 58.0;
+
+  @override
+  State<TabBarRow> createState() => _TabBarRowState();
+}
+
+class _TabBarRowState extends State<TabBarRow> {
+  final _keys = <String, GlobalKey>{};
+
+  GlobalKey _keyFor(NavDest d) => _keys.putIfAbsent(d.id, GlobalKey.new);
+
+  @override
+  void didUpdateWidget(TabBarRow old) {
+    super.didUpdateWidget(old);
+    if (old.selected != widget.selected) _reveal();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _reveal();
+  }
+
+  void _reveal() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _keys[widget.selected.id]?.currentContext;
+      if (ctx != null && Scrollable.maybeOf(ctx) != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.5,
+          duration: const Duration(milliseconds: 200),
+        );
+      }
+    });
+  }
+
+  Widget _button(NavDest d) => _NavButton(
+    key: _keyFor(d),
+    dest: d,
+    selected: d == widget.selected,
+    onTap: () => widget.onTap(d),
+    onLongPress: widget.onLongPress,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final label = tab.label(AppLocalizations.of(context));
+    return LayoutBuilder(
+      builder: (context, c) {
+        final n = widget.dests.length;
+        if (n * TabBarRow.minTabWidth <= c.maxWidth) {
+          return Row(
+            children: [
+              for (final d in widget.dests) Expanded(child: _button(d)),
+            ],
+          );
+        }
+        // Show a part of the next tab so it is clear the bar scrolls.
+        final fit = (c.maxWidth / TabBarRow.minTabWidth).floor();
+        final width = c.maxWidth / (fit - 0.5);
+        return SingleChildScrollView(
+          key: const Key('tab-bar-scroll'),
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final d in widget.dests)
+                SizedBox(width: width, child: _button(d)),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  const _NavButton({
+    super.key,
+    required this.dest,
+    required this.selected,
+    required this.onTap,
+    required this.onLongPress,
+  });
+  final NavDest dest;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final label = switch (dest.id) {
+      'today' => l.tabToday,
+      'habits' => l.tabHabits,
+      'journal' => l.tabJournal,
+      'more' => l.tabMore,
+      _ => tr(dest.label),
+    };
     return Semantics(
       container: true,
       button: true,
@@ -255,8 +357,9 @@ class _NavButton extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: InkWell(
-        key: Key('tab-${tab.id}'),
+        key: Key('tab-${dest.key}'),
         onTap: onTap,
+        onLongPress: onLongPress,
         borderRadius: BorderRadius.circular(AppRadii.lg),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
@@ -273,7 +376,7 @@ class _NavButton extends StatelessWidget {
                   color: selected ? AppColors.sage300 : Colors.transparent,
                   borderRadius: BorderRadius.circular(AppRadii.pill),
                 ),
-                child: Icon(tab.icon, size: 20, color: AppColors.text),
+                child: Icon(dest.icon, size: 20, color: AppColors.text),
               ),
               const SizedBox(height: 4),
               Text(

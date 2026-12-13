@@ -23,9 +23,10 @@ const starterHabits = [
   'Walk',
 ];
 
-enum _Step { location, prayer, habits, privacy, colours }
+enum _Step { language, location, prayer, habits, privacy, colours }
 
-/// First run: location, prayer reminders, starter habits, privacy promise.
+/// First run: language, location, prayer reminders, starter habits, privacy
+/// promise.
 /// Every step can be skipped; finishing or skipping the last one never shows
 /// them again. Colours live in Settings (the colour step is only shown to
 /// phones set up before it existed).
@@ -46,7 +47,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
   List<_Step> get _steps => widget.themeOnly
       ? const [_Step.colours]
-      : const [_Step.location, _Step.prayer, _Step.habits, _Step.privacy];
+      : const [
+          _Step.language,
+          _Step.location,
+          _Step.prayer,
+          _Step.habits,
+          _Step.privacy,
+        ];
   _Step get _step => _steps[_index];
   bool get _isLast => _index == _steps.length - 1;
 
@@ -86,6 +93,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     final (title, sub) = switch (_step) {
+      _Step.language => (
+        'Choose your language',
+        'Nurday will speak this language. You can change it anytime in Settings.',
+      ),
       _Step.location => (
         'Where are you?',
         'For prayer times and weather. Stays on this phone.',
@@ -187,6 +198,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     const LiveThemePreview(),
                     const ThemePicker(),
                   ],
+                  if (_step == _Step.language) const LanguageChoices(),
                   if (_step == _Step.location) const LocationSection(),
                   if (_step == _Step.prayer) const _PrayerStep(),
                   if (_step == _Step.habits)
@@ -314,6 +326,94 @@ class _PrayerStepState extends ConsumerState<_PrayerStep> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The interface languages as tappable rows, each in its own script. Picking
+/// one switches Nurday at once (right to left for Arabic and Urdu). The
+/// phone's language, when offered, comes first.
+class LanguageChoices extends ConsumerWidget {
+  const LanguageChoices({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final current = Localizations.localeOf(context).languageCode;
+    final phone =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    final langs = AppLanguage.values.where((l) => l.code != null).toList()
+      ..sort((a, b) => (b.code == phone ? 1 : 0) - (a.code == phone ? 1 : 0));
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (final (i, lang) in langs.indexed) ...[
+            if (i > 0)
+              Divider(height: 1, thickness: 1, color: AppColors.divider),
+            _LanguageRow(
+              lang: lang,
+              selected: lang.code == current,
+              onTap: () => ref.putSetting('language', lang.name),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _LanguageRow extends StatelessWidget {
+  const _LanguageRow({
+    required this.lang,
+    required this.selected,
+    required this.onTap,
+  });
+  final AppLanguage lang;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = isArabicScript(lang.code);
+    return Semantics(
+      selected: selected,
+      button: true,
+      inMutuallyExclusiveGroup: true,
+      child: InkWell(
+        key: Key('language-${lang.name}'),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  // Each name in its own direction and a face that has its
+                  // letters, whatever the current language.
+                  child: Text(
+                    lang.nativeName,
+                    textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                      fontFamily: rtl ? AppFonts.arabicUi : null,
+                      fontSize: 17,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+                ),
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 150),
+                  opacity: selected ? 1 : 0,
+                  child: Icon(Icons.check_circle, color: AppColors.accent700),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

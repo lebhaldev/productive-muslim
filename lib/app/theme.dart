@@ -2286,7 +2286,9 @@ abstract final class AppRadii {
 /// Font sets for Latin text, chosen in Settings → Appearance.
 enum AppFont {
   // Caprasimo is the design system's heading face (design 2026-10-26).
-  classic('Classic', heading: 'Caprasimo'),
+  // The body is Nunito, a soft rounded sans bundled with the app, so text
+  // looks the same on every phone instead of the phone's own default.
+  classic('Classic', heading: 'Caprasimo', body: 'Nunito'),
   soft('Soft serif', heading: 'Fraunces'),
   modern('Modern'),
   rounded('Rounded', heading: 'Nunito', body: 'Nunito'),
@@ -2332,11 +2334,29 @@ enum ArabicFont {
 abstract final class AppFonts {
   static AppFont current = AppFont.classic;
   static ArabicFont arabic = ArabicFont.amiri;
+
+  /// True when the interface is in Arabic or Urdu. Their letters need a face
+  /// drawn for Arabic script, so titles and body use [arabicUi] instead of
+  /// the Latin fonts (which would fall back letter by letter).
+  static bool arabicScript = false;
+
+  /// Cairo: a clear interface face with Arabic and Urdu letters, full
+  /// harakat and Latin, so mixed lines keep one look.
+  static const arabicUi = 'Cairo';
 }
+
+/// Body font for [font] in [languageCode].
+String? bodyFontFor(AppFont font, String? languageCode) =>
+    isArabicScript(languageCode) ? AppFonts.arabicUi : font.body;
+
+bool isArabicScript(String? languageCode) =>
+    languageCode == 'ar' || languageCode == 'ur';
 
 /// Display face used for titles and section headings.
 TextStyle heading(double size, {Color? color}) {
-  final family = AppFonts.current.heading;
+  final family = AppFonts.arabicScript
+      ? AppFonts.arabicUi
+      : AppFonts.current.heading;
   return TextStyle(
     fontFamily: family,
     fontVariations: switch (family) {

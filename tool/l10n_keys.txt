@@ -14,7 +14,9 @@ Activity
 Add
 Add 1 habit
 Add a reminder
+Add to the tab bar
 Add {0} habits
+Add {0} to the tab bar
 Adjust times to match your mosque
 Al-Mukhtasar (Tafsir Center for Quranic Studies) and Tafsir Al-Muyassar (King Fahd Complex), copied verbatim from the spa5k/tafsir_api dataset (Quran.com / QUL)
 AlQuran Cloud
@@ -74,6 +76,8 @@ Check your habits and write a few lines.
 Choose a Nurday backup
 Choose a look you like. Tap one and watch Nurday change.
 Choose a reciter and a surah
+Choose your language
+Choose your tabs and their order
 Citrus
 City search and weather use Open-Meteo. "Use my location" asks your phone's built-in geocoder for the place name. Prayer times and Qibla are calculated on this phone.
 City, location, temperature unit
@@ -109,6 +113,8 @@ Disconnect
 Diyanet, Turkey
 Done
 Dr. Mustafa Khattab, The Clear Quran
+Drag to change the order. More always comes last, and the bar scrolls when the tabs do not fit.
+Drag to reorder
 Drizzle
 Duas
 Duas are locked
@@ -118,6 +124,7 @@ Dusk
 Easy to read
 Edit
 Edit dua
+Edit tab bar
 Edition: {0} · fetched {1} · {2}
 Egyptian General Authority
 Elegant
@@ -126,6 +133,7 @@ Emerald
 Encouragement, not scripture
 Entry written · journal is locked
 Evening adhkar
+Everything is in your tab bar.
 Export
 Export, import, Google Drive
 Face North with your phone, then turn to the arrow. This is a fixed bearing; it does not use the compass sensor.
@@ -183,6 +191,7 @@ Iftar {0}
 Import
 Import backup
 Imported
+In your tab bar
 Indigo
 Isha
 It's removed from this phone. This can't be undone.
@@ -234,6 +243,7 @@ Mood
 Mood logged on {0} of the last 30 days
 Mood {0}
 Mood · last 30 days
+Mood, gratitude and notes
 Moonsighting Committee
 More
 More for {0}
@@ -241,6 +251,7 @@ More options
 More themes
 Morning adhkar
 Move back to Asking
+Move down
 Move up
 Muharram
 Muslim World League
@@ -282,6 +293,7 @@ Notify me at prayer times
 Noto Naskh Arabic
 Nurday
 Nurday has no server and no account. A daily backup goes only to your own Google Drive.
+Nurday will speak this language. You can change it anytime in Settings.
 Oasis
 Ocean
 Off
@@ -352,8 +364,10 @@ Reminders
 Remove animations
 Remove from Saved
 Remove reminder
+Remove {0} from the tab bar
 Replace
 Replace it with this phone's data
+Reset to the default tabs
 Reset today
 Restore
 Restore it
@@ -419,6 +433,7 @@ Sunrise
 Surah
 Surah {0} · ayah {1} of {2}
 System
+Tab bar
 Tafsir
 Tajawal
 Take a slow walk
@@ -433,6 +448,7 @@ Test notification sent.
 Thanks for noticing it.
 That sounds heavy. Go gently today.
 The backup could not be saved.
+The bar holds {0} tabs. Remove one to add another.
 The bundled hadith dataset could not be read.
 The bundled quote list could not be read.
 The file could not be read.
@@ -454,6 +470,8 @@ Times are calculated on this phone and shown in its time zone. Check with your l
 Times are calculated on this phone from your weather location.
 Title (optional)
 Today
+Today always stays in the bar
+Today's times and Qibla
 Today: {0}
 Translation
 Turn off journal lock
@@ -496,6 +514,7 @@ Your data stays on this phone.
 Your day in Nurday
 Your days at a glance
 Your first week will appear here
+Your habits this week
 Your journal is locked
 Your last 30 days
 Your location took too long to find. Try again outdoors, or search for a city instead.

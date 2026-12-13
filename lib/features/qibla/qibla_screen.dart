@@ -33,7 +33,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
     if (loc == null) {
       return const ScreenBody(
         children: [
-          MoreTitle('Live Qibla'),
+          MoreTitle('Live Qibla', backTo: '/prayer', backTooltip: 'Back'),
           Note('Set your city in Settings to see the Qibla.'),
         ],
       );
@@ -43,7 +43,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
     final decl = ref.watch(declinationProvider).value ?? 0;
     return ScreenBody(
       children: [
-        const MoreTitle('Live Qibla'),
+        const MoreTitle('Live Qibla', backTo: '/prayer', backTooltip: 'Back'),
         live.when(
           loading: () => const NCard(children: [LinearProgressIndicator()]),
           error: (_, _) => const NCard(

@@ -1,11 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/nav_tabs.dart';
+import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../l10n/strings.dart';
 import '../../widgets/common.dart';
 
-class MoreScreen extends StatelessWidget {
+class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
+
+  /// Core tabs taken out of the tab bar are listed here instead.
+  static const _core = {
+    'prayer': (
+      'prayer',
+      'Prayer times',
+      "Today's times and Qibla",
+      Icons.mosque_outlined,
+    ),
+    'habits': (
+      'habits',
+      'Habits',
+      'Your habits this week',
+      Icons.check_circle_outline,
+    ),
+    'journal': (
+      'journal',
+      'Journal',
+      'Mood, gratitude and notes',
+      Icons.edit_outlined,
+    ),
+  };
 
   // Prayer times has its own tab; Qibla opens from there.
   static const _practice = [
@@ -59,13 +85,33 @@ class MoreScreen extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pinned = pinnedDests(settingsOf(ref).raw['tabBar']);
+    bool off(String id) => !pinned.any((d) => d.id == id);
     return ScreenBody(
       gap: 20,
       children: [
-        const ScreenTitle('More'),
-        _Group(kicker: 'Daily practice', rows: _practice),
-        _Group(kicker: 'Your records', rows: _records),
+        ScreenTitle(
+          'More',
+          trailing: IconButton(
+            key: const Key('edit-tabs'),
+            tooltip: tr('Edit tab bar'),
+            icon: const Icon(Icons.tune),
+            onPressed: () => context.go('/settings/tabs'),
+          ),
+        ),
+        _Group(
+          kicker: 'Daily practice',
+          rows: [
+            for (final id in ['prayer', 'habits'])
+              if (off(id)) _core[id]!,
+            ..._practice,
+          ],
+        ),
+        _Group(
+          kicker: 'Your records',
+          rows: [if (off('journal')) _core['journal']!, ..._records],
+        ),
       ],
     );
   }
@@ -105,7 +151,9 @@ class _Group extends StatelessWidget {
                 sub: sub,
                 icon: icon,
                 color: Colors.transparent,
-                onTap: () => context.go('/more/$id'),
+                onTap: () => context.go(
+                  destById(id)?.branch != null ? '/$id' : '/more/$id',
+                ),
               ),
             ],
           ],
@@ -115,15 +163,37 @@ class _Group extends StatelessWidget {
   );
 }
 
-/// Title for screens under More, with a back arrow to More.
-class MoreTitle extends StatelessWidget {
-  const MoreTitle(this.text, {super.key});
+/// Title for screens under More, with a back arrow to More, unless the
+/// screen is pinned to the tab bar (it is then a tab of its own).
+class MoreTitle extends ConsumerWidget {
+  const MoreTitle(
+    this.text, {
+    super.key,
+    this.trailing,
+    this.backTo = '/more',
+    this.backTooltip = 'Back to More',
+  });
   final String text;
+  final Widget? trailing;
+  final String backTo;
+  final String backTooltip;
 
   @override
-  Widget build(BuildContext context) => SubScreenTitle(
-    text,
-    backTooltip: 'Back to More',
-    onBack: () => context.go('/more'),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (isPinnedScreen(context, ref)) {
+      return ScreenTitle(text, trailing: trailing);
+    }
+    return SubScreenTitle(
+      text,
+      backTooltip: backTooltip,
+      onBack: () => context.go(backTo),
+    );
+  }
+}
+
+/// Whether the screen at the current location has its own tab.
+bool isPinnedScreen(BuildContext context, WidgetRef ref) {
+  final path = GoRouterState.of(context).uri.path;
+  return pinnedDests(settingsOf(ref).raw['tabBar'])
+      .any((d) => d.branch == null && d.route == path);
 }

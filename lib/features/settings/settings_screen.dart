@@ -11,6 +11,7 @@ import 'location_section.dart';
 import 'prayer_section.dart';
 import 'privacy_section.dart';
 import 'reminders_section.dart';
+import 'tabs_section.dart';
 
 typedef SettingsSectionInfo = ({
   String id,
@@ -35,6 +36,13 @@ final List<SettingsSectionInfo> settingsSections = [
     sub: 'Colour theme, light or dark',
     icon: Icons.palette_outlined,
     build: () => const AppearanceSection(),
+  ),
+  (
+    id: 'tabs',
+    title: 'Tab bar',
+    sub: 'Choose your tabs and their order',
+    icon: Icons.view_week_outlined,
+    build: () => const TabsSection(),
   ),
   (
     id: 'prayer',
