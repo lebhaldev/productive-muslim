@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import '../core/clock.dart';
 import '../core/day_key.dart';
 import '../data/app_lock.dart';
+import '../data/battery.dart';
 import '../data/backup_files.dart';
 import '../data/compass.dart';
 import '../data/home_widget_sync.dart';
@@ -279,6 +280,16 @@ final homeWidgetDataProvider = Provider<Map<String, String>>((ref) {
   final loc = ref.watch(prayerLocationProvider);
   final day = ref.watch(prayerDayProvider(today));
   final tomorrow = ref.watch(prayerDayProvider(shiftDay(today, 1)));
+  final offset =
+      ref.watch(settingsProvider.select((s) => s.value?.hijriOffset)) ?? 0;
+  // Today's habits, the same count as the bar on Today.
+  final habits = (ref.watch(habitsProvider).value ?? const <Habit>[]).where(
+    (h) => !h.archived,
+  );
+  final done = ref.watch(completionsProvider).value ?? const {};
+  final total = habits.length;
+  final n = habits.where((h) => done[h.id]?.contains(today) ?? false).length;
+  final date = parseDayKey(today);
   return widgetData(
     times: [
       if (day != null && tomorrow != null)
@@ -288,6 +299,27 @@ final homeWidgetDataProvider = Provider<Map<String, String>>((ref) {
     title: tr('Next prayer'),
     empty: tr('Open Nurday to set your city'),
     place: loc?.place ?? '',
+    habitsTitle: tr("Today's habits"),
+    habitsCount: total == 0
+        ? tr('No habits yet')
+        : tr('{0} of {1} habits done today', [n, total]),
+    habitsReset: total == 0
+        ? tr('No habits yet')
+        : tr('{0} of {1} habits done today', [0, total]),
+    habitsUntil: DateTime(date.year, date.month, date.day + 1),
+    events: countdownEvents([
+      if (day != null && tomorrow != null)
+        for (final (i, d) in [day, tomorrow].indexed)
+          (
+            day: d,
+            ramadan:
+                hijriDate(
+                  DateTime(date.year, date.month, date.day + i),
+                  offset: offset,
+                ).month ==
+                9,
+          ),
+    ]),
   );
 });
 
@@ -540,6 +572,10 @@ final reminderSchedulerProvider = Provider<ReminderScheduler>(
   (ref) => LocalReminderScheduler(),
 );
 
+final batteryHelperProvider = Provider<BatteryHelper>(
+  (ref) => AndroidBatteryHelper(),
+);
+
 /// Ticks at every minute boundary and on resume, for countdowns.
 final minuteProvider = StreamProvider<DateTime>((ref) {
   final clock = ref.watch(clockProvider);
@@ -609,7 +645,8 @@ final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
   final today = todayKey(ref);
   final now = ref.read(clockProvider).now();
   final loc = ref.watch(prayerLocationProvider);
-  final prayers = <({String name, DateTime at, String place})>[];
+  final prayers =
+      <({String name, DateTime at, String place, PrayerAlert alert})>[];
   if (settings.prayerAlerts && loc != null) {
     // One-off notifications for the next 14 days, rebuilt every day and on
     // resume. Times already past are left out: the plugin rejects them.
@@ -618,7 +655,12 @@ final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
       if (times == null) break;
       for (final p in fivePrayers) {
         if (times[p].isAfter(now)) {
-          prayers.add((name: prayerLabels[p]!, at: times[p], place: loc.place));
+          prayers.add((
+            name: prayerLabels[p]!,
+            at: times[p],
+            place: loc.place,
+            alert: settings.prayerAlert(p),
+          ));
         }
       }
     }
@@ -630,5 +672,6 @@ final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
         (id: h.id, name: h.name, time: h.reminderTime, archived: h.archived),
     ],
     prayers: prayers,
+    beforeMinutes: settings.prayerBefore,
   );
 });

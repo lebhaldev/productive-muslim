@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -6,6 +7,38 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/strings.dart';
+
+/// How one prayer's alert sounds (setting `alert_<prayer>`).
+enum PrayerAlert {
+  silent('Silent'),
+  sound('Notification sound'),
+  adhan('Adhan sound');
+
+  const PrayerAlert(this.label);
+  final String label;
+
+  static PrayerAlert parse(String? s) =>
+      values.firstWhere((a) => a.name == s, orElse: () => sound);
+
+  ReminderKind get kind => switch (this) {
+    silent => ReminderKind.prayerSilent,
+    sound => ReminderKind.prayerSound,
+    adhan => ReminderKind.prayerAdhan,
+  };
+}
+
+/// Minutes before each prayer for the optional early reminder (0 is off).
+const prayerBeforeOptions = [0, 5, 10, 15, 30];
+
+/// What a notification is for; each kind has its own Android channel.
+enum ReminderKind {
+  daily,
+  habit,
+  prayerSilent,
+  prayerSound,
+  prayerAdhan,
+  prayerBefore,
+}
 
 /// One repeating daily notification.
 class Reminder {
@@ -15,10 +48,12 @@ class Reminder {
     required this.title,
     required this.body,
     this.at,
+    this.kind = ReminderKind.daily,
   });
 
   final int id;
   final String time; // HH:mm local
+  final ReminderKind kind;
 
   /// Set for a one-off reminder (prayer times); null repeats daily at [time].
   final DateTime? at;
@@ -32,10 +67,11 @@ class Reminder {
       other.time == time &&
       other.title == title &&
       other.body == body &&
-      other.at == at;
+      other.at == at &&
+      other.kind == kind;
 
   @override
-  int get hashCode => Object.hash(id, time, title, body, at);
+  int get hashCode => Object.hash(id, time, title, body, at, kind);
 
   @override
   String toString() => 'Reminder($id $time $title)';
@@ -46,12 +82,18 @@ const dailyReminderId = 0;
 /// Prayer reminders use ids 2000 + day * 5 + prayer index.
 const prayerReminderBase = 2000;
 
+/// Early reminders ("Asr in 10 min") use ids 3000 + the same index.
+const prayerBeforeBase = 3000;
+
 /// The full set of reminders implied by settings and habits. Archived habits
-/// and habits without a time get none.
+/// and habits without a time get none. With [beforeMinutes] above 0 each
+/// prayer also gets a quiet reminder that many minutes ahead.
 List<Reminder> planReminders({
   required String? dailyTime,
   required List<({int id, String name, String? time, bool archived})> habits,
-  List<({String name, DateTime at, String place})> prayers = const [],
+  List<({String name, DateTime at, String place, PrayerAlert alert})> prayers =
+      const [],
+  int beforeMinutes = 0,
 }) => [
   if (dailyTime != null)
     Reminder(
@@ -67,16 +109,92 @@ List<Reminder> planReminders({
         time: h.time!,
         title: h.name,
         body: tr('Time for: {0}', [h.name]),
+        kind: ReminderKind.habit,
       ),
-  for (final (i, p) in prayers.indexed)
+  for (final (i, p) in prayers.indexed) ...[
+    if (beforeMinutes > 0)
+      Reminder(
+        id: prayerBeforeBase + i,
+        time: _hhmm(p.at.subtract(Duration(minutes: beforeMinutes))),
+        title: p.name,
+        body: tr('{0} in {1} min · {2}', [p.name, beforeMinutes, p.place]),
+        at: p.at.subtract(Duration(minutes: beforeMinutes)),
+        kind: ReminderKind.prayerBefore,
+      ),
     Reminder(
       id: prayerReminderBase + i,
       time: _hhmm(p.at),
       title: p.name,
       body: tr('{0} at {1} · {2}', [p.name, _hhmm(p.at), p.place]),
       at: p.at,
+      kind: p.alert.kind,
     ),
+  ],
 ];
+
+/// The phone's own alarm sound, used for "Adhan sound". (No adhan recording
+/// is bundled: none with a licence clear enough to redistribute was found.)
+const adhanSoundUri = 'content://settings/system/alarm_alert';
+
+/// How long the adhan alert may keep sounding before it ends by itself.
+const adhanMaxDuration = Duration(minutes: 4);
+
+/// Android's Notification.FLAG_INSISTENT: the sound repeats until the
+/// notification is stopped, opened or times out.
+const _flagInsistent = 4;
+
+/// The Android notification for each kind. A channel's sound and importance
+/// are fixed once Android creates it, so each alert style has its own
+/// channel. No full-screen intent: Play restricts it to alarm and call apps.
+AndroidNotificationDetails androidDetails(ReminderKind kind) => switch (kind) {
+  ReminderKind.daily => AndroidNotificationDetails(
+    'daily',
+    tr('Daily reminder'),
+    importance: Importance.defaultImportance,
+  ),
+  ReminderKind.habit => AndroidNotificationDetails(
+    'habits',
+    tr('Habit reminders'),
+    importance: Importance.defaultImportance,
+  ),
+  ReminderKind.prayerSound => AndroidNotificationDetails(
+    'prayer',
+    tr('Prayer times'),
+    importance: Importance.high,
+    priority: Priority.high,
+    visibility: NotificationVisibility.public,
+  ),
+  ReminderKind.prayerSilent => AndroidNotificationDetails(
+    'prayer_silent',
+    tr('Prayer times (silent)'),
+    importance: Importance.low,
+    playSound: false,
+    enableVibration: false,
+    visibility: NotificationVisibility.public,
+  ),
+  ReminderKind.prayerAdhan => AndroidNotificationDetails(
+    'prayer_adhan',
+    tr('Prayer times (adhan)'),
+    channelDescription: tr('Sounds like an alarm at each prayer time.'),
+    importance: Importance.high,
+    priority: Priority.max,
+    sound: const UriAndroidNotificationSound(adhanSoundUri),
+    audioAttributesUsage: AudioAttributesUsage.alarm,
+    category: AndroidNotificationCategory.alarm,
+    visibility: NotificationVisibility.public,
+    additionalFlags: Int32List.fromList([_flagInsistent]),
+    timeoutAfter: adhanMaxDuration.inMilliseconds,
+    actions: [
+      AndroidNotificationAction('stop', tr('Stop'), cancelNotification: true),
+    ],
+  ),
+  ReminderKind.prayerBefore => AndroidNotificationDetails(
+    'prayer_before',
+    tr('Before prayer times'),
+    importance: Importance.defaultImportance,
+    visibility: NotificationVisibility.public,
+  ),
+};
 
 String _hhmm(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
@@ -148,6 +266,9 @@ abstract class ReminderScheduler {
 
   /// Shows a notification now, so the user can check they arrive.
   Future<void> test();
+
+  /// Sounds the adhan alert now, with its Stop button.
+  Future<void> testAdhan();
 }
 
 /// Local notifications only; nothing leaves the phone.
@@ -209,11 +330,20 @@ class LocalReminderScheduler implements ReminderScheduler {
       title: 'Nurday',
       body: tr('Notifications work. Prayer alerts will look like this.'),
       notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          'prayer',
-          tr('Prayer times'),
-          importance: Importance.high,
-        ),
+        android: androidDetails(ReminderKind.prayerSound),
+      ),
+    );
+  }
+
+  @override
+  Future<void> testAdhan() async {
+    await _init();
+    await _plugin.show(
+      id: 2,
+      title: 'Nurday',
+      body: tr('This is the adhan alert. Tap Stop to end it.'),
+      notificationDetails: NotificationDetails(
+        android: androidDetails(ReminderKind.prayerAdhan),
       ),
     );
   }
@@ -246,11 +376,7 @@ class LocalReminderScheduler implements ReminderScheduler {
         title: r.title,
         body: r.body,
         notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            'prayer',
-            tr('Prayer times'),
-            importance: Importance.high,
-          ),
+          android: androidDetails(r.kind),
         ),
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle
@@ -284,15 +410,7 @@ class LocalReminderScheduler implements ReminderScheduler {
       scheduledDate: at,
       title: r.title,
       body: r.body,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          r.id == dailyReminderId ? 'daily' : 'habits',
-          r.id == dailyReminderId
-              ? tr('Daily reminder')
-              : tr('Habit reminders'),
-          importance: Importance.defaultImportance,
-        ),
-      ),
+      notificationDetails: NotificationDetails(android: androidDetails(r.kind)),
       // Inexact is enough for a gentle reminder and needs no extra permission.
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,

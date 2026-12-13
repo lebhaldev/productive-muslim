@@ -34,4 +34,63 @@ void main() {
       expect(body, contains('<exclude domain="database" path="." />'));
     }
   });
+
+  test('every home-screen widget is declared and its resources exist', () {
+    final m = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    const res = 'android/app/src/main/res';
+    for (final (cls, info) in [
+      ('NextPrayerWidget', 'next_prayer_widget_info'),
+      ('HabitsWidget', 'habits_widget_info'),
+      ('RamadanWidget', 'ramadan_widget_info'),
+    ]) {
+      expect(
+        m,
+        matches(
+          RegExp(
+            'android:name="\\.$cls"[\\s\\S]*?APPWIDGET_UPDATE'
+            '[\\s\\S]*?android:resource="@xml/$info"',
+          ),
+        ),
+        reason: cls,
+      );
+      final xml = File('$res/xml/$info.xml').readAsStringSync();
+      final layout = RegExp(r'@layout/(\w+)').firstMatch(xml)![1]!;
+      final desc = RegExp(r'@string/(\w+)').firstMatch(xml)![1]!;
+      final layoutXml = File('$res/layout/$layout.xml').readAsStringSync();
+      expect(
+        File('$res/values/strings.xml').readAsStringSync(),
+        contains('name="$desc"'),
+      );
+      // The Kotlin provider uses this layout and only ids it defines.
+      final kt = File('android/app/src/main/kotlin/com/nurday/app/$cls.kt')
+          .readAsStringSync();
+      expect(kt, contains('class $cls : HomeWidgetProvider()'));
+      expect(kt, contains('R.layout.$layout'));
+      for (final id in RegExp(r'R\.id\.(\w+)').allMatches(kt)) {
+        expect(layoutXml, contains('@+id/${id[1]}'), reason: '$cls ${id[1]}');
+      }
+    }
+    // Scheduled widget redraws (prayer times, midnight) need this receiver.
+    expect(
+      m,
+      contains('es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver'),
+    );
+  });
+
+  test('alerts stay within Play policy and the Stop button works', () {
+    final m = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    // Full-screen intents and USE_EXACT_ALARM are restricted on Play.
+    expect(m, isNot(contains('USE_FULL_SCREEN_INTENT')));
+    expect(m, isNot(contains('USE_EXACT_ALARM')));
+    expect(m, isNot(contains('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS')));
+    expect(m, contains('android.permission.SCHEDULE_EXACT_ALARM'));
+    expect(
+      m,
+      contains(
+        'com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver',
+      ),
+    );
+  });
 }

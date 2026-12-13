@@ -11,6 +11,7 @@ import 'package:nurday/app/providers.dart';
 import 'package:nurday/core/clock.dart';
 import 'package:nurday/data/db/database.dart';
 import 'package:nurday/data/app_lock.dart';
+import 'package:nurday/data/battery.dart';
 import 'package:nurday/data/content/recitation.dart';
 import 'package:nurday/data/drive_backup.dart';
 import 'package:nurday/data/home_widget_sync.dart';
@@ -69,6 +70,7 @@ List<Override> testOverrides(
   HomeWidgetSink? homeWidget,
   RecitationPlayer? player,
   Clock? clock,
+  BatteryHelper? battery,
 }) {
   final time = clock ?? FixedClock(now);
   final reminders = scheduler ?? FakeScheduler();
@@ -80,6 +82,7 @@ List<Override> testOverrides(
     homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
     recitationPlayerProvider.overrideWithValue(player ?? FakePlayer()),
     appLockProvider.overrideWithValue(lock ?? FakeLock()),
+    batteryHelperProvider.overrideWithValue(battery ?? FakeBattery()),
     databaseProvider.overrideWithValue(db),
     reminderSchedulerProvider.overrideWithValue(reminders),
     clockProvider.overrideWithValue(time),
@@ -138,6 +141,23 @@ class FakeScheduler implements ReminderScheduler {
 
   @override
   Future<void> test() async => tests++;
+
+  int adhanTests = 0;
+  @override
+  Future<void> testAdhan() async => adhanTests++;
+}
+
+class FakeBattery implements BatteryHelper {
+  FakeBattery({this.free = false});
+  bool? free;
+  int opened = 0;
+  @override
+  Future<bool?> unrestricted() async => free;
+  @override
+  Future<bool> openSettings() async {
+    opened++;
+    return true;
+  }
 }
 
 /// A clock a test can move forward.
@@ -182,6 +202,11 @@ class FakeHomeWidget implements HomeWidgetSink {
   final writes = <Map<String, String>>[];
   @override
   Future<void> write(Map<String, String> data) async => writes.add(data);
+
+  /// Taps on a widget, as Android would report them.
+  final taps = StreamController<Uri>.broadcast();
+  @override
+  Stream<Uri> launches() => taps.stream;
 }
 
 class FakePlayer implements RecitationPlayer {
