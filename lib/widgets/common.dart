@@ -352,6 +352,12 @@ class ArabicBlock extends StatelessWidget {
         maxLines: maxLines,
         overflow: maxLines == null ? null : TextOverflow.ellipsis,
         style: arabicStyle.copyWith(fontSize: size, height: 2.0),
+        // Generous space between lines, not above the first or below the
+        // last, so the block sits close to its kicker and reference.
+        textHeightBehavior: const TextHeightBehavior(
+          applyHeightToFirstAscent: false,
+          applyHeightToLastDescent: false,
+        ),
       ),
     );
   }
