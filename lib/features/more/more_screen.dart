@@ -84,6 +84,21 @@ class MoreScreen extends ConsumerWidget {
     ),
   ];
 
+  static const _tools = [
+    (
+      'mosques',
+      'Mosques nearby',
+      'From OpenStreetMap, when you search',
+      Icons.mosque_outlined,
+    ),
+    (
+      'zakat',
+      'Zakat calculator',
+      'Work out zakat on what you hold',
+      Icons.calculate_outlined,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pinned = pinnedDests(settingsOf(ref).raw['tabBar']);
@@ -112,6 +127,7 @@ class MoreScreen extends ConsumerWidget {
           kicker: 'Your records',
           rows: [if (off('journal')) _core['journal']!, ..._records],
         ),
+        const _Group(kicker: 'Tools', rows: _tools),
       ],
     );
   }

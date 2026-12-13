@@ -1,0 +1,34 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (test fixture)",
+  "osm3s": {
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 51.5200,
+      "lon": -0.0700,
+      "tags": {"amenity": "place_of_worship", "religion": "muslim", "name": "Fixture Mosque Far"}
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "center": {"lat": 51.5080, "lon": -0.1250},
+      "tags": {"amenity": "place_of_worship", "religion": "muslim"}
+    },
+    {
+      "type": "node",
+      "id": 1003,
+      "lat": 51.5150,
+      "lon": -0.1300,
+      "tags": {"amenity": "place_of_worship", "religion": "muslim", "name": "Fixture Mosque Near"}
+    },
+    {
+      "type": "way",
+      "id": 2004,
+      "tags": {"amenity": "place_of_worship", "religion": "muslim", "name": "No centre, skipped"}
+    }
+  ]
+}

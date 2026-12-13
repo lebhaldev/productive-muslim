@@ -155,6 +155,22 @@ const navDests = <NavDest>[
     'Activities',
     '/more/activities',
   ),
+  NavDest(
+    'mosques',
+    'Mosques',
+    Icons.mosque_outlined,
+    'Mosques',
+    'Mosques nearby',
+    '/more/mosques',
+  ),
+  NavDest(
+    'zakat',
+    'Zakat',
+    Icons.calculate_outlined,
+    'Zakat',
+    'Zakat calculator',
+    '/more/zakat',
+  ),
 ];
 
 /// Pinned when the user has not chosen: the daily loop plus the Quran.
