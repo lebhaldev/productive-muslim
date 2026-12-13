@@ -45,6 +45,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final prayers = ref.watch(prayerLogsProvider).value ?? const {};
     final habits = ref.watch(habitsProvider).value ?? const [];
     final done = ref.watch(completionsProvider).value ?? const {};
+    final paused = ref.watch(excusedDaysProvider).value ?? const <String>{};
     final acts =
         (ref.watch(activitiesProvider).value ?? const [])
             .where((a) => a.dayKey == sel)
@@ -122,6 +123,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     prayers[dayKey(DateTime(month.year, month.month, d, 12))]
                         ?.length ??
                     0,
+                paused: paused.contains(
+                  dayKey(DateTime(month.year, month.month, d, 12)),
+                ),
               ),
           ],
         ),
@@ -141,6 +145,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               mark: _mark(10, 4, AppColors.sage600),
               label: 'prayers logged',
             ),
+            if (paused.isNotEmpty)
+              _LegendItem(mark: _pausedMark(), label: 'paused'),
           ],
         ),
         NCard(
@@ -159,6 +165,20 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   Tag(moodLabel(selMood), sage: true),
               ],
             ),
+            if (paused.contains(sel))
+              Row(
+                key: const Key('calendar-paused'),
+                children: [
+                  _pausedMark(),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Tr(
+                      'Paused day · left out of counts',
+                      style: meta(size: 13),
+                    ),
+                  ),
+                ],
+              ),
             Tr('Journal', style: meta()),
             Text(
               selJournal == null
@@ -227,6 +247,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 }
 
+/// The quiet ring under a paused day.
+Widget _pausedMark() => Container(
+  width: 8,
+  height: 8,
+  decoration: BoxDecoration(
+    shape: BoxShape.circle,
+    border: Border.all(color: AppColors.neutral500, width: 1.5),
+  ),
+);
+
 /// A small mark drawn like the ones in the day cells.
 Widget _mark(double w, double h, Color color, {bool circle = false}) =>
     Container(
@@ -264,6 +294,7 @@ class _DayCell extends ConsumerWidget {
     required this.mood,
     required this.hasJournal,
     required this.prayers,
+    this.paused = false,
   });
 
   final String day;
@@ -273,6 +304,7 @@ class _DayCell extends ConsumerWidget {
   final int? mood;
   final bool hasJournal;
   final int prayers;
+  final bool paused;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -283,6 +315,7 @@ class _DayCell extends ConsumerWidget {
       if (mood != null) 'mood ${moodLabel(mood!)}',
       if (hasJournal) 'has journal',
       if (prayers > 0) '$prayers of 5 prayers logged',
+      if (paused) tr('paused'),
     ].join(', ');
     return Semantics(
       container: true,
@@ -335,6 +368,10 @@ class _DayCell extends ConsumerWidget {
                           4,
                           hasJournal ? AppColors.text : Colors.transparent,
                         ),
+                        if (paused) ...[
+                          const SizedBox(width: 3),
+                          _pausedMark(),
+                        ],
                         const SizedBox(width: 3),
                         // A small sage bar that grows with prayers logged.
                         Container(

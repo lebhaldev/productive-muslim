@@ -6,6 +6,7 @@ import 'package:geocoding/geocoding.dart' show Geocoding;
 import 'package:http/http.dart' as http;
 
 import '../core/clock.dart';
+import '../core/practice.dart';
 import '../core/day_key.dart';
 import '../data/app_lock.dart';
 import '../data/backup_files.dart';
@@ -623,8 +624,29 @@ final reminderPlanProvider = Provider<List<Reminder>?>((ref) {
       }
     }
   }
+  // Adhkar and the night check-in (practice.dart).
+  final adhkar = {
+    for (final slot in AdhkarSlot.values)
+      slot: AdhkarReminder.parse(settings.raw[slot.reminderKey]),
+  };
+  final practiceDays = <PrayerDay>[];
+  if (loc != null &&
+      (settings.checkinReminder ||
+          adhkar.values.any((r) => r is AfterPrayer))) {
+    for (var d = 0; d < practiceReminderDays; d++) {
+      final times = ref.watch(prayerDayProvider(shiftDay(today, d)));
+      if (times == null) break;
+      practiceDays.add(times);
+    }
+  }
   return planReminders(
     dailyTime: settings.dailyReminderOn ? settings.dailyReminder : null,
+    practice: practiceReminders(
+      adhkar: adhkar,
+      checkin: settings.checkinReminder,
+      days: practiceDays,
+      now: now,
+    ),
     habits: [
       for (final h in habits)
         (id: h.id, name: h.name, time: h.reminderTime, archived: h.archived),

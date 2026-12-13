@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/day_key.dart';
+import '../features/adhkar/adhkar_screen.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/checkin/checkin_screen.dart';
 import '../features/duas/duas_screen.dart';
 import '../features/fasting/fasting_screen.dart';
 import '../features/habits/habits_screen.dart';
@@ -118,6 +120,14 @@ GoRouter buildRouter() => GoRouter(
                 GoRoute(
                   path: 'reflect',
                   builder: (_, _) => const ReflectScreen(),
+                ),
+                GoRoute(
+                  path: 'adhkar',
+                  builder: (_, _) => const AdhkarScreen(),
+                ),
+                GoRoute(
+                  path: 'checkin',
+                  builder: (_, _) => const CheckinScreen(),
                 ),
               ],
             ),

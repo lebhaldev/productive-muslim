@@ -22,6 +22,13 @@ class ContentSection extends ConsumerWidget {
           value: s.showFaith,
           onChanged: (v) => ref.putSetting('faith', '$v'),
         ),
+        SettingSwitch(
+          switchKey: const Key('seasonal-cards'),
+          title: tr('Seasonal cards on Today'),
+          subtitle: tr("Dhul Hijjah, Jumu'ah and Ayyam al-Bid"),
+          value: s.seasonalCards,
+          onChanged: (v) => ref.putSetting('seasonalCards', '$v'),
+        ),
         SettingPicker<Translation>(
           label: tr('Translation'),
           value: s.translation,

@@ -46,12 +46,32 @@ const dailyReminderId = 0;
 /// Prayer reminders use ids 2000 + day * 5 + prayer index.
 const prayerReminderBase = 2000;
 
+/// Morning and evening adhkar and the night check-in at a set time repeat
+/// daily with these ids.
+const adhkarMorningReminderId = 2901;
+const adhkarEveningReminderId = 2902;
+const checkinReminderId = 2903;
+
+/// The same reminders tied to a prayer time are one-offs from this id.
+const practiceReminderBase = 3000;
+
+/// An adhkar or check-in reminder: [time] (HH:mm) repeats daily under [id];
+/// [at] is a one-off after a prayer.
+typedef PracticeReminder = ({
+  int id,
+  String? time,
+  DateTime? at,
+  String title,
+  String body,
+});
+
 /// The full set of reminders implied by settings and habits. Archived habits
 /// and habits without a time get none.
 List<Reminder> planReminders({
   required String? dailyTime,
   required List<({int id, String name, String? time, bool archived})> habits,
   List<({String name, DateTime at, String place})> prayers = const [],
+  List<PracticeReminder> practice = const [],
 }) => [
   if (dailyTime != null)
     Reminder(
@@ -76,7 +96,23 @@ List<Reminder> planReminders({
       body: tr('{0} at {1} · {2}', [p.name, _hhmm(p.at), p.place]),
       at: p.at,
     ),
+  for (final (i, p) in practice.where((p) => p.at != null).indexed)
+    Reminder(
+      id: practiceReminderBase + i,
+      time: _hhmm(p.at!),
+      title: p.title,
+      body: p.body,
+      at: p.at,
+    ),
+  for (final p in practice)
+    if (p.at == null && p.time != null)
+      Reminder(id: p.id, time: p.time!, title: p.title, body: p.body),
 ];
+
+/// Adhkar and check-in reminders have their own quiet channel.
+bool isPracticeReminder(Reminder r) =>
+    r.id >= practiceReminderBase ||
+    (r.id >= adhkarMorningReminderId && r.id <= checkinReminderId);
 
 String _hhmm(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
@@ -239,6 +275,27 @@ class LocalReminderScheduler implements ReminderScheduler {
   }
 
   Future<void> _schedule(Reminder r, bool exact) async {
+    final practice = isPracticeReminder(r);
+    if (practice) {
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'practice',
+          tr('Adhkar and check-in'),
+          importance: Importance.defaultImportance,
+        ),
+      );
+      if (r.at != null) {
+        await _plugin.zonedSchedule(
+          id: r.id,
+          scheduledDate: tz.TZDateTime.from(r.at!, tz.local),
+          title: r.title,
+          body: r.body,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+        return;
+      }
+    }
     if (r.at != null) {
       await _plugin.zonedSchedule(
         id: r.id,
@@ -286,8 +343,14 @@ class LocalReminderScheduler implements ReminderScheduler {
       body: r.body,
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
-          r.id == dailyReminderId ? 'daily' : 'habits',
-          r.id == dailyReminderId
+          practice
+              ? 'practice'
+              : r.id == dailyReminderId
+              ? 'daily'
+              : 'habits',
+          practice
+              ? tr('Adhkar and check-in')
+              : r.id == dailyReminderId
               ? tr('Daily reminder')
               : tr('Habit reminders'),
           importance: Importance.defaultImportance,

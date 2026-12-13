@@ -10,6 +10,16 @@ import '../../widgets/motion.dart';
 import '../more/more_screen.dart';
 import '../settings/settings_widgets.dart';
 
+/// A light tick per count and a stronger one at each full round of [target]
+/// (also used by the adhkar routine).
+void dhikrHaptic(int n, int target) {
+  if (target > 0 && n % target == 0) {
+    HapticFeedback.heavyImpact();
+  } else {
+    HapticFeedback.selectionClick();
+  }
+}
+
 /// More → Tasbih: a counter for common dhikr phrases, counted per day on
 /// this phone. The phrases come from `assets/content/dhikr.json`; the app
 /// adds no meaning or reward text, only a bundled hadith where one names
@@ -31,14 +41,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
     final db = ref.read(databaseProvider);
     final day = watchToday(ref);
     final n = await db.addDhikr(day, id, delta);
-    if (delta > 0) {
-      final t = _target;
-      if (t > 0 && n % t == 0) {
-        HapticFeedback.heavyImpact();
-      } else {
-        HapticFeedback.selectionClick();
-      }
-    }
+    if (delta > 0) dhikrHaptic(n, _target);
   }
 
   @override
@@ -186,7 +189,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
           options: const {33: '33', 99: '99', 100: '100', 0: '∞'},
           onChanged: (v) => ref.putSetting('tasbihTarget', '$v'),
         ),
-        if (p.hadith != null) _RelatedHadith(id: p.hadith!),
+        if (p.hadith != null) RelatedHadith(id: p.hadith!),
         const Note('Counts stay on this phone, one total per phrase per day.'),
       ],
     );
@@ -194,8 +197,8 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
 }
 
 /// A bundled hadith that names the phrase, shown verbatim with its reference.
-class _RelatedHadith extends ConsumerWidget {
-  const _RelatedHadith({required this.id});
+class RelatedHadith extends ConsumerWidget {
+  const RelatedHadith({super.key, required this.id});
   final String id;
 
   @override
