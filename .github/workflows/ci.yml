@@ -79,11 +79,6 @@ jobs:
         run: |
           flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
           ls -la build/app/outputs/flutter-apk/
-      - name: Keep the release APKs
-        uses: actions/upload-artifact@v4
-        with:
-          name: nurday-release-apks
-          path: build/app/outputs/flutter-apk/app-*-release.apk
       # Play's Advertising ID declaration is "No", so the merged manifest must
       # not carry AD_ID (a library could add it).
       - name: Check the release APK has no advertising ID permission
@@ -130,8 +125,21 @@ jobs:
         with:
           name: nurday-release-apks
           path: build/app/outputs/flutter-apk/app-*-release.apk
+      # Review builds can't be downloaded from the review session, so the
+      # APKs go to a side branch (<branch>-apk) it can fetch with git.
+      - name: Hand the preview APKs to the review session
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+        run: |
+          mkdir /tmp/apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk /tmp/apk/nurday-preview.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk /tmp/apk/nurday-preview-armv7.apk
+          cd /tmp/apk
+          git init -q -b apk
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Preview APKs from $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "apk:refs/heads/${GITHUB_REF_NAME}-apk"
       - name: Rename APKs
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && !startsWith(github.ref_name, 'claude/')
         run: |
           cp build/app/outputs/flutter-apk/app-debug.apk nurday-debug.apk
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk nurday.apk
@@ -139,7 +147,7 @@ jobs:
       # A public pre-release so testers (and the Notion sync) can download the
       # latest debug APK without signing in to GitHub.
       - name: Publish latest debug APK
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && !startsWith(github.ref_name, 'claude/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: debug-latest
@@ -152,7 +160,7 @@ jobs:
           files: nurday-debug.apk
       # The small APK most phones need (arm64), plus one for older 32-bit phones.
       - name: Publish latest small APK
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && !startsWith(github.ref_name, 'claude/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
