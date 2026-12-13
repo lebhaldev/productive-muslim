@@ -17,7 +17,7 @@
         android:name="com.google.android.gms.permission.AD_ID"
         tools:node="remove" />
     <application
-        android:label="Nurday"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:allowBackup="false"
         android:fullBackupContent="false"

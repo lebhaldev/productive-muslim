@@ -13,7 +13,10 @@ jobs:
     env:
       # Optional upload key (see RELEASE.md). Without these secrets, release
       # builds are signed with a throwaway debug key and cannot go to Play.
-      UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+      # Review builds install as "Nurday preview" next to the Play version.
+      PREVIEW_BUILD: ${{ startsWith(github.ref_name, 'claude/') }}
+      # Review branches (claude/*) never touch the upload key or the releases.
+      UPLOAD_KEYSTORE_BASE64: ${{ !startsWith(github.ref_name, 'claude/') && secrets.UPLOAD_KEYSTORE_BASE64 || '' }}
       UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
       UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
       UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
@@ -44,7 +47,7 @@ jobs:
         continue-on-error: true
         run: flutter test tool/store_shots_test.dart --dart-define=LIVE=true
       - name: Publish store graphics
-        if: github.event_name == 'push' && steps.shots.outcome == 'success'
+        if: github.event_name == 'push' && steps.shots.outcome == 'success' && !startsWith(github.ref_name, 'claude/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: store-assets
@@ -76,6 +79,11 @@ jobs:
         run: |
           flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
           ls -la build/app/outputs/flutter-apk/
+      - name: Keep the release APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: nurday-release-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
       # Play's Advertising ID declaration is "No", so the merged manifest must
       # not carry AD_ID (a library could add it).
       - name: Check the release APK has no advertising ID permission

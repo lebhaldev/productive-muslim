@@ -39,6 +39,13 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "Nurday"
+        // Review builds (PREVIEW_BUILD=true, set by CI on claude/* branches)
+        // install next to the Play version instead of replacing it.
+        if (System.getenv("PREVIEW_BUILD") == "true") {
+            applicationIdSuffix = ".preview"
+            manifestPlaceholders["appLabel"] = "Nurday preview"
+        }
     }
 
     signingConfigs {
