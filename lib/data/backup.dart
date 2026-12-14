@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../core/sadaqah.dart';
 import 'db/database.dart';
 
 /// Nurday backup file: everything the user wrote, as one JSON document.
@@ -168,7 +169,8 @@ extension Backup on AppDatabase {
           {'dayKey': d.dayKey, 'phrase': d.phrase, 'count': d.count},
       ],
       'settings': {
-        for (final s in await select(settings).get()) s.key: s.value,
+        for (final s in await select(settings).get())
+          if (!_phoneOnly(s.key)) s.key: s.value,
       },
     };
     return const JsonEncoder.withIndent('  ').convert(data);
@@ -333,7 +335,23 @@ extension Backup on AppDatabase {
         newDuas++;
       }
 
+      final localSettings = {
+        for (final s in await select(settings).get()) s.key: s.value,
+      };
       for (final e in b.settings.entries) {
+        if (_phoneOnly(e.key)) continue;
+        final local = localSettings[e.key];
+        if (e.key == sadaqahSettingKey && local != null && local != e.value) {
+          // The sadaqah log is a list kept in one setting: merging keeps
+          // both phones' gifts instead of only this phone's.
+          await putSetting(
+            e.key,
+            encodeSadaqah(
+              mergeSadaqah(decodeSadaqah(local), decodeSadaqah(e.value)),
+            ),
+          );
+          continue;
+        }
         await into(settings).insert(
           SettingsCompanion.insert(key: e.key, value: e.value),
           mode: InsertMode.insertOrIgnore,
@@ -354,6 +372,11 @@ extension Backup on AppDatabase {
 }
 
 String _norm(String name) => name.trim().toLowerCase();
+
+/// Settings that describe this phone's Google Drive connection. They are
+/// never written to a backup and never read from one, so restoring a file
+/// from another phone cannot turn Drive backup on (or off) here.
+bool _phoneOnly(String key) => key.startsWith('drive');
 
 class _Parsed {
   final habits =

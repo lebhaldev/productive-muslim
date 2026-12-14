@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:nurday/data/backup.dart';
@@ -216,5 +217,34 @@ void main() {
     await sync().disconnect();
     expect((await db.watchSettings().first)['driveBackup'], 'false');
     expect(auth.signedOut, isTrue);
+  });
+
+  test('backups asked for at the same time upload once', () async {
+    await sync().connect();
+    drive.requests.clear();
+    final d = sync();
+    await Future.wait([d.backUp(prompt: false), d.backUp(prompt: false)]);
+    expect(
+      drive.requests.where((r) => r.method != 'GET'),
+      hasLength(1),
+      reason: 'one upload, not two racing to create the file',
+    );
+  });
+
+  test('a sign-in that Google is not set up for is told apart', () {
+    bool setup(GoogleSignInExceptionCode code, [String? d]) =>
+        GoogleSignInAuth.isSetupError(
+          GoogleSignInException(code: code, description: d),
+        );
+    expect(setup(GoogleSignInExceptionCode.providerConfigurationError), true);
+    expect(
+      setup(
+        GoogleSignInExceptionCode.unknownError,
+        'SDK reported an exception: 10: ',
+      ),
+      true,
+    );
+    expect(setup(GoogleSignInExceptionCode.unknownError, '7: network'), false);
+    expect(setup(GoogleSignInExceptionCode.interrupted), false);
   });
 }

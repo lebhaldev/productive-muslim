@@ -46,11 +46,26 @@ class GoogleSignInAuth implements GoogleAuth {
       return authz?.accessToken;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      if (isSetupError(e)) {
+        throw const DriveException(
+          "Google sign-in isn't set up for this version of Nurday yet, so "
+          "Drive backup can't connect. Your data is safe on this phone.",
+        );
+      }
       throw const DriveException(
         'Google sign-in is not available. Try again later.',
       );
     }
   }
+
+  /// Google refuses sign-in when the app's package name and signing key are
+  /// not registered for its OAuth client (DEVELOPER_ERROR, code 10): a
+  /// preview build, or a Play build whose app-signing key is missing. That is
+  /// not something trying again fixes, so it gets its own message.
+  static bool isSetupError(GoogleSignInException e) =>
+      e.code == GoogleSignInExceptionCode.providerConfigurationError ||
+      e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+      RegExp(r'(^|\D)10:|DEVELOPER_ERROR').hasMatch(e.description ?? '');
 
   @override
   Future<void> signOut() async {
@@ -236,12 +251,25 @@ class DriveSync {
 
   /// Backs up now. [prompt] false never shows a dialog and skips quietly if
   /// access would need one.
-  Future<bool> backUp({bool prompt = true}) async {
+  Future<bool> backUp({bool prompt = true}) {
+    // The app start and a resume can both ask for the daily backup at once;
+    // two uploads racing would each find no file and create two.
+    return _running ??= _backUp(prompt).whenComplete(() => _running = null);
+  }
+
+  Future<bool>? _running;
+
+  Future<bool> _backUp(bool prompt) async {
     final token = await auth.token(prompt: prompt);
     if (token == null) return false;
     await _upload(token);
     return true;
   }
+
+  /// How long the daily backup may be late before Settings says so: the
+  /// automatic one never shows a Google dialog, so when Google wants the
+  /// account confirmed it can only wait for "Back up now".
+  static const overdue = Duration(days: 2);
 
   /// The daily automatic backup: only when turned on and the last one is
   /// older than [every]. Never throws.

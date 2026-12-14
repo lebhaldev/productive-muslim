@@ -798,5 +798,8 @@
  "{0}: {1} of {2} days": "{0}: {2} میں سے {1} دن",
  "{0}: {1} pages": "{0}: {1} صفحات",
  "{0}° from true North": "اصل شمال سے {0}°",
- "© OpenStreetMap contributors": "© OpenStreetMap کے معاونین"
+ "© OpenStreetMap contributors": "© OpenStreetMap کے معاونین",
+ "Google sign-in isn't set up for this version of Nurday yet, so Drive backup can't connect. Your data is safe on this phone.": "Nurday کے اس ورژن کے لیے Google سائن اِن ابھی سیٹ اپ نہیں ہوا، اس لیے Drive بیک اپ کنیکٹ نہیں ہو سکتا۔ آپ کا ڈیٹا اس فون پر محفوظ ہے۔",
+ "Backs up once a day · last backup {0}": "روزانہ ایک بار بیک اپ · آخری بیک اپ {0}",
+ "The daily backup has not run since {0}. Tap Back up now to save your latest data.": "روزانہ بیک اپ {0} سے نہیں ہوا۔ اپنا تازہ ڈیٹا محفوظ کرنے کے لیے «ابھی بیک اپ لیں» پر ٹیپ کریں۔"
 }

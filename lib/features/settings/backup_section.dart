@@ -241,9 +241,22 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
                         'has no server or account of its own.'
                   : last == null
                   ? 'Backs up once a day.'
-                  : 'Backs up once a day · last backup '
-                        '${DateFormat('d MMM, HH:mm').format(last)}',
+                  : tr('Backs up once a day · last backup {0}', [
+                      DateFormat('d MMM, HH:mm').format(last),
+                    ]),
             ),
+            if (s.driveBackup &&
+                last != null &&
+                ref.read(clockProvider).now().difference(last) >
+                    DriveSync.overdue)
+              Note(
+                tr(
+                  'The daily backup has not run since {0}. Tap Back up now '
+                  'to save your latest data.',
+                  [DateFormat('d MMM').format(last)],
+                ),
+                warn: true,
+              ),
             Wrap(
               spacing: 8,
               runSpacing: 8,

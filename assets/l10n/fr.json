@@ -762,5 +762,8 @@
  "{0}: {1} of {2} days": "{0} : {1} jours sur {2}",
  "{0}: {1} pages": "{0} : {1} pages",
  "{0}° from true North": "{0}° du nord géographique",
- "© OpenStreetMap contributors": "© les contributeurs d'OpenStreetMap"
+ "© OpenStreetMap contributors": "© les contributeurs d'OpenStreetMap",
+ "Google sign-in isn't set up for this version of Nurday yet, so Drive backup can't connect. Your data is safe on this phone.": "La connexion Google n'est pas encore configurée pour cette version de Nurday, donc la sauvegarde Drive ne peut pas se connecter. Vos données restent en sécurité sur ce téléphone.",
+ "Backs up once a day · last backup {0}": "Sauvegarde une fois par jour · dernière sauvegarde {0}",
+ "The daily backup has not run since {0}. Tap Back up now to save your latest data.": "La sauvegarde quotidienne n'a pas eu lieu depuis le {0}. Touchez Sauvegarder maintenant pour enregistrer vos dernières données."
 }

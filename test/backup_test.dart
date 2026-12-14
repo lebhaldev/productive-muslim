@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nurday/core/sadaqah.dart';
 import 'package:nurday/data/backup.dart';
 import 'package:nurday/data/db/database.dart';
 
@@ -193,5 +194,74 @@ void main() {
 
   test('file name uses the date', () {
     expect(backupFileName(now), 'nurday-backup-2026-10-07.json');
+  });
+
+  test('the Drive connection is never copied by a backup', () async {
+    await db.putSettings({
+      'driveBackup': 'true',
+      'driveLastBackup': '2026-10-07T08:00:00.000',
+      'language': 'fr',
+    });
+    final json = await db.exportJson(now);
+    final settings = (jsonDecode(json) as Map)['settings'] as Map;
+    expect(settings.keys, isNot(contains('driveBackup')));
+    expect(settings['language'], 'fr');
+
+    // A file from an older version that still carries them is ignored.
+    final other = memoryDb();
+    addTearDown(other.close);
+    final old = (jsonDecode(json) as Map)
+      ..['settings'] = {...settings, 'driveBackup': 'true'};
+    await other.importJson(jsonEncode(old), ImportMode.replace);
+    final s = await other.watchSettings().first;
+    expect(s['driveBackup'], isNull);
+    expect(s['language'], 'fr');
+  });
+
+  test('merging keeps the sadaqah log of both phones', () async {
+    const ali = SadaqahRecipient(id: 'r1', name: 'Ali');
+    const mosque = SadaqahRecipient(id: 'r2', name: 'Mosque');
+    final phone = const SadaqahBook()
+        .withRecipient(ali)
+        .withGift(
+          const SadaqahGift(
+            id: 'g1',
+            recipientId: 'r1',
+            amount: 50,
+            currency: 'MAD',
+            day: '2026-10-01',
+          ),
+        );
+    final drive = const SadaqahBook()
+        .withRecipient(ali)
+        .withRecipient(mosque)
+        .withGift(
+          const SadaqahGift(
+            id: 'g2',
+            recipientId: 'r2',
+            amount: 100,
+            currency: 'MAD',
+            day: '2026-10-05',
+          ),
+        );
+    final other = memoryDb();
+    addTearDown(other.close);
+    await other.putSetting(sadaqahSettingKey, encodeSadaqah(drive));
+    final json = await other.exportJson(now);
+
+    await db.putSetting(sadaqahSettingKey, encodeSadaqah(phone));
+    await db.importJson(json, ImportMode.merge);
+    final merged = decodeSadaqah(
+      (await db.watchSettings().first)[sadaqahSettingKey],
+    );
+    expect(merged.recipients.map((r) => r.name), ['Ali', 'Mosque']);
+    expect(merged.gifts.map((g) => g.id).toSet(), {'g1', 'g2'});
+
+    // Merging the same file again adds nothing.
+    await db.importJson(json, ImportMode.merge);
+    final again = decodeSadaqah(
+      (await db.watchSettings().first)[sadaqahSettingKey],
+    );
+    expect(again.gifts, hasLength(2));
   });
 }

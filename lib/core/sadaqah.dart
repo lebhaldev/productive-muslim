@@ -150,6 +150,26 @@ String encodeSadaqah(SadaqahBook b) => jsonEncode({
   'gifts': [for (final g in b.gifts) g.toJson()],
 });
 
+/// Both logs together, for restoring a backup with "Merge": every recipient
+/// and gift from either side, matched by id, and [phone]'s copy wins when
+/// both have the same one.
+SadaqahBook mergeSadaqah(SadaqahBook phone, SadaqahBook other) {
+  final recipientIds = {for (final r in phone.recipients) r.id};
+  final giftIds = {for (final g in phone.gifts) g.id};
+  return SadaqahBook(
+    recipients: [
+      ...phone.recipients,
+      for (final r in other.recipients)
+        if (recipientIds.add(r.id)) r,
+    ]..sort((a, b) => _order(a.id).compareTo(_order(b.id))),
+    gifts: [
+      ...phone.gifts,
+      for (final g in other.gifts)
+        if (giftIds.add(g.id)) g,
+    ],
+  );
+}
+
 /// Reads what [encodeSadaqah] wrote. Anything unreadable is skipped rather
 /// than losing the rest.
 SadaqahBook decodeSadaqah(String? raw) {

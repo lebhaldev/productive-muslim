@@ -65,20 +65,21 @@ Copy from [docs/store-listing.md](docs/store-listing.md). Needs: 512×512 icon a
 | Question | Answer and why |
 |---|---|
 | Does the app collect or share user data? | Yes, see below. Everything else stays on the phone. |
-| Approximate location | **Collected**, not shared, optional, not stored off device. Rounded coordinates go to Open-Meteo to get weather, and to Android's system geocoder to name the place, only after "Use my location". Purpose: App functionality. |
-| Personal info, messages, photos, contacts, health, financial | Not collected. |
+| Approximate location | **Collected**, not shared, optional, **processed ephemerally**. Rounded coordinates (about 1 km) go to Open-Meteo for weather and to Android's system geocoder to name the place, only after "Use my location"; a position rounded to about 100 m goes to OpenStreetMap Overpass only when the user searches for mosques nearby. Prayer times and Qibla are calculated on the phone. Purpose: App functionality. |
+| Precise location | Not collected: every position is rounded before it leaves the phone, and the app requests only `ACCESS_COARSE_LOCATION`. |
+| Personal info, messages, photos, contacts, health, financial | Not collected. The sadaqah tracker and zakat calculator store amounts the user types on the phone only; nothing is sent, and Nurday makes no payments, so **Financial info is not collected**. The prayer log, duas, adhkar and check-ins are user-generated content kept on the phone (see that row). |
 | App activity → In-app search history | **Collected**, not shared, not stored. The city text typed in Settings → Location goes to Open-Meteo's geocoder to suggest places; it is processed ephemerally. Purpose: App functionality. |
 | Other app activity / app info and performance | Not collected (no analytics, no crash reporting). |
 | Android cloud backup | Off: `allowBackup="false"` and data extraction rules exclude everything, so Android does not copy the database to Google. |
-| Journal, mood, habits, activities (user-generated content) | Only if the user turns on Google Drive backup or exports a file: sent to the user's **own** Google Drive app folder or a file they pick. Declare as **User-generated content → Collected, optional, user-initiated**, purpose: App functionality / backup. |
-| Is data encrypted in transit? | Yes (HTTPS to Open-Meteo, AlQuran Cloud, Google). |
+| Journal, mood, habits, activities, prayer log, duas, adhkar, check-ins, sadaqah and zakat entries (user-generated content) | Only if the user turns on Google Drive backup or exports a file: sent to the user's **own** Google Drive app folder or a file they pick. Declare as **User-generated content → Collected, optional, user-initiated**, purpose: App functionality / backup. |
+| Is data encrypted in transit? | Yes (HTTPS to Open-Meteo, AlQuran Cloud, Quran.com, OpenStreetMap Overpass, Google). |
 | Can users request deletion? | Yes: uninstall or clear storage deletes everything; Drive backup is deleted from Google Drive → Manage apps. |
 | Fingerprint / face | Not collected. Android checks it; the app only learns "unlocked or not". |
 
 ### Sensitive permissions to justify if asked
 | Permission | Why |
 |---|---|
-| `ACCESS_COARSE_LOCATION` | Weather and prayer times; requested only on tap; a typed city works instead. |
+| `ACCESS_COARSE_LOCATION` | Weather, prayer times and mosques nearby; requested only on tap; a typed city works instead. |
 | `POST_NOTIFICATIONS` | Reminders and prayer alerts the user turns on. |
 | `RECEIVE_BOOT_COMPLETED` | Reschedule those reminders after a restart. |
 | `USE_BIOMETRIC` | Optional journal lock. |
